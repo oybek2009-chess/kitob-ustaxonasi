@@ -1,5 +1,5 @@
 // Kitob ustaxonasi: oflayn ishlash uchun keshlash
-const C = 'kitob-v6';
+const C = 'kitob-v7';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

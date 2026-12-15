@@ -1987,10 +1987,10 @@ const renderTools=()=>{const b=CUR;if(!b)return;const n=b.plan.length,d=b.plan.f
  const rs=`<div class="rset" role="group" aria-label="O'qish sozlamalari">${[['oq','Oq'],['qogoz',"Qog'oz"],['tun','Tun']].map(([t,l])=>`<button class="sw sw-${t}${RP.th===t?' on':''}" data-th="${t}" title="${l}" aria-label="${l} fon"></button>`).join('')}<button data-fs="-1" aria-label="Harfni kichraytirish">A−</button><button data-fs="1" aria-label="Harfni kattalashtirish">A+</button><button data-focus class="${RP.focus?'on':''}" title="Yon panelni yashirish">Diqqat</button></div>`;
  $('tools').innerHTML=(RUN?`<div class="tst"><span class="pulse"></span><b>${RUN.type==='plan'?(RUN.phase==='tekshir'?'Muharrir rejani tekshirmoqda…':'Reja tuzilmoqda…'):RUN.type==='cover'?'Muqova chizilmoqda…':`${RUN.i+1}-${unitName(b)}: ${RUN.phase==='muharrir'?'muharrir mantiq va uslubni tekshirmoqda':RUN.phase==='korrektor'?'korrektor imloni tekshirmoqda':RUN.tr?'tarjima qilinmoqda':RUN.review?'tekshirilmoqda':'yozilmoqda'}`}</b>${RUN.type==='ch'?`<span id="rw">${fmt(words(RUN.text||''))} so'z</span>${RUN.k>1?`<span class="qp">${RUN.j+1}/${RUN.k} bo'lak</span>`:''}`:''}</div><div class="bar"><i style="width:${n?Math.min(100,wp/tp*100):5}%"></i></div><span class="sp"></span>${rs}<button class="hot" id="stop">To'xtatish</button>`
  :`${n?`${d===n?'<span class="done">✓ Kitob tayyor</span>':`<button class="hot" id="all">${d||wp?`Davom ettirish (${n-d} ${unitName(b)})`:'Butun kitobni yozish'}</button>`}<div class="bpg"><span><b>${wp}</b> / ${tp} bet</span><div class="bar"><i style="width:${Math.min(100,wp/tp*100)}%"></i></div></div>`:''}<span class="sp"></span>${rs}
- ${n?`<details class="expm" id="expm"><summary>Eksport ▾</summary><div class="expl"><button id="dlP"><b>PDF</b><small>chop etish yoki saqlash</small></button><button id="dlE"><b>EPUB</b><small>telefondagi kitob ilovalari</small></button><button id="dlH"><b>HTML</b><small>brauzerda ochiladi</small></button><button id="dlT"><b>TXT</b><small>oddiy matn</small></button><button id="dlW"><b>Word</b><small>.docx, tahrirlash va chop etish</small></button><button id="dlS"><b>PowerPoint</b><small>.pptx, kitob taqdimoti</small></button><button id="dlF"><b>FB2</b><small>elektron kitob o'quvchilar</small></button><button id="dlM"><b>Markdown</b><small>.md, Notion, GitHub</small></button><button id="shr"><b>Telegram / ulashish</b><small>kitobni yuborish</small></button>${/O'zbek/.test(b.lang)?`<button id="tlit"><b>${/kirill/.test(b.lang)?"Lotinga o'girish":"Kirillga o'girish"}</b><small>yangi nusxa yaratiladi</small></button>`:''}${FREE_AI?`<button id="pubB"><b>${b.pub?"E'lonni yangilash":'Ochiq kutubxonaga'}</b><small>${b.pub?'havola ishlayapti':"hamma o'qiy oladi"}</small></button>${b.pub?`<button id="unpubB"><b>E'londan olish</b><small>havolani o'chirish</small></button>`:''}`:''}<button id="trB"><b>Tarjima qilish</b><small>boshqa tildagi nusxa</small></button><button id="seqB"><b>Davomini yozish</b><small>${(b.series&&b.series.n||1)+1}-qism</small></button><button id="cp"><b>Nusxa olish</b><small>butun matn</small></button></div></details>`:''}<button class="ghost" id="delB">O'chirish</button>`)+'<span class="rprog"><i id="rprog"></i></span>';
+ ${n?`<details class="expm" id="expm"><summary>Eksport ▾</summary><div class="expl"><button id="dlP"><b>PDF</b><small>tayyor fayl, A5 kitob</small></button><button id="dlE"><b>EPUB</b><small>telefondagi kitob ilovalari</small></button><button id="dlH"><b>HTML</b><small>brauzerda ochiladi</small></button><button id="dlT"><b>TXT</b><small>oddiy matn</small></button><button id="dlPr"><b>Chop etish</b><small>printerga yuborish</small></button><button id="dlW"><b>Word</b><small>.docx, tahrirlash va chop etish</small></button><button id="dlS"><b>PowerPoint</b><small>.pptx, kitob taqdimoti</small></button><button id="dlF"><b>FB2</b><small>elektron kitob o'quvchilar</small></button><button id="dlM"><b>Markdown</b><small>.md, Notion, GitHub</small></button><button id="shr"><b>Telegram / ulashish</b><small>kitobni yuborish</small></button>${/O'zbek/.test(b.lang)?`<button id="tlit"><b>${/kirill/.test(b.lang)?"Lotinga o'girish":"Kirillga o'girish"}</b><small>yangi nusxa yaratiladi</small></button>`:''}${FREE_AI?`<button id="pubB"><b>${b.pub?"E'lonni yangilash":'Ochiq kutubxonaga'}</b><small>${b.pub?'havola ishlayapti':"hamma o'qiy oladi"}</small></button>${b.pub?`<button id="unpubB"><b>E'londan olish</b><small>havolani o'chirish</small></button>`:''}`:''}<button id="trB"><b>Tarjima qilish</b><small>boshqa tildagi nusxa</small></button><button id="seqB"><b>Davomini yozish</b><small>${(b.series&&b.series.n||1)+1}-qism</small></button><button id="cp"><b>Nusxa olish</b><small>butun matn</small></button></div></details>`:''}<button class="ghost" id="delB">O'chirish</button>`)+'<span class="rprog"><i id="rprog"></i></span>';
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
  on('stop',()=>{RUN&&RUN.ctl.abort();try{localStorage.removeItem('kitob-writing')}catch(e){}});on('all',()=>writeAll(b));on('dlH',()=>download(b,'html'));on('dlT',()=>download(b,'txt'));on('cp',()=>copyAll(b));
- on('dlP',()=>printBook(b));on('dlW',()=>docxBook(b));on('dlS',()=>pptxBook(b));on('dlF',()=>fb2Book(b));on('dlM',()=>mdBook(b));on('dlE',()=>epubBook(b));on('shr',()=>shareBook(b));on('tlit',()=>translitBook(b));on('pubB',()=>publishBook(b));on('unpubB',()=>unpublish(b));on('trB',()=>translateAsk(b));on('seqB',()=>sequel(b));chatSync();
+ on('dlP',()=>pdfBook(b));on('dlPr',()=>printBook(b));on('dlW',()=>docxBook(b));on('dlS',()=>pptxBook(b));on('dlF',()=>fb2Book(b));on('dlM',()=>mdBook(b));on('dlE',()=>epubBook(b));on('shr',()=>shareBook(b));on('tlit',()=>translitBook(b));on('pubB',()=>publishBook(b));on('unpubB',()=>unpublish(b));on('trB',()=>translateAsk(b));on('seqB',()=>sequel(b));chatSync();
  const em=$('expm');if(em)em.addEventListener('click',e=>{if(e.target.closest('.expl button'))em.open=false});
  on('delB',()=>ask("Kitobni o'chirasizmi?",`"${b.title||'Nomsiz kitob'}" butunlay o'chadi: reja, boblar va muqova. Buni qaytarib bo'lmaydi.`,async()=>{
   RUN&&RUN.ctl.abort();await Store.del(b);BOOKS=BOOKS.filter(x=>x!==b);CUR=null;go('kutubxona');toast("Kitob o'chirildi")},"O'chirish"));
@@ -2544,7 +2544,7 @@ const docxBook=b=>offRun(b,'Word',async()=>{toast('Word fayli tayyorlanmoqda…'
  dlFile(slug(b.title)+'.docx',new Blob([mkZip(F)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));toast('Word fayli yuklab olinmoqda')});
 
 const pptxBook=b=>offRun(b,'PowerPoint',async()=>{toast('PowerPoint taqdimoti tayyorlanmoqda…');
- const M=b.meta||{},g=gOf(b.genre),{bg,fg,ac}=colsOf(b),BG=bg.slice(1).toUpperCase(),FG=fg.slice(1).toUpperCase(),AC=ac.slice(1).toUpperCase(),un=unitName(b);
+ const M=b.meta||{},g=gOf(b.genre),{bg,fg,ac}=colsOf(b),H6=h=>{const c=document.createElement('canvas').getContext('2d');c.fillStyle='#000';c.fillStyle=h||'#000';const v=c.fillStyle;if(v[0]==='#')return v.slice(1).toUpperCase();const m=v.match(/[\d.]+/g)||[0,0,0];return m.slice(0,3).map(x=>(+x|0).toString(16).padStart(2,'0')).join('').toUpperCase()},BG=H6(bg),FG=H6(fg),AC=H6(ac),un=unitName(b);
  const SW=12192000,SH=6858000,E=914400,media=[],slides=[],cut=(t,n)=>{t=String(t||'').replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n).replace(/\s+\S*$/,'')+'…':t};
  const A='xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="'+NSR+'" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"';
  const ap=(t,o={})=>{const{sz=20,b:bo=0,i=0,c=FG,al='l',font='Georgia',after=0}=o;return `<a:p><a:pPr algn="${al}"><a:spcAft><a:spcPts val="${after*100}"/></a:spcAft></a:pPr><a:r><a:rPr lang="${LCODE(b.lang)}" sz="${sz*100}" b="${bo?1:0}" i="${i?1:0}" dirty="0"><a:solidFill><a:srgbClr val="${c}"/></a:solidFill><a:latin typeface="${font}"/><a:cs typeface="${font}"/></a:rPr><a:t>${xe(t)}</a:t></a:r></a:p>`};
@@ -2596,6 +2596,69 @@ const fb2Book=b=>offRun(b,'FB2',async()=>{const M=b.meta||{},g=gOf(b.genre),cov=
  dlFile(slug(b.title)+'.fb2',new Blob([x],{type:'application/x-fictionbook+xml'}));toast('FB2 yuklab olinmoqda')});
 const mdBook=b=>{const M=b.meta||{};const md=`# ${b.title}\n\n${b.subtitle?`*${b.subtitle}*\n\n`:''}${M.author?`**${M.author}**\n\n`:''}${b.annotation?`> ${b.annotation}\n\n`:''}## Mundarija\n\n${b.plan.map((c,i)=>`${i+1}. ${c.title}`).join('\n')}\n\n${b.plan.map((c,i)=>`---\n\n## ${i+1}. ${c.title}\n\n${String(b.ch[i]||'').replace(/^## /gm,'### ')}\n`).join('\n')}`;
  dlFile(slug(b.title)+'.md',new Blob([md],{type:'text/markdown'}));toast('Markdown yuklab olinmoqda')};
+
+/* ---------- haqiqiy PDF fayl (A5 kitob) ---------- */
+const loadScript=src=>loadScript[src]||(loadScript[src]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>{delete loadScript[src];rej()};document.head.appendChild(s)}));
+const PDFLIB='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',FKIT='https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js',NOTO='https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io/fonts/NotoSerif/hinted/ttf/NotoSerif-';
+const pdfBook=b=>offRun(b,'PDF',async()=>{toast('PDF tayyorlanmoqda…');
+ let fonts;try{await loadScript(PDFLIB);await loadScript(FKIT);fonts=await Promise.all(['Regular','Bold','Italic'].map(async n=>{const r=await fetch(NOTO+n+'.ttf');if(!r.ok)throw 0;return new Uint8Array(await r.arrayBuffer())}))}
+ catch(e){toast("PDF uchun internet kerak. Hozir chop etish oynasi ochiladi: «PDF sifatida saqlash»ni tanlang");return printBook(b)}
+ const {PDFDocument,rgb}=window.PDFLib,doc=await PDFDocument.create();doc.registerFontkit(window.fontkit);
+ const [R,B,I]=await Promise.all(fonts.map(f=>doc.embedFont(f,{subset:true})));
+ const PW=419.53,PH=595.28,ML=52,MT=58,MB=62,TW=PW-2*ML,M=b.meta||{},g=gOf(b.genre),un=unitName(b),poem=g.kind==='poetry',{bg,fg,ac}=colsOf(b);
+ const hx=h=>{const c=document.createElement('canvas').getContext('2d');c.fillStyle='#000';c.fillStyle=h||'#000';let v=c.fillStyle;if(v[0]!=='#'){const m=v.match(/[\d.]+/g)||[0,0,0];return rgb(m[0]/255,m[1]/255,m[2]/255)}return rgb(parseInt(v.slice(1,3),16)/255,parseInt(v.slice(3,5),16)/255,parseInt(v.slice(5,7),16)/255)},INK=rgb(.08,.08,.1),GR=rgb(.42,.42,.44),ACC=hx(ac);
+ doc.setTitle(b.title||'Kitob');doc.setAuthor(M.author||'');doc.setLanguage(LCODE(b.lang));doc.setCreator('Kitob ustaxonasi');doc.setProducer('Kitob ustaxonasi');
+ const cl=t=>String(t??'').replace(/[​-‍﻿­]/g,'').replace(/[\t\r]/g,' ');
+ let page,y;const numbered=new Set();
+ const np=(n=true)=>{page=doc.addPage([PW,PH]);y=PH-MT;if(n)numbered.add(doc.getPageCount()-1);return page};
+ const W=(t,f,sz)=>f.widthOfTextAtSize(t,sz);
+ const lines=(t,f,sz,w,ind=0)=>{const out=[];let cur=[],first=true;for(const wd of cl(t).split(/\s+/).filter(Boolean)){const lim=w-(first?ind:0);if(cur.length&&W([...cur,wd].join(' '),f,sz)>lim){out.push({ws:cur,first});cur=[wd];first=false}else cur.push(wd)}if(cur.length)out.push({ws:cur,first,last:true});return out};
+ const para=(t,o={})=>{const{f=R,sz=10.5,lh=15.2,ind=poem?0:15,al='just',c=INK,after=1.5,keep=0}=o;
+  const L=lines(t,f,sz,TW-(o.pad||0)*2,ind);if(keep&&y-lh*Math.min(L.length,keep)<MB)np();
+  L.forEach(l=>{if(y-lh<MB)np();y-=lh;const x0=ML+(o.pad||0)+(l.first?ind:0),w=TW-(o.pad||0)*2-(l.first?ind:0),s=l.ws.join(' '),sw=W(s,f,sz);
+   if(al==='just'&&!l.last&&l.ws.length>1){const tw=l.ws.reduce((a,x)=>a+W(x,f,sz),0),gap=(w-tw)/(l.ws.length-1);
+    if(gap<sz*1.1){let x=x0;l.ws.forEach(x2=>{page.drawText(x2,{x,y,size:sz,font:f,color:c});x+=W(x2,f,sz)+gap});return}}
+   page.drawText(s,{x:al==='center'?ML+(TW-sw)/2:al==='right'?ML+TW-(o.pad||0)-sw:x0,y,size:sz,font:f,color:c})});y-=after};
+ const body=t=>paras(t).forEach(x=>{if(x.startsWith('## ')){y-=8;para(x.slice(3).split('\n')[0],{f:B,sz:12,ind:0,al:'left',after:4,keep:3})}
+  else if(isSep(x)){y-=6;para('*   *   *',{al:'center',ind:0,c:GR,after:6})}
+  else if(poem){x.split('\n').forEach(l=>para(l,{al:'left',ind:0,after:0}));y-=9}
+  else x.split('\n').forEach(l=>para(l))});
+ const jpg=async d=>{try{return await doc.embedJpg(u8of(d))}catch(e){return null}};
+ // 1. muqova
+ const cov=await coverJPG(b),cp=np(false);
+ const cim=cov&&await jpg(cov);
+ if(cim){const s=Math.max(PW/cim.width,PH/cim.height),w=cim.width*s,h=cim.height*s;cp.drawImage(cim,{x:(PW-w)/2,y:(PH-h)/2,width:w,height:h});for(let k=0;k<24;k++){const t=k/24;cp.drawRectangle({x:0,y:PH*(1-.45*(t+1/24)),width:PW,height:PH*.45/24+.5,color:rgb(0,0,0),opacity:.6*(1-t)*(1-t)});cp.drawRectangle({x:0,y:PH*.18*t,width:PW,height:PH*.18/24+.5,color:rgb(0,0,0),opacity:.55*(1-t)*(1-t)})}}
+ else{cp.drawRectangle({x:0,y:0,width:PW,height:PH,color:hx(bg)});cp.drawRectangle({x:ML,y:PH*.56,width:44,height:4,color:ACC})}
+ const tc=cim?rgb(1,1,1):hx(fg);{let sz=b.title&&b.title.length>28?27:34;const L=lines(b.title||'Nomsiz kitob',B,sz,TW);let ty=PH-70;L.slice(0,5).forEach(l=>{ty-=sz*1.1;cp.drawText(l.ws.join(' '),{x:ML,y:ty,size:sz,font:B,color:tc})});
+  if(b.subtitle)lines(b.subtitle,I,12,TW).slice(0,2).forEach(l=>{ty-=17;cp.drawText(l.ws.join(' '),{x:ML,y:ty-6,size:12,font:I,color:tc})});
+  cp.drawText(cl(M.author||'').toUpperCase(),{x:ML,y:34,size:11,font:B,color:tc})}
+ // 2. titul
+ np(false);para(cl(M.author||'').toUpperCase(),{f:B,sz:9.5,al:'center',ind:0,c:GR});y=PH*.62;para(b.title||'Nomsiz kitob',{f:B,sz:24,lh:29,al:'center',ind:0,after:8});
+ if(b.subtitle)para(b.subtitle,{f:I,sz:12,al:'center',ind:0,c:GR,after:10});page.drawRectangle({x:PW/2-18,y:y-14,width:36,height:2,color:ACC});y-=30;para(g.n,{sz:9.5,al:'center',ind:0,c:GR});
+ const pub=[M.pub,M.city,M.year].filter(Boolean).join(' · ');if(pub){y=MB+20;para(pub,{sz:9,al:'center',ind:0,c:GR})}
+ // 3. bag'ishlov, epigraf
+ const ded=M.ded!=='-'&&(M.ded||b.aiDed);if(ded){np(false);y=PH*.62;para(ded,{f:I,sz:11,al:'right',ind:0,pad:20})}
+ if(b.epigraph&&b.epigraph.text){np(false);y=PH*.62;para(b.epigraph.text,{f:I,sz:11,al:'right',ind:0,pad:20,after:6});if(b.epigraph.source)para('— '+b.epigraph.source,{sz:9,al:'right',ind:0,c:GR,pad:20})}
+ // 4. mundarija uchun joy
+ const tocN=Math.max(1,Math.ceil(b.plan.length/22)),tocFirst=doc.getPageCount();for(let k=0;k<tocN;k++)np();
+ // 5. boblar
+ const starts=[];
+ for(let i=0;i<b.plan.length;i++){const c=b.plan[i];np();starts.push(doc.getPageCount());y=PH-MT-44;
+  para(`${i+1}-${un}`.toUpperCase(),{f:B,sz:8.5,al:'center',ind:0,c:ACC,after:6});para(c.title,{f:B,sz:18,lh:23,al:'center',ind:0,after:6});
+  page.drawRectangle({x:PW/2-14,y:y-10,width:28,height:1.5,color:ACC});y-=30;
+  if(isJpg(b.ill&&b.ill[i])){const im=await jpg(b.ill[i]);if(im){const h=TW*im.height/im.width;page.drawImage(im,{x:ML,y:y-h,width:TW,height:h});y-=h+16}}
+  body(b.ch[i]||'')}
+ if(M.about){np();y=PH-MT-44;para('Muallif haqida',{f:B,sz:16,al:'center',ind:0,after:16});body(M.about)}
+ // 6. orqa muqova
+ const bp=np(false);bp.drawRectangle({x:0,y:0,width:PW,height:PH,color:hx(bg)});y=PH*.7;
+ para(b.tagline||b.title||'',{f:B,sz:16,lh:21,al:'left',ind:0,c:hx(fg),after:12});if(b.annotation)para(b.annotation,{sz:10.5,al:'left',ind:0,c:hx(fg)});
+ // mundarija
+ let ti=0;for(let k=0;k<tocN;k++){page=doc.getPage(tocFirst+k);y=PH-MT;if(!k){y-=30;para('Mundarija',{f:B,sz:18,al:'center',ind:0,after:18})}
+  for(;ti<b.plan.length&&y-18>MB;ti++){const t=`${ti+1}. ${cl(b.plan[ti].title)}`,pn=String(starts[ti]),pw=W(pn,R,10.5);let s=t;while(W(s,R,10.5)>TW-pw-24&&s.length>4)s=s.slice(0,-2);if(s!==t)s=s.trimEnd()+'…';
+   y-=18;page.drawText(s,{x:ML,y,size:10.5,font:R,color:INK});const dx0=ML+W(s,R,10.5)+6,dx1=ML+TW-pw-6;for(let x=dx0;x<dx1;x+=4.5)page.drawText('.',{x,y,size:10.5,font:R,color:GR});page.drawText(pn,{x:ML+TW-pw,y,size:10.5,font:R,color:INK})}}
+ // bet raqamlari
+ doc.getPages().forEach((p,k)=>{if(!numbered.has(k))return;const s=String(k+1),sw=W(s,R,8.5);p.drawText(s,{x:(PW-sw)/2,y:30,size:8.5,font:R,color:GR})});
+ const bytes=await doc.save();dlFile(slug(b.title)+'.pdf',new Blob([bytes],{type:'application/pdf'}));toast(`PDF tayyor: ${doc.getPageCount()} bet`)});
 
 /* ---------- export: PDF, EPUB, share ---------- */
 const SITE=/^https?:/.test(location.protocol)?location.origin+location.pathname:'https://oybek2009-chess.github.io/kitob-ustaxonasi/';
