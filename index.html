@@ -1425,7 +1425,8 @@ const mkAI=c=>{const call=async(prompt,o={})=>{let text='';
     if(e&&(e.code==='rate_limited'||e.code==='overloaded'||e.code==='free_down')&&k<2&&!text){await sleep((e.retry||(k?25:10))*1000);continue}
     throw Object.assign({},e,{text:e.text||text})}}};
  const f=(p,o)=>call(p,o);
- f.json=async(p,o={})=>parseJSON((await call(p+"\n\nJavob sifatida faqat bitta to'g'ri JSON obyektini qaytar: izohsiz, markdown belgilarisiz.",{...o,json:true})).text);
+ f.json=async(p,o={})=>{let last;for(let k=0;k<3;k++){const r=await call(p+"\n\nJavob sifatida faqat bitta to'g'ri JSON obyektini qaytar: izohsiz, markdown belgilarisiz.",{...o,json:true});
+  try{return parseJSON(r.text)}catch(e){last=e;if(o.signal&&o.signal.aborted)throw{code:'cancelled'}}}throw last};
  f.prov=c.prov;return f};
 const ai=async()=>{
  if(window.__ai)return window.__ai;if(AIs)return AIs;
@@ -1799,7 +1800,12 @@ const writeCh=async(b,i,extra='',fresh=false)=>{
  try{
   for(;j<k;j++){RUN.j=j;renderTools();const pre=base?base+'\n\n':'';
    RUN.phase='yoz';const r=await s(chPrompt(b,i,extra,j,k,base),{modelTier:b.tier,signal:ctl.signal,cache:false,onText:({text})=>{RUN.text=pre+text;streamPaint()}});
-   const txt=await polish(s,b,i,tidy(r.text),pre,ctl,b.qa??2);
+   let raw=noHead(tidy(r.text));const per=Math.round((b.size||1300)/k);
+   // AI qisqa yozsa, shu bo'lakni davom ettirishni so'raymiz (bepul modellar ko'pincha qisqa yozadi)
+   for(let x=0;x<3&&!r.truncated&&words(raw)<per*.75;x++){const need=per-words(raw);
+    const r2=await s(chPrompt(b,i,(extra?extra+' ':'')+`Bu bo'lak hali qisqa. Aynan to'xtagan joydan davom etib, yana kamida ${need} so'z yoz: sahnani, dialoglarni va tafsilotlarni rivojlantir. Oldingi matnni takrorlama.`,j,k,pre+raw),{modelTier:b.tier,signal:ctl.signal,cache:false,onText:({text})=>{RUN.text=pre+raw+'\n\n'+text;streamPaint()}});
+    const add=noHead(tidy(r2.text));if(words(add)<40)break;raw=raw+'\n\n'+add}
+   const txt=await polish(s,b,i,raw,pre,ctl,b.qa??2);
    base=tidy(pre+txt);b.ch[i]=base;b.cp[i]=j+1;b.updated=Date.now();await Store.saveCh(b,i);await Store.saveBook(b);
   }
   b.chDone[i]=true;b.updated=Date.now();await Store.saveBook(b);RUN=null;renderBook();return true;
@@ -1813,6 +1819,7 @@ const reviewCh=async(b,i)=>{const s=await ai();if(!s)return noAI();
   b.ch[i]=tidy(out.join('\n\n'));b.updated=Date.now();await Store.saveCh(b,i);await Store.saveBook(b);toast("Tekshirildi: mantiq, uslub va imlo tuzatildi")}
  catch(e){if(out.length){b.ch[i]=tidy([...out,...parts.slice(out.length)].join('\n\n'));await Store.saveCh(b,i)}if(e&&e.code!=='cancelled')toast(errTxt(e))}
  RUN=null;renderBook()};
+const noHead=t=>String(t).replace(/^\s*(?:#+\s*)?(?:\d+\s*-?\s*(?:bob|qism|bo'lim|parda|hikoya|глава|бўлим|боб)\b|(?:bob|chapter)\s+\d+)[^\n]*\n+/i,'');
 const tidy=t=>String(t).replace(/\*\*(.+?)\*\*/g,'$1').replace(/^\s*#\s+/gm,'## ').replace(/\n{3,}/g,'\n\n').trim();
 const writeAll=async b=>{
  for(let i=0;i<b.plan.length;i++){if(b.chDone[i])continue;const ok=await writeCh(b,i);if(!ok)break}
