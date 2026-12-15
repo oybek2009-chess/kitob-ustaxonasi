@@ -308,27 +308,79 @@ details>.grid,details>.cgs{margin-top:18px}
 @media(max-width:900px){.fwrap{grid-template-columns:minmax(0,1fr)}.fprev{border-left:0;border-bottom:1px solid var(--line);order:-1;padding:20px}.fprev .in{position:static;display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center}.fprev .pvk{grid-column:1/-1;margin:0}.pvm{margin-top:0}.pvm .big{font-size:24px}.pvm .tags{display:none}}
 @media(max-width:600px){.go .msg:not(.err){display:none}.go button{width:100%}.nsteps li{padding-right:10px;font-size:13px}}
 /* reader */
-.rd{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:calc(100dvh - 100px)}
-.rside{background:var(--p1);border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:100px;height:calc(100dvh - 100px);overflow-y:auto}
-.rside .mini{width:110px;margin:0 6px 14px}
-.rside h4{font:700 18px/1.2 Fraunces,serif;margin:0 6px 2px}
-.rside .m{font-size:13px;color:var(--mute);margin:0 6px 16px}
+.rd{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100dvh - 100px)}
+.rd.focus{grid-template-columns:minmax(0,1fr)}.rd.focus .rside{display:none}
+.rside{--sb:#333;--sa:var(--acc);background:linear-gradient(180deg,color-mix(in srgb,var(--sb) 42%,var(--p1)) 0,var(--p1) 320px);border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:100px;height:calc(100dvh - 100px);overflow-y:auto}
+.rsh{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:end;padding:4px 6px 20px}
+.rsh .mini{width:96px;transform:rotate(-3deg);box-shadow:0 18px 30px -14px #000;transition:transform .3s}
+.rsh .mini:hover{transform:rotate(0) scale(1.04)}
+.rsh h4{font:900 19px/1.1 Fraunces,serif;margin:0 0 4px;overflow-wrap:anywhere}
+.rsh .m{font-size:12.5px;color:var(--mute);margin:0}
+.pring{--p:0;position:relative;width:74px;height:74px;border-radius:50%;background:conic-gradient(var(--sa) calc(var(--p)*1%),#ffffff1c 0);display:grid;place-items:center;margin-top:12px}
+.pring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--p1)}
+.pring b{position:relative;font:900 19px/1 Fraunces,serif;text-align:center}
+.pring b small{display:block;font:700 9.5px Manrope,sans-serif;color:var(--mute);margin-top:3px}
 .parts{list-style:none;margin:0;padding:0}
-.parts button{width:100%;text-align:left;border-radius:10px;background:transparent;font-weight:600;font-size:15px;padding:8px 10px;min-height:42px;display:flex;gap:8px;align-items:center}
+.parts button{width:100%;text-align:left;border-radius:10px;background:transparent;font-weight:600;font-size:14.5px;padding:7px 10px;min-height:40px;display:flex;gap:10px;align-items:center;color:var(--ink)}
+.parts button:hover{background:#ffffff0d}
 .parts button.on{background:var(--ink);color:var(--bg)}
-.parts .k{font-size:12px;color:var(--mute);margin-left:auto;font-weight:600}
-.parts button.on .k{color:#555}
-.parts .dot{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
-.parts .dot.ok{background:#3ddc84}.parts .dot.w{background:var(--acc);animation:bl 1s infinite}
-@keyframes bl{50%{opacity:.2}}
-.parts .grp{font-size:12px;color:var(--mute);padding:14px 10px 4px;font-weight:700}
+.parts button>span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.parts .k{font-size:11.5px;color:var(--mute);margin-left:auto;font-weight:700;flex:none}
+.parts button.on .k{color:#666}
+.parts .pn{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 11px Manrope,sans-serif;background:var(--p2);color:var(--mute)}
+.parts .pn.ok{background:var(--sa);color:#111}.parts .pn.w{background:var(--acc);color:#fff;animation:bl 1s infinite}
+.parts button.on .pn{box-shadow:0 0 0 2px var(--bg)}
+.parts .ic2{flex:none;width:24px;text-align:center;color:var(--mute);font-size:13px}
+@keyframes bl{50%{opacity:.35}}
+.parts .grp{font:800 10.5px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:16px 10px 6px}
 .rmain{display:flex;flex-direction:column;min-width:0}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);position:sticky;top:100px;background:var(--bg);z-index:5}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--line);position:sticky;top:100px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);z-index:5}
 .tools .sp{flex:1}
-.tools button{min-height:40px;padding:0 16px;font-size:14px}
+.tools button{min-height:40px;padding:0 15px;font-size:14px}
+.tools .done{color:#3ddc84;font-weight:800}
+.bpg{display:grid;gap:5px;font:600 12.5px Manrope,sans-serif;color:var(--mute)}
+.bpg b{color:var(--ink);font:900 17px Fraunces,serif}
 .bar{height:6px;background:var(--p2);border-radius:9px;overflow:hidden;width:160px}
-.bar i{display:block;height:100%;background:var(--acc);width:0}
-.stage{padding:36px 20px 100px;display:flex;justify-content:center}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+.tst{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.tst span{color:var(--mute);font-weight:700}
+.tst .qp{background:var(--p2);color:var(--ink);padding:3px 9px;border-radius:999px;font-size:12px}
+.pulse{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 var(--acc);animation:pu 1.4s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 10px #ff3d2e00}}
+.rset,.exp{display:flex;align-items:center;gap:4px;background:var(--p1);border-radius:999px;padding:4px}
+.rset button,.exp button{min-height:34px;padding:0 11px;font-size:13px;background:transparent;color:var(--ink);border-radius:999px}
+.rset button.on{background:var(--ink);color:var(--bg)}
+.rset .sw{width:26px;min-height:26px;height:26px;padding:0;border:2px solid #ffffff30}
+.rset .sw.on{box-shadow:0 0 0 2px var(--acc);border-color:transparent}
+.sw-oq{background:#fff!important}.sw-qogoz{background:#f1e6cc!important}.sw-tun{background:#202024!important}
+.rprog{position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none}
+.rprog i{display:block;height:100%;width:0;background:var(--gc,var(--acc))}
+.stage{padding:40px 20px 100px;display:grid;justify-items:center;gap:26px}
+.pnav{width:100%;max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pnav button{display:grid;gap:4px;text-align:left;background:var(--p1);border-radius:16px;padding:16px 18px;min-height:76px;color:var(--ink);font-weight:400;border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.pnav button:hover{transform:translateY(-3px);border-color:var(--gc,var(--acc))}
+.pnav .nx{text-align:right;grid-column:2}
+.pnav small{font:800 11px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pnav b{font:700 17px/1.25 Fraunces,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.page.rdp{--gk:color-mix(in srgb,var(--gc,#ff3d2e) 70%,#000);background-image:linear-gradient(90deg,#00000012,transparent 5%);transition:background-color .3s,color .3s}
+.page.prose,.page.poetry{font-size:var(--fs,18px)}
+.th-qogoz .page.rdp{background-color:#f3e9d2;color:#2a2016}
+.th-tun .page.rdp{--gk:var(--gc,#ff3d2e);background-color:#18181b;color:#d9d3c5;background-image:linear-gradient(90deg,#ffffff08,transparent 5%);box-shadow:0 30px 80px -30px #000,0 0 0 1px #2a2a2f}
+.th-tun .page.rdp .wait{border-color:#34343a;color:#aaa}
+.th-tun .page.rdp .soft{background:#2a2a2f!important;color:#eee!important}
+.th-tun .titul .s,.th-tun .titul .g,.th-tun .titul .pub,.th-tun .epi cite{color:#9a958b}
+.th-tun .toc li button{border-color:#2c2c31}
+.rh{display:flex;justify-content:space-between;gap:20px;font:700 10.5px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.5;margin:-28px 0 46px;padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.rh span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chop{text-align:center;margin-bottom:46px}
+.chop .cn{display:block;font:900 clamp(84px,13vw,150px)/.9 Fraunces,serif;color:transparent;-webkit-text-stroke:2px var(--gk);letter-spacing:-.02em}
+.page .chop .num{color:var(--gk);margin:14px 0 8px}
+.chop h2{margin:0 auto;max-width:540px}
+.corn{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gk);margin-top:22px;font-size:14px}
+.corn i{width:64px;height:1px;background:currentColor}
+.pf{margin-top:50px;text-align:center;font:700 11.5px Manrope,sans-serif;letter-spacing:.14em;opacity:.5}
+.toc li button em{font:600 13px Manrope,sans-serif;font-style:normal;opacity:.6;padding-top:4px}
+.toc .ld{flex:1;border-bottom:1.5px dotted currentColor;opacity:.25;margin-bottom:8px;min-width:20px}
 .page{width:100%;max-width:760px;background:var(--paper);color:#16161a;padding:64px clamp(22px,8vw,84px) 80px;box-shadow:0 30px 80px -30px #000;font:18px/1.75 Literata,Georgia,serif;border-radius:2px}
 .page.cvp{padding:0;background:none;box-shadow:none;max-width:480px}
 .page h2{font:900 clamp(30px,4vw,44px)/1.05 Fraunces,serif;letter-spacing:-.02em;margin:0 0 32px}
@@ -336,7 +388,7 @@ details>.grid,details>.cgs{margin-top:18px}
 .page p{margin:0 0 .9em}
 .page.prose .txt p{text-indent:1.6em;margin:0 0 .35em}
 .page.prose .txt p:first-child{text-indent:0}
-.page.prose .txt p:first-child::first-letter{font:900 3.4em/.8 Fraunces,serif;float:left;margin:.08em .1em 0 0;color:var(--acc)}
+.page.prose .txt p:first-child::first-letter{font:900 3.4em/.8 Fraunces,serif;float:left;margin:.08em .1em 0 0;color:var(--gk,var(--acc))}
 .page h3{font:700 22px/1.3 Fraunces,serif;margin:1.4em 0 .6em}
 .page .sep{text-align:center;text-indent:0!important;letter-spacing:.5em;margin:1.2em 0}
 .page.poetry .txt p{text-indent:0;margin:0 0 1.2em}
@@ -359,7 +411,7 @@ details>.grid,details>.cgs{margin-top:18px}
 .epi cite{font:600 14px Manrope,sans-serif;margin-top:10px;color:#666;font-style:normal}
 .toc ol{list-style:none;padding:0;margin:0}
 .toc li button{all:unset;cursor:pointer;display:flex;gap:14px;width:100%;padding:12px 0;border-bottom:1px solid #e4e4e4;font:18px/1.4 Literata,serif}
-.toc li span{font:800 14px Manrope,sans-serif;color:var(--acc);width:28px;flex:none;padding-top:3px}
+.toc li span{font:800 14px Manrope,sans-serif;color:var(--gk,var(--acc));width:28px;flex:none;padding-top:3px}
 .back{background:var(--bg2);color:var(--fg);min-height:820px;font-family:Manrope,sans-serif}
 .back .tg{font:900 30px/1.15 Fraunces,serif;margin:0 0 28px}
 .back .an{font:17px/1.7 Literata,serif;opacity:.9}
@@ -409,15 +461,15 @@ footer a{color:var(--ink)}
  .hero{grid-template-columns:minmax(0,1fr);padding-top:32px}.fan{height:340px}
  .rd{grid-template-columns:minmax(0,1fr)}
  .rside{position:static;height:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line)}
- .rside .mini{display:none}
- .parts{display:flex;overflow-x:auto;gap:4px;padding-bottom:6px}
+ .rsh{grid-template-columns:64px minmax(0,1fr);align-items:center;padding-bottom:12px}.rsh .mini{width:64px}.pring{display:none}
+ .parts{display:flex;overflow-x:auto;gap:4px;padding-bottom:6px}.parts button>span:nth-child(2){max-width:180px}
  .parts li{flex:none}.parts .grp{display:none}
  .tools{top:100px}
 }
 @media(max-width:600px){
 
  .fbody,.fhead{padding:20px}.go{padding:18px 20px}
- .stage{padding:16px 8px 80px}.page{padding:40px 20px 56px}
+ .stage{padding:16px 8px 80px}.page{padding:40px 20px 56px}.pnav{grid-template-columns:minmax(0,1fr)}.pnav .nx{grid-column:1}.rh{margin-top:-14px}.exp{display:none}.tools{position:relative;top:auto}
  .titul{min-height:600px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -526,11 +578,11 @@ footer a{color:var(--ink)}
 </main>
 
 <main id="v-kitob" class="view" hidden>
- <div class="rd">
+ <div class="rd" id="rd">
   <aside class="rside" id="rside"></aside>
   <div class="rmain">
    <div class="tools" id="tools"></div>
-   <div class="stage"><article class="page" id="page"></article></div>
+   <div class="stage"><article class="page" id="page"></article><nav class="pnav" id="pnav" aria-label="Sahifalar"></nav></div>
   </div>
  </div>
 </main>
@@ -661,6 +713,8 @@ const COMMON=[
 const TXT=[['joy',"Joy va davr","Masalan: 1990-yillar, Farg'ona"],['qahramon',"Bosh qahramon","Ismi, yoshi, xarakteri"],['goya',"Asosiy g'oya / mavzu","Kitob nima haqida o'ylatadi?"],['albatta',"Albatta bo'lsin","Sahna, timsol, ibora..."],['taqiq',"Bo'lmasin","Nimalardan qochish kerak"]];
 const LANG=["O'zbek (lotin)","O'zbek (kirill)","Rus","Ingliz"];
 const SIZE={"Qisqa (~700 so'z)":700,"O'rtacha (~1300 so'z)":1300,"Uzun (~2200 so'z)":2200};
+const VOL={"Qissa (~60 bet)":60,"Qisqa roman (~120 bet)":120,"To'liq kitob (~200 bet)":200,"Katta roman (~300 bet)":300};
+const WPP=250,PART_W=1500,VDEF="To'liq kitob (~200 bet)";
 const TIER={"Tez":"quick","Muvozanat":"default","Eng kuchli":"complex"};
 const LIC=["Barcha huquqlar himoyalangan","CC BY 4.0 — manba ko'rsatilsa erkin foydalanish","CC BY-NC 4.0 — notijorat foydalanish","CC BY-NC-ND 4.0 — notijorat, o'zgartirishsiz","Jamoat mulki (CC0)"];
 const COVST=["illyustrativ","minimal","geometrik","retro","sirli"];
@@ -862,9 +916,9 @@ const upd=()=>{const g=SEL;if(!g||!$('pr'))return updSteps([!!g,0,0,0]);
  const t=wd.length?wd.slice(0,5).join(' ').replace(/[.,;:!?]+$/,'')+(wd.length>5?'…':''):g.n;
  $('prc').textContent=idea.length+' / 1500';
  $('pv').innerHTML=coverHTML({id:'pv-'+g.id,genre:g.id,title:t,meta:{author:au||'Muallif',cst},cover:{}},{mini:1});
- const n=+val('nCh')||g.ch,sz=SIZE[val('size')]||1300,w=n*sz,ks=[...g.x.map(s=>'x_'+s.k),...COMMON.map(s=>'c_'+s.k),...TXT.map(([k])=>'t_'+k)],ch=ks.filter(id=>val(id));
+ const n=+val('nCh')||g.ch,pgs=VOL[val('vol')]||200,w=pgs*WPP,ks=[...g.x.map(s=>'x_'+s.k),...COMMON.map(s=>'c_'+s.k),...TXT.map(([k])=>'t_'+k)],ch=ks.filter(id=>val(id));
  $('nChV').textContent=n;
- $('pvm').innerHTML=`<div class="big">≈ ${fmt(w)} so'z<small>taxminan ${Math.max(1,Math.round(w/260))} bet · ${n} ${gUnit(g)} · ${esc(val('lang'))}</small></div>
+ $('pvm').innerHTML=`<div class="big">≈ ${pgs} bet<small>~${fmt(w)} so'z · ${n} ${gUnit(g)} × ~${fmt(Math.round(w/n/50)*50)} so'z · ${esc(val('lang'))}</small></div>
  <div><div class="pvk" style="margin:0 0 8px">Siz belgilagan: ${ch.length} / ${ks.length}</div><div class="meter"><i style="width:${Math.round(ch.length/ks.length*100)}%"></i></div></div>
  <div class="tags">${ch.slice(0,9).map(id=>`<span>${esc(val(id).slice(0,34))}</span>`).join('')||'<span>Qolganini AI tanlaydi</span>'}</div>`;
  updSteps([1,!!idea,ch.length>0,0]);
@@ -884,9 +938,9 @@ const selectGenre=id=>{
    <div class="grid">${TXT.map(([k,l,ph])=>inp('t_'+k,l,ph)).join('')}</div></section>
   <section class="blk"><h3 class="bh"><i>04</i>Hajm va sifat</h3>
    <div class="grid">
-    <label class="rng">${g.kind==='poetry'?"Bo'limlar soni":g.kind==='stories'?"Hikoyalar soni":"Boblar soni"}<span class="rv" id="nChV">${g.ch}</span><input type="range" id="nCh" min="3" max="20" value="${g.ch}"></label>
+    <label class="rng">${g.kind==='poetry'?"Bo'limlar soni":g.kind==='stories'?"Hikoyalar soni":"Boblar soni"}<span class="rv" id="nChV">${g.ch}</span><input type="range" id="nCh" min="3" max="30" value="${g.ch}"></label>
     ${sel('lang',"Kitob tili",LANG,false,LANG[0])}</div>
-   <div class="cgs">${chipg('size',g.kind==='poetry'?"Bo'lim hajmi":"Bob hajmi",Object.keys(SIZE),"O'rtacha (~1300 so'z)",false)}${chipg('tier',"AI sifati",Object.keys(TIER),"Muvozanat",false)}</div></section>
+   <div class="cgs">${chipg('vol',"Kitob hajmi",Object.keys(VOL),VDEF,false)}${chipg('tier',"AI sifati",Object.keys(TIER),"Muvozanat",false)}</div></section>
   <details><summary>Muqova va nashr ma'lumotlari</summary>
    <div class="cgs">${chipg('m_cst',"Muqova uslubi",COVST.map(cap),"Illyustrativ",false)}</div>
    <div class="grid">
@@ -921,10 +975,10 @@ const createBook=async()=>{
  const g=SEL,idea=val('pr');
  if(!idea){$('goMsg').textContent="G'oyangizni yozing: bir-ikki gap ham yetadi.";$('goMsg').className='msg err';$('pr').focus();return}
  const set={};g.x.forEach(s=>{const v=val('x_'+s.k);if(v)set[s.l]=v});COMMON.forEach(s=>{const v=val('c_'+s.k);if(v)set[s.l]=v});TXT.forEach(([k,l])=>{const v=val('t_'+k);if(v)set[l]=v});
- const b={id:uid(),genre:g.id,idea,set,n:Math.min(20,Math.max(3,+val('nCh')||g.ch)),size:SIZE[val('size')]||1300,lang:val('lang')||LANG[0],tier:TIER[val('tier')]||'default',
+ const b={id:uid(),genre:g.id,idea,set,n:Math.min(30,Math.max(3,+val('nCh')||g.ch)),pages:VOL[val('vol')]||200,lang:val('lang')||LANG[0],tier:TIER[val('tier')]||'default',
   meta:{author:val('m_author'),cst:val('m_cst').toLowerCase()||'illyustrativ',pub:val('m_pub'),city:val('m_city'),year:val('m_year')||String(YEAR),ed:val('m_ed'),isbn:val('m_isbn'),udk:val('m_udk'),contact:val('m_contact'),lic:val('m_lic')||LIC[0],ded:val('m_ded'),about:val('m_about'),epi:$('m_epi').checked,ai:$('m_ai').checked,fic:$('m_fic').checked},
-  title:'',plan:[],chDone:{},ch:{},created:Date.now(),updated:Date.now(),status:'plan',_loaded:true};
- BOOKS.push(b);CUR=b;PART='reja';await Store.saveBook(b);go('kitob');makePlan(b);
+  title:'',plan:[],chDone:{},ch:{},cp:{},created:Date.now(),updated:Date.now(),status:'plan',_loaded:true};
+ b.size=Math.round(b.pages*WPP/b.n);BOOKS.push(b);CUR=b;PART='reja';await Store.saveBook(b);go('kitob');makePlan(b);
 };
 
 /* ---------- prompts ---------- */
@@ -938,7 +992,7 @@ const planPrompt=b=>{const g=gOf(b.genre),unit=g.kind==='poetry'?"bo'lim (har bi
 
 ${brief(b)}
 
-${b.n} ta ${unit} bo'lsin. Har bir ${unit} rejasida aniq voqealar, burilishlar va qahramonlar rivoji bo'lsin; reja boshdan oxirigacha yaxlit syujet chizig'ini bersin.
+${b.n} ta ${unit} bo'lsin. Kitob hajmi taxminan ${tgtPages(b)} bet (~${fmt(b.n*b.size)} so'z), har bir ${unit} ~${fmt(b.size)} so'z.${b.size>1800?` ${unit[0].toUpperCase()+unit.slice(1)}lar uzun, shuning uchun har birining mazmuni 5-7 jumladan iborat bo'lib, bir nechta sahnani qamrasin.`:''} Har bir ${unit} rejasida aniq voqealar, burilishlar va qahramonlar rivoji bo'lsin; reja boshdan oxirigacha yaxlit syujet chizig'ini bersin.
 ${b.meta.epi?"Epigraf: o'zing yozgan qisqa hikmat yoki keng tarqalgan xalq maqoli bo'lsin. Mashhur shaxslar nomidan to'qima iqtibos yozma.":''}
 ${b.meta.ded?'':"Bag'ishlov uchun qisqa (bir jumla) samimiy matn yoz."}
 
@@ -946,9 +1000,9 @@ Muqova uchun abstrakt yoki ramziy illyustratsiyani SVG qilib chiz: viewBox="0 0 
 
 Faqat bitta JSON qaytar, boshqa matn yozma:
 {"title":"kitob nomi","subtitle":"qisqa sarlavhaosti yoki bo'sh","tagline":"orqa muqova uchun bitta kuchli jumla","annotation":"90-130 so'zli annotatsiya","dedication":"","epigraph":{"text":"","source":""},"characters":[{"name":"","role":"","desc":"bir jumla"}],"world":"olam/makon haqida 2 jumla","chapters":[{"title":"","summary":"3-4 jumlali aniq mazmun"}],"cover":{"bg":"#RRGGBB","fg":"#RRGGBB","accent":"#RRGGBB","svg":"<svg ...>...</svg>"}}`};
-const chPrompt=(b,i,extra)=>{const g=gOf(b.genre),p=b.plan[i],prev=i>0?(b.ch[i-1]||'').slice(-1400):'';
- const fmt=g.kind==='poetry'?`Bu bo'limdagi she'rlarni yoz. Har bir she'r sarlavhasini "## " bilan boshla. Misralar alohida qatorda, bandlar orasida bitta bo'sh qator. Jami taxminan ${Math.round(b.size/4)} so'z.`
-  :`Taxminan ${b.size} so'z yoz. Xatboshilar orasida bitta bo'sh qator qoldir. Dialoglarni o'zbek an'anasiga ko'ra tire (—) bilan yoz. Sahna almashsa "***" alohida qatorda.`;
+const chPrompt=(b,i,extra,j=0,k=1,sofar='')=>{const g=gOf(b.genre),p=b.plan[i],prev=i>0&&!j?(b.ch[i-1]||'').slice(-1400):'',per=Math.round(b.size/k),un=g.kind==='poetry'?"bo'lim":g.kind==='stories'?'hikoya':'bob';
+ const fmt=g.kind==='poetry'?`Bu bo'limdagi she'rlarni yoz. Har bir she'r sarlavhasini "## " bilan boshla. Misralar alohida qatorda, bandlar orasida bitta bo'sh qator. Jami taxminan ${per} so'z.`
+  :`Taxminan ${per} so'z yoz. Xatboshilar orasida bitta bo'sh qator qoldir. Dialoglarni o'zbek an'anasiga ko'ra tire (—) bilan yoz. Sahna almashsa "***" alohida qatorda.`;
  return `Sen kuchli, o'ziga xos ovozga ega badiiy yozuvchisan. Kitobning ${i+1}-${g.kind==='poetry'?"bo'limini":g.kind==='stories'?'hikoyasini':'bobini'} yoz.
 
 ${brief(b)}
@@ -963,6 +1017,8 @@ ${b.plan.map((c,j)=>`${j+1}. ${c.title} — ${c.summary}`).join('\n')}
 
 HOZIR YOZILADIGAN: ${i+1}. "${p.title}" — ${p.summary}
 ${prev?`Oldingi qismning oxiri (davomiylik uchun):\n"""${prev}"""`:''}
+${k>1?`Bu ${un} uzun va ${k} bo'lakda yoziladi. Hozir ${j+1}-bo'lakni yoz. ${j<k-1?`${un[0].toUpperCase()+un.slice(1)}ni bu bo'lakda tugatma: voqea keyingi bo'lakda davom etadi. Bo'lak tabiiy nuqtada to'xtasin.`:`Bu oxirgi bo'lak: ${un}ni mantiqiy yakunla.`}`:''}
+${sofar?`Shu ${un}ning hozirgacha yozilgan qismi oxiri. Aynan shu joydan davom et, takrorlama:\n"""${sofar.slice(-1800)}"""`:''}
 ${extra?`Muallifning qo'shimcha ko'rsatmasi: ${extra}`:''}
 
 Talablar: ${fmt} Ko'rsat, aytma: his-tuyg'ularni harakat, detal va dialog orqali ber. Klishelardan qoch. Faqat matnning o'zini yoz: sarlavhasiz, izohsiz, markdown yulduzchalarisiz.`};
@@ -977,7 +1033,7 @@ const makePlan=async b=>{
   if(!r||!Array.isArray(r.chapters)||!r.chapters.length)throw{code:'invalid_json'};
   b.title=String(r.title||'Nomsiz kitob');b.subtitle=String(r.subtitle||'');b.tagline=String(r.tagline||'');b.annotation=String(r.annotation||'');
   b.world=String(r.world||'');b.chars=(r.characters||[]).slice(0,12).map(c=>({name:String(c.name||''),role:String(c.role||''),desc:String(c.desc||'')}));
-  b.plan=r.chapters.slice(0,20).map(c=>({title:String(c.title||''),summary:String(c.summary||'')}));
+  b.plan=r.chapters.slice(0,30).map(c=>({title:String(c.title||''),summary:String(c.summary||'')}));
   if(!b.meta.ded)b.aiDed=String(r.dedication||'');
   b.epigraph=b.meta.epi&&r.epigraph&&r.epigraph.text?{text:String(r.epigraph.text),source:String(r.epigraph.source||'')}:null;
   const c=r.cover||{};b.cover={bg:hex(c.bg,''),fg:hex(c.fg,''),accent:hex(c.accent,''),svg:typeof c.svg==='string'&&c.svg.length<20000?c.svg:'',v:Date.now()};
@@ -985,15 +1041,21 @@ const makePlan=async b=>{
  }catch(e){b.err=errTxt(e)}
  RUN=null;renderBook();
 };
-const writeCh=async(b,i,extra='')=>{
+const writeCh=async(b,i,extra='',fresh=false)=>{
  const s=await ai();if(!s){toast("AI faqat Claude ichida ishlaydi.");return false}
- const ctl=new AbortController();RUN={type:'ch',i,ctl,text:''};PART='c'+i;renderBook();
+ const k=Math.max(1,Math.ceil((b.size||1300)/PART_W));b.cp=b.cp||{};
+ let j=0,base='';
+ if(!fresh&&!extra&&!b.chDone[i]&&b.ch[i]&&b.cp[i]>0&&b.cp[i]<k){j=b.cp[i];base=b.ch[i]}
+ const ctl=new AbortController();RUN={type:'ch',i,ctl,text:base,j,k};PART='c'+i;renderBook();
  try{
-  const r=await s(chPrompt(b,i,extra),{modelTier:b.tier,signal:ctl.signal,cache:false,onText:({text})=>{RUN.text=text;streamPaint()}});
-  b.ch[i]=tidy(r.text);b.chDone[i]=true;b.updated=Date.now();
-  await Store.saveCh(b,i);await Store.saveBook(b);RUN=null;renderBook();return !r.truncated||true;
+  for(;j<k;j++){RUN.j=j;renderTools();const pre=base?base+'\n\n':'';
+   const r=await s(chPrompt(b,i,extra,j,k,base),{modelTier:b.tier,signal:ctl.signal,cache:false,onText:({text})=>{RUN.text=pre+text;streamPaint()}});
+   base=tidy(pre+r.text);b.ch[i]=base;b.cp[i]=j+1;b.updated=Date.now();await Store.saveCh(b,i);await Store.saveBook(b);
+  }
+  b.chDone[i]=true;b.updated=Date.now();await Store.saveBook(b);RUN=null;renderBook();return true;
  }catch(e){const part=e&&e.text;RUN=null;if(e&&e.code!=='cancelled')toast(errTxt(e));
-  if(part&&e.code!=='refused'){b.ch[i]=tidy(part);b.chDone[i]=false;await Store.saveCh(b,i)}renderBook();return false}
+  if(part&&e.code!=='refused')b.ch[i]=tidy((base?base+'\n\n':'')+part);else if(base)b.ch[i]=base;
+  b.chDone[i]=false;await Store.saveCh(b,i);await Store.saveBook(b);renderBook();return false}
 };
 const tidy=t=>String(t).replace(/\*\*(.+?)\*\*/g,'$1').replace(/^\s*#\s+/gm,'## ').replace(/\n{3,}/g,'\n\n').trim();
 const writeAll=async b=>{
@@ -1024,19 +1086,39 @@ const parts=b=>{const m=b.meta||{},P=[['reja','Reja va sozlamalar','x'],['cover'
  if(m.about)P.push(['muallif','Muallif haqida']);
  P.push(['orqa','Orqa muqova'],['nashr',"Nashr ma'lumotlari",'x']);return P};
 const totalW=b=>b.plan.reduce((a,_,i)=>a+words(b.ch[i]),0);
+const tgtPages=b=>b.pages||Math.max(1,Math.round((b.plan.length||b.n||1)*(b.size||1300)/WPP));
+const roman=n=>{let r='';[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].forEach(([v,l])=>{while(n>=v){r+=l;n-=v}});return r};
+const pageMap=b=>{const P=parts(b),f=P.findIndex(x=>x[2]==='ch');let p=P.slice(0,f<0?P.length:f).filter(x=>x[2]!=='x').length;return b.plan.map((_,i)=>{const st=p+1,w=words(b.ch[i]||'');p+=w?Math.max(1,Math.ceil(w/WPP)):0;return [st,Math.max(st,p)]})};
+const RKEY='kitob-ustaxona-read';let RP={th:'oq',fs:18,focus:false};
+try{Object.assign(RP,JSON.parse(localStorage.getItem(RKEY))||{})}catch(e){}
+const applyRP=()=>{$('rd').className='rd th-'+RP.th+(RP.focus?' focus':'');$('rd').style.setProperty('--fs',RP.fs+'px');try{localStorage.setItem(RKEY,JSON.stringify(RP))}catch(e){}};
 const unitName=b=>{const k=gOf(b.genre).kind;return k==='poetry'?"bo'lim":k==='stories'?'hikoya':'bob'};
-const renderBook=()=>{if(!CUR)return;renderSide();renderTools();renderPage();updateNav()};
+const renderBook=()=>{if(!CUR)return;applyRP();renderSide();renderTools();renderPage();renderNav();updateNav();rprog()};
+const navList=b=>parts(b).filter(p=>p[2]!=='x');
+const renderNav=()=>{const b=CUR,el=$('pnav');if(!b||!b.plan.length||(RUN&&RUN.type==='plan')){el.innerHTML='';return}
+ const L=navList(b),ix=L.findIndex(p=>p[0]===PART),pv=ix>0?L[ix-1]:null,nx=ix<0?L[0]:L[ix+1];
+ const lab=p=>p[2]==='ch'?`${p[3]+1}. ${p[1]}`:p[1];
+ el.innerHTML=(pv?`<button class="pv" data-p="${pv[0]}"><small>← Oldingi</small><b>${esc(lab(pv))}</b></button>`:'')+(nx?`<button class="nx" data-p="${nx[0]}"><small>${ix<0?"Kitobni o'qish →":'Keyingi →'}</small><b>${esc(lab(nx))}</b></button>`:'')};
+$('pnav').onclick=e=>{const p=e.target.closest('[data-p]');if(p){PART=p.dataset.p;renderBook();$('page').scrollIntoView({block:'start'});scrollBy(0,-170)}};
+const rprog=()=>{const i=$('rprog');if(!i||VIEW!=='kitob')return;const r=$('page').getBoundingClientRect(),h=r.height-innerHeight+170;i.style.width=Math.min(100,Math.max(0,(170-r.top)/Math.max(1,h)*100))+'%'};
+addEventListener('scroll',rprog,{passive:true});
 const renderSide=()=>{
- const b=CUR;if(!b)return;const P=parts(b),done=b.plan.filter((_,i)=>b.chDone[i]).length;
- $('rside').innerHTML=`<div class="mini">${coverHTML(b,{mini:1,busy:RUN&&RUN.type==='cover'})}</div><h4>${esc(b.title||'Reja tuzilmoqda…')}</h4>
- <div class="m">${esc(gOf(b.genre).n)} · ${b.plan.length?`${done}/${b.plan.length} ${unitName(b)} · ${fmt(totalW(b))} so'z`:'reja yo\'q'}</div>
- <ul class="parts">${P.map(([k,l,t,i],j)=>`${t==='ch'&&i===0?`<li class="grp">Matn</li>`:''}<li><button data-p="${k}" class="${PART===k?'on':''}">${t==='ch'?`<span class="dot ${RUN&&RUN.type==='ch'&&RUN.i===i?'w':b.chDone[i]?'ok':''}"></span>`:''}<span>${t==='ch'?`${i+1}. `:''}${esc(l)}</span>${t==='ch'&&b.ch[i]?`<span class="k">${fmt(words(b.ch[i]))}</span>`:''}</button></li>`).join('')}</ul>`;
+ const b=CUR;if(!b)return;const P=parts(b),done=b.plan.filter((_,i)=>b.chDone[i]).length,{bg,ac}=colsOf(b),tp=tgtPages(b),wp=Math.round(totalW(b)/WPP),pm=pageMap(b);
+ const sd=$('rside');sd.style.setProperty('--sb',bg);sd.style.setProperty('--sa',ac);
+ let grp='';const G2=(k,t)=>t==='x'?'':t==='ch'?'Matn':['cover','titul','huquq','bagish','epigraf','mundarija'].includes(k)?'Kitob boshi':'Kitob oxiri';
+ const IC={reja:'✎',nashr:'⚙',cover:'▣',titul:'T',huquq:'©',bagish:'♡',epigraf:'❝',mundarija:'≡',muallif:'✒',orqa:'▢'};
+ sd.innerHTML=`<div class="rsh"><div class="mini">${coverHTML(b,{mini:1,busy:RUN&&RUN.type==='cover'})}</div><div><h4>${esc(b.title||'Reja tuzilmoqda…')}</h4>
+ <div class="m">${esc(gOf(b.genre).n)}${b.meta&&b.meta.author?' · '+esc(b.meta.author):''}<br>${b.plan.length?`${done}/${b.plan.length} ${unitName(b)} · ${fmt(totalW(b))} so'z`:'reja yo\'q'}</div>
+ ${b.plan.length?`<div class="pring" style="--p:${Math.min(100,Math.round(wp/tp*100))}" title="Yozilgan betlar"><b>${wp}<small>/ ${tp} bet</small></b></div>`:''}</div></div>
+ <ul class="parts">${P.map(([k,l,t,i])=>{const g2=G2(k,t),h=g2&&g2!==grp?`<li class="grp">${g2}</li>`:'';if(g2)grp=g2;
+  return h+`<li><button data-p="${k}" class="${PART===k?'on':''}">${t==='ch'?`<span class="pn ${RUN&&RUN.type==='ch'&&RUN.i===i?'w':b.chDone[i]?'ok':''}">${i+1}</span>`:`<span class="ic2">${IC[k]||'•'}</span>`}<span>${esc(l)}</span>${t==='ch'&&b.ch[i]?`<span class="k">${pm[i][0]}-bet</span>`:''}</button></li>`}).join('')}</ul>`;
 };
 $('rside').onclick=e=>{const p=e.target.closest('[data-p]');if(p){PART=p.dataset.p;renderBook();$('page').scrollIntoView({block:'start'})}};
-const renderTools=()=>{const b=CUR;if(!b)return;const n=b.plan.length,d=b.plan.filter((_,i)=>b.chDone[i]).length;
- $('tools').innerHTML=RUN?`<span class="msg">${RUN.type==='plan'?'Reja tuzilmoqda…':RUN.type==='cover'?'Muqova chizilmoqda…':`${RUN.i+1}-${unitName(b)} yozilmoqda…`}</span><div class="bar"><i style="width:${n?d/n*100:5}%"></i></div><span class="sp"></span><button class="hot" id="stop">To'xtatish</button>`
- :`${n?`${d===n?'<span class="msg" style="color:#3ddc84;font-weight:700">Kitob tayyor</span>':`<button class="hot" id="all">${d?`Davom ettirish (${n-d} qoldi)`:'Butun kitobni yozish'}</button>`}<div class="bar"><i style="width:${d/n*100}%"></i></div><span class="msg">${d}/${n}</span>`:''}<span class="sp"></span>
- ${n?`<button id="dlH">HTML yuklab olish</button><button id="dlT">TXT</button><button id="cp">Nusxalash</button>`:''}<button class="ghost" id="delB">O'chirish</button>`;
+const renderTools=()=>{const b=CUR;if(!b)return;const n=b.plan.length,d=b.plan.filter((_,i)=>b.chDone[i]).length,tp=tgtPages(b),wp=Math.round(totalW(b)/WPP);
+ const rs=`<div class="rset" role="group" aria-label="O'qish sozlamalari">${[['oq','Oq'],['qogoz',"Qog'oz"],['tun','Tun']].map(([t,l])=>`<button class="sw sw-${t}${RP.th===t?' on':''}" data-th="${t}" title="${l}" aria-label="${l} fon"></button>`).join('')}<button data-fs="-1" aria-label="Harfni kichraytirish">A−</button><button data-fs="1" aria-label="Harfni kattalashtirish">A+</button><button data-focus class="${RP.focus?'on':''}" title="Yon panelni yashirish">Diqqat</button></div>`;
+ $('tools').innerHTML=(RUN?`<div class="tst"><span class="pulse"></span><b>${RUN.type==='plan'?'Reja tuzilmoqda…':RUN.type==='cover'?'Muqova chizilmoqda…':`${RUN.i+1}-${unitName(b)} yozilmoqda`}</b>${RUN.type==='ch'?`<span id="rw">${fmt(words(RUN.text||''))} so'z</span>${RUN.k>1?`<span class="qp">${RUN.j+1}/${RUN.k} bo'lak</span>`:''}`:''}</div><div class="bar"><i style="width:${n?Math.min(100,wp/tp*100):5}%"></i></div><span class="sp"></span>${rs}<button class="hot" id="stop">To'xtatish</button>`
+ :`${n?`${d===n?'<span class="done">✓ Kitob tayyor</span>':`<button class="hot" id="all">${d||wp?`Davom ettirish (${n-d} ${unitName(b)})`:'Butun kitobni yozish'}</button>`}<div class="bpg"><span><b>${wp}</b> / ${tp} bet</span><div class="bar"><i style="width:${Math.min(100,wp/tp*100)}%"></i></div></div>`:''}<span class="sp"></span>${rs}
+ ${n?`<div class="exp"><button id="dlH">HTML</button><button id="dlT">TXT</button><button id="cp">Nusxa</button></div>`:''}<button class="ghost" id="delB">O'chirish</button>`)+'<span class="rprog"><i id="rprog"></i></span>';
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
  on('stop',()=>RUN&&RUN.ctl.abort());on('all',()=>writeAll(b));on('dlH',()=>download(b,'html'));on('dlT',()=>download(b,'txt'));on('cp',()=>copyAll(b));
  on('delB',()=>ask("Kitobni o'chirasizmi?",`"${b.title||'Nomsiz kitob'}" butunlay o'chadi: reja, boblar va muqova. Buni qaytarib bo'lmaydi.`,async()=>{
@@ -1047,11 +1129,15 @@ const prose=(t,kind)=>String(t||'').split(/\n\s*\n/).map(x=>{x=x.trim();if(!x)re
  if(/^(\*\s*){3}$|^⁂$/.test(x))return '<p class="sep">* * *</p>';
  return `<p>${esc(x).replace(/\n/g,'<br>')}</p>`}).join('');
 const serialize=el=>[...el.childNodes].map(n=>n.nodeType===3?n.textContent.trim():n.tagName==='H3'?'## '+n.innerText.trim():n.classList&&n.classList.contains('sep')?'***':n.innerText.trim()).filter(Boolean).join('\n\n');
+$('tools').addEventListener('click',e=>{const t=e.target.closest('[data-th],[data-fs],[data-focus]');if(!t)return;
+ if(t.dataset.th)RP.th=t.dataset.th;else if(t.dataset.fs)RP.fs=Math.min(26,Math.max(14,RP.fs+ +t.dataset.fs*2));else RP.focus=!RP.focus;
+ applyRP();renderTools();rprog();if(t.dataset.focus!==undefined)requestAnimationFrame(moveInk)});
 let paintRaf=0;
-const streamPaint=()=>{if(paintRaf)return;paintRaf=requestAnimationFrame(()=>{paintRaf=0;const el=$('streamTxt');if(el&&RUN){el.innerHTML=prose(RUN.text,gOf(CUR.genre).kind)+'<span class="caret"></span>';}})};
+const streamPaint=()=>{if(paintRaf)return;paintRaf=requestAnimationFrame(()=>{paintRaf=0;const el=$('streamTxt');if(el&&RUN){el.innerHTML=prose(RUN.text,gOf(CUR.genre).kind)+'<span class="caret"></span>';const w=$('rw');if(w)w.textContent=fmt(words(RUN.text))+" so'z"}})};
 const m=()=>CUR.meta||{};
 const renderPage=()=>{
- const b=CUR,pg=$('page'),g=gOf(b.genre),M=m();pg.className='page';
+ const b=CUR,pg=$('page'),g=gOf(b.genre),M=m();pg.className='page';pg.style.cssText='--gc:'+g.c;
+ if(['titul','bagish','epigraf','mundarija','muallif'].includes(PART)||/^c\d+$/.test(PART))pg.classList.add('rdp');
  if(b.err&&PART==='reja'){pg.innerHTML=`<div class="num">Xatolik</div><h2>Reja tuzilmadi</h2><p>${esc(b.err)}</p><div class="btns"><button class="hot" id="retry">Qayta urinish</button></div>`;$('retry').onclick=()=>makePlan(b);return}
  if(RUN&&RUN.type==='plan'){pg.innerHTML=`<div class="num">${esc(g.n)}</div><h2>Reja tuzilmoqda…</h2><div class="wait">AI g'oyangizni o'qib, nom, annotatsiya, qahramonlar, ${b.n} ta ${unitName(b)} rejasi va muqovani tayyorlayapti. Bu odatda 30–90 soniya oladi.<br><br><b>G'oya:</b> ${esc(b.idea)}</div>`;return}
  if(!b.plan.length&&PART!=='reja')PART='reja';
@@ -1081,7 +1167,7 @@ const renderPage=()=>{
  if(P==='huquq'){pg.classList.add('copy');pg.innerHTML=copyPage(b);return}
  if(P==='bagish'){pg.innerHTML=`<div class="ded">${esc(M.ded&&M.ded!=='-'?M.ded:b.aiDed)}</div>`;return}
  if(P==='epigraf'){pg.innerHTML=`<div class="epi"><q>${esc(b.epigraph.text)}</q>${b.epigraph.source?`<cite>— ${esc(b.epigraph.source)}</cite>`:''}</div>`;return}
- if(P==='mundarija'){pg.classList.add('toc');pg.innerHTML=`<h2>Mundarija</h2><ol>${b.plan.map((c,i)=>`<li><button data-go="c${i}"><span>${i+1}</span>${esc(c.title)}</button></li>`).join('')}</ol>`;
+ if(P==='mundarija'){pg.classList.add('toc');const pm=pageMap(b);pg.innerHTML=`<h2>Mundarija</h2><ol>${b.plan.map((c,i)=>`<li><button data-go="c${i}"><span>${i+1}</span>${esc(c.title)}<i class="ld"></i><em>${b.ch[i]?pm[i][0]:'—'}</em></button></li>`).join('')}</ol>`;
   pg.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{PART=x.dataset.go;renderBook()});return}
  if(P==='muallif'){pg.innerHTML=`<div class="num">Muallif haqida</div><h2>${esc(M.author||'Muallif')}</h2><p>${esc(M.about)}</p>`;return}
  if(P==='orqa'){pg.classList.add('back');pg.style.cssText=`--bg2:${hex(b.cover&&b.cover.bg,g.c)};--fg:${hex(b.cover&&b.cover.fg,g.gi)}`;
@@ -1103,13 +1189,15 @@ const renderPage=()=>{
   pg.querySelectorAll('[data-mc]').forEach(e=>e.onchange=()=>{b.meta[e.dataset.mc]=e.checked;sv()});return}
  if(P[0]==='c'){const i=+P.slice(1),c=b.plan[i];if(!c){PART='mundarija';return renderPage()}
   pg.classList.add(g.kind==='poetry'?'poetry':'prose');
-  const head=`<div class="num">${i+1}-${unitName(b)}</div><h2>${esc(c.title)}</h2>`;
+  const pm=pageMap(b)[i];
+  const head=`<div class="rh"><span>${esc(b.title)}</span><span>${esc(M.author||g.n)}</span></div><div class="chop"><span class="cn" aria-hidden="true">${roman(i+1)}</span><div class="num">${i+1}-${unitName(b)}</div><h2>${esc(c.title)}</h2><div class="corn"><i></i>✦<i></i></div></div>`;
+  const foot=b.ch[i]?`<div class="pf">${pm[0]===pm[1]?pm[0]+'-bet':pm[0]+'–'+pm[1]+'-betlar'} · ${fmt(words(b.ch[i]))} so'z</div>`:'';
   if(RUN&&RUN.type==='ch'&&RUN.i===i){pg.innerHTML=head+`<div class="txt" id="streamTxt">${RUN.text?prose(RUN.text):'<p style="color:#888;text-indent:0">AI o\'ylayapti… birinchi jumlalar tez orada chiqadi.</p>'}<span class="caret"></span></div>`;return}
   const t=b.ch[i];
-  pg.innerHTML=head+(t?`<div class="txt" id="txt">${prose(t)}</div>${b.chDone[i]?'':'<div class="wait">Bu qism to\'liq yozilmagan (to\'xtatilgan yoki uzilgan).</div>'}`:`<div class="wait"><b>Reja:</b> ${esc(c.summary)}</div>`)+
-  `<div class="btns" style="font-family:Manrope">${t?`<button class="soft" id="edit">Tahrirlash</button>`:''}<button class="${t?'soft':'hot'}" id="wr" ${RUN?'disabled':''}>${t?'Qayta yozish':'Shu qismni yozish'}</button>${i+1<b.plan.length?`<button class="soft" id="nx">Keyingisi →</button>`:''}</div>`;
-  const nx=$('nx');if(nx)nx.onclick=()=>{PART='c'+(i+1);renderBook();scrollTo(0,0)};
-  $('wr').onclick=()=>{if(!t)return writeCh(b,i);ask('Qayta yozish',"Ixtiyoriy: nimani o'zgartirish kerakligini yozing.",()=>writeCh(b,i,($('rwx')||{}).value||''),'Qayta yozish',`<textarea id="rwx" rows="3" placeholder="Masalan: dialoglar ko'proq, oxiri keskinroq bo'lsin"></textarea>`)};
+  pg.innerHTML=head+(t?`<div class="txt" id="txt">${prose(t)}</div>${b.chDone[i]?'':'<div class="wait">Bu qism to\'liq yozilmagan (to\'xtatilgan yoki uzilgan). «Davom ettirish» tugmasi qolganini yozadi.</div>'}${foot}`:`<div class="wait"><b>Reja:</b> ${esc(c.summary)}</div>`)+
+  `<div class="btns" style="font-family:Manrope">${t&&!b.chDone[i]?`<button class="hot" id="cont" ${RUN?'disabled':''}>Davom ettirish</button>`:''}${t?`<button class="soft" id="edit">Tahrirlash</button>`:''}<button class="${t?'soft':'hot'}" id="wr" ${RUN?'disabled':''}>${t?'Qayta yozish':'Shu qismni yozish'}</button></div>`;
+  const ct=$('cont');if(ct)ct.onclick=()=>writeCh(b,i);
+  $('wr').onclick=()=>{if(!t)return writeCh(b,i);ask('Qayta yozish',"Ixtiyoriy: nimani o'zgartirish kerakligini yozing.",()=>writeCh(b,i,($('rwx')||{}).value||'',true),'Qayta yozish',`<textarea id="rwx" rows="3" placeholder="Masalan: dialoglar ko'proq, oxiri keskinroq bo'lsin"></textarea>`)};
   const ed=$('edit');if(ed)ed.onclick=()=>{const x=$('txt');const on=x.isContentEditable;
    if(on){x.contentEditable='false';b.ch[i]=serialize(x);b.chDone[i]=true;b.updated=Date.now();Store.saveCh(b,i);Store.saveBook(b);ed.textContent='Tahrirlash';renderSideOnly();toast('Saqlandi')}
    else{x.contentEditable='true';x.focus();ed.textContent='Saqlash'}};
@@ -1200,6 +1288,7 @@ document.addEventListener('keydown',e=>{
  if(k==='m'){e.preventDefault();$('mega').hidden?openMenu():closeMenu()}
  else if(k==='n'){e.preventDefault();closeMenu();go('yangi')}
  else if(k==='k'){e.preventDefault();closeMenu();go('kutubxona')}
+ else if(VIEW==='kitob'&&(k==='arrowleft'||k==='arrowright')&&$('mega').hidden){const x=document.querySelector('#pnav .'+(k==='arrowleft'?'pv':'nx'));if(x){e.preventDefault();x.click()}}
 });
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveInk);
 
