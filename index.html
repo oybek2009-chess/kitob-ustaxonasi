@@ -523,6 +523,120 @@ footer a{color:var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+
+
+/* ---------- AI settings ---------- */
+.aib{position:relative;font:900 14px/1 var(--fu);letter-spacing:.02em}
+.aib i{position:absolute;right:7px;top:7px;width:8px;height:8px;border-radius:50%;background:#888}
+.aib i.on{background:#3ddc84;box-shadow:0 0 8px #3ddc84}
+.aimod{position:fixed;inset:0;z-index:80;background:#000a;backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+.aibox{position:relative;width:min(620px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--p1);color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:28px}
+.aibox h3{font:900 clamp(26px,4vw,36px)/1.05 var(--fd);margin:0 0 10px;letter-spacing:-.02em}
+.aip{color:var(--mute);margin:0 0 18px;font-size:15px}
+.aix{position:absolute;right:16px;top:16px;width:42px;min-height:42px;padding:0}
+.aiprov{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.aiprov button{display:grid;gap:6px;align-content:start;text-align:left;padding:16px;border-radius:18px;background:var(--p2);border:2px solid transparent;font-weight:400;min-height:0;color:var(--ink)}
+.aiprov button.on{border-color:var(--acc)}
+.aiprov b{font:900 20px/1 var(--fd)}
+.aiprov span{font-size:13px;color:var(--mute);line-height:1.4}
+.aiprov a{font-size:13px;font-weight:800;color:var(--acc);text-decoration:none;margin-top:4px}
+.aik{display:grid;gap:6px;font-size:13px;font-weight:800;color:var(--mute)}
+.aik input{min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:0 14px;font:600 15px ui-monospace,monospace;color:var(--ink)}
+.aik input:focus{outline:none;border-color:var(--acc)}
+.aimsg{min-height:22px;margin:10px 0;font-size:14px;font-weight:700}
+.aimsg.ok{color:#3ddc84}.aimsg.bad{color:#ff6b5e}
+.airow{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:560px){.aiprov{grid-template-columns:minmax(0,1fr)}.aibox{padding:22px}}
+@media(max-width:400px){.aib{display:none}}
+/* ---------- library x themes ---------- */
+.hero{position:relative;overflow:hidden}
+.hero>*{position:relative;z-index:1}
+.hero>.hword{position:absolute;z-index:0;left:50%;top:46%;transform:translate(-50%,-50%);font:900 clamp(110px,21vw,320px)/.8 var(--fd);letter-spacing:-.04em;white-space:nowrap;pointer-events:none;color:transparent;-webkit-text-stroke:1.5px var(--line);user-select:none}
+.hkick{display:inline-flex;align-items:center;gap:8px;font:800 12px/1 var(--fu);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:8px 14px;margin-bottom:22px}
+.hkick::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.hstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--p1);border-radius:22px;margin:0 0 48px;overflow:hidden}
+.hstrip div{padding:20px 22px;border-right:1px solid var(--line)}
+.hstrip div:last-child{border:0}
+.hstrip b{display:block;font:900 38px/1 var(--fd);letter-spacing:-.02em;margin-bottom:6px}
+.hstrip span{font-size:13.5px;color:var(--mute);line-height:1.4;display:block}
+.covers{counter-reset:bk}.bk{counter-increment:bk}
+@media(max-width:800px){.hstrip{grid-template-columns:repeat(2,minmax(0,1fr))}.hstrip div:nth-child(2){border-right:0}.hstrip div:nth-child(-n+2){border-bottom:1px solid var(--line)}.hstrip b{font-size:30px}}
+/* olov: glass cards, orange glow */
+html[data-th=olov] .hero>.hword{display:none}
+html[data-th=olov] .hkick{background:#ffffff0a;border-color:#ffffff1f;color:var(--ink)}
+html[data-th=olov] .hstrip{background:none;gap:12px;overflow:visible}
+html[data-th=olov] :is(.hstrip div,.lstats div){border:1px solid #ffffff1a!important;background:#ffffff0b;backdrop-filter:blur(14px);border-radius:20px}
+html[data-th=olov] :is(.hstrip div,.lstats div):first-child{background:#f8efe5;color:#1a0c05;border-color:#f8efe5!important}
+html[data-th=olov] :is(.hstrip div,.lstats div):first-child span{color:#6b5444}
+html[data-th=olov] :is(.hstrip b,.lstats b){font-weight:300;font-size:44px;letter-spacing:-.04em}
+html[data-th=olov] .lstats{background:none;gap:10px;overflow:visible}
+html[data-th=olov] .lib{border-top:0;background:radial-gradient(800px 400px at 90% 0,#ff6a1a26,transparent 70%),transparent}
+html[data-th=olov] .feat{box-shadow:0 40px 90px -40px #ff6a1a;border:1px solid #ffffff24}
+html[data-th=olov] .feat .row button:first-child{background:#ff6a1a;color:#fff}
+html[data-th=olov] .srow::after{background:linear-gradient(#ff8a3d,#7a2c06);box-shadow:0 0 40px -4px #ff6a1a99}
+html[data-th=olov] .bk .cv{box-shadow:0 26px 50px -24px #ff6a1a}
+html[data-th=olov] .bk h3{font-weight:300;text-transform:uppercase;letter-spacing:-.02em}
+/* qizil: giant red word, red numbers */
+html[data-th=qizil] .hero>.hword{top:0;transform:translate(-50%,0);font-size:clamp(64px,12.6vw,230px);-webkit-text-stroke:0;background:linear-gradient(#e3172b,#e3172b55 55%,#e3172b00 90%);-webkit-background-clip:text;background-clip:text;opacity:.9;letter-spacing:-.01em}
+html[data-th=qizil] .hkick{border:0;padding:0;color:var(--acc);font-size:13px}
+html[data-th=qizil] .hkick::before{display:none}
+html[data-th=qizil] :is(.hstrip,.lstats){background:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+html[data-th=qizil] :is(.hstrip b,.lstats b){color:var(--acc);font-weight:700}
+html[data-th=qizil] :is(.hstrip span,.lstats span){text-transform:uppercase;font-size:11.5px;letter-spacing:.08em}
+html[data-th=qizil] .lt::before{content:"01";display:block;font-size:.35em;color:var(--acc);margin-bottom:.2em}
+html[data-th=qizil] .feat{border-left:8px solid var(--acc)}
+html[data-th=qizil] .srow::after{height:6px;bottom:-6px;background:var(--acc);box-shadow:0 10px 30px -6px #e3172b88}
+html[data-th=qizil] .bk h3::before{content:counter(bk,decimal-leading-zero);display:block;font:700 30px/1 var(--fd);color:var(--acc);margin:6px 0 4px}
+html[data-th=qizil] .bk h3{text-transform:uppercase}
+/* bordo: beige serif word, script accents, thin frames */
+html[data-th=bordo] .hero>.hword{-webkit-text-stroke:0;color:#efdcc8;opacity:.09;font-weight:400;letter-spacing:-.02em}
+html[data-th=bordo] .hkick{border-color:#efdcc833;color:#efdcc8;font-weight:600}
+html[data-th=bordo] .hkick::before{content:"✦";width:auto;height:auto;background:none;color:var(--acc);font-size:13px}
+html[data-th=bordo] :is(.hstrip,.lstats){background:#ffffff05;border:1px solid #efdcc81f;border-radius:0}
+html[data-th=bordo] :is(.hstrip div,.lstats div){border-color:#efdcc81f}
+html[data-th=bordo] :is(.hstrip b,.lstats b){font-weight:400}
+html[data-th=bordo] .hstrip b::after{content:" ✦";font-size:.4em;vertical-align:middle;color:var(--acc)}
+html[data-th=bordo] :is(.hstrip span,.lstats span){text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+html[data-th=bordo] .feat{border-radius:0;outline:1px solid #efdcc855;outline-offset:-12px}
+html[data-th=bordo] .srow::after{background:linear-gradient(#6a2433,#2a1419);border-top:1px solid #c9a27a;border-radius:0}
+html[data-th=bordo] .bk h3::before{content:counter(bk,decimal-leading-zero) "  ";font-family:var(--fd);color:var(--acc);font-weight:400}
+html[data-th=bordo] .bk .cv{outline:1px solid #efdcc833;outline-offset:6px}
+/* noir: black band, grayscale covers */
+html[data-th=noir] .hero>.hword{-webkit-text-stroke:0;color:#111;opacity:.07;letter-spacing:-.02em}
+html[data-th=noir] .hkick{border:0;padding:0 0 10px;border-radius:0;border-bottom:2px solid #111;color:#111;letter-spacing:.12em}
+html[data-th=noir] .hkick::before{display:none}
+html[data-th=noir] .hstrip{background:#111;color:#fff}
+html[data-th=noir] .hstrip div{border-color:#333}
+html[data-th=noir] .hstrip span{color:#aaa;text-transform:uppercase;font-size:11.5px;letter-spacing:.06em}
+html[data-th=noir] .lstats{background:none;border:2px solid #111}
+html[data-th=noir] .lstats div{border-color:#111}
+html[data-th=noir] .feat{border:3px solid #111;box-shadow:10px 10px 0 #111}
+html[data-th=noir] .bk .cv{filter:grayscale(1) contrast(1.15);transition:filter .3s,transform .25s}
+html[data-th=noir] .bk:hover .cv{filter:none}
+html[data-th=noir] .bk{background:#111;color:#fff;padding:12px 12px 14px}
+html[data-th=noir] .bk .m{color:#aaa}
+html[data-th=noir] .bk h3{text-transform:uppercase}
+html[data-th=noir] .bk .pb{background:#333}
+html[data-th=noir] .spn{filter:grayscale(1)}html[data-th=noir] .spn:hover{filter:none}
+/* glitch: brackets, terminal labels */
+html[data-th=glitch] .hero>.hword{font-size:clamp(70px,13vw,240px);-webkit-text-stroke:1px #39ff1455;text-shadow:6px 0 #39ff1422,-6px 0 #ff00ff1a;letter-spacing:-.06em}
+html[data-th=glitch] .hkick{border:0;padding:0;color:var(--acc);border-radius:0}
+html[data-th=glitch] .hkick::before{content:"●●";width:auto;height:auto;background:none;letter-spacing:2px}
+html[data-th=glitch] .hero p{background:linear-gradient(var(--acc),var(--acc)) 0 0/0 0 no-repeat}
+html[data-th=glitch] :is(.hstrip,.lstats){background:none;outline:1px solid #39ff1455;outline-offset:-1px}
+html[data-th=glitch] :is(.hstrip div,.lstats div){border-color:#39ff1433}
+html[data-th=glitch] :is(.hstrip b,.lstats b){color:var(--acc)}
+html[data-th=glitch] .hstrip b::before{content:"> ";color:var(--mute);font-size:.5em;vertical-align:middle}
+html[data-th=glitch] .lt::before{content:"//";color:var(--acc);margin-right:.2em}
+html[data-th=glitch] .lt::after{content:"_";color:var(--acc);animation:bl 1s steps(1) infinite}
+html[data-th=glitch] .feat{outline:1px solid var(--acc);outline-offset:-1px}
+html[data-th=glitch] .feat::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000001a 0 1px,transparent 1px 3px)}
+html[data-th=glitch] .srow::after{height:3px;bottom:-3px;background:repeating-linear-gradient(90deg,#39ff14 0 12px,transparent 12px 18px);box-shadow:none}
+html[data-th=glitch] .bk::before{content:"";position:absolute;left:-7px;top:-7px;width:calc(100% + 14px);aspect-ratio:2/3.04;pointer-events:none;z-index:2;--c:#39ff14;background:linear-gradient(var(--c),var(--c)) 0 0/18px 2px,linear-gradient(var(--c),var(--c)) 0 0/2px 18px,linear-gradient(var(--c),var(--c)) 100% 0/18px 2px,linear-gradient(var(--c),var(--c)) 100% 0/2px 18px,linear-gradient(var(--c),var(--c)) 0 100%/18px 2px,linear-gradient(var(--c),var(--c)) 0 100%/2px 18px,linear-gradient(var(--c),var(--c)) 100% 100%/18px 2px,linear-gradient(var(--c),var(--c)) 100% 100%/2px 18px;background-repeat:no-repeat;opacity:.55;transition:opacity .2s}
+html[data-th=glitch] .bk:hover::before{opacity:1}
+html[data-th=glitch] .bk h3::before{content:"#" counter(bk,decimal-leading-zero) " ";color:var(--acc)}
+html[data-th=glitch] .bk h3{text-transform:uppercase;font-size:15px}
+html[data-th=glitch] .badge{border-radius:0;background:none;outline:1px solid currentColor;color:var(--acc)}
 /* ---------- themes ---------- */
 .thb{width:46px;height:46px;padding:0;display:grid;place-items:center;background:var(--p1);color:var(--ink)}
 .thpop{position:fixed;top:76px;right:max(16px,calc((100vw - 1240px)/2 + 20px));z-index:45;width:min(600px,calc(100vw - 32px));max-height:calc(100dvh - 100px);overflow:auto;background:var(--p1);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 30px 80px -20px #000c}
@@ -609,12 +723,25 @@ html[data-th=glitch] .hot:not(.cta)::before{content:"> "}
    <span class="ink" id="navInk"></span>
   </nav>
   <button class="cta" id="ctaNew">+ Yangi kitob</button>
+  <button class="thb aib" id="aib" title="AI sozlamalari" aria-label="AI sozlamalari"><b>AI</b><i id="aidot"></i></button>
   <button class="thb" id="thb" aria-expanded="false" aria-controls="thpop" title="Mavzu (T)" aria-label="Mavzuni tanlash"><svg class="ic"><use href="#i-pal"/></svg></button>
   <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mega"><svg class="ic"><use href="#i-menu"/></svg><span>Menyu</span></button>
  </div>
  <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
 </header>
 
+<div class="aimod" id="aimod" hidden><div class="aibox" role="dialog" aria-modal="true" aria-labelledby="aiT">
+ <button class="aix" id="aix" aria-label="Yopish">✕</button>
+ <span class="hkick">AI ulanishi</span><h3 id="aiT">Kitobni qaysi AI yozadi?</h3>
+ <p class="aip">Sayt Claude ichida ochilsa, Claude AI'si o'zi ulanadi. Boshqa joyda (GitHub, kompyuter, telefon) ochilganda o'zingizning API kalitingiz kerak. Kalit faqat shu brauzerda saqlanadi va faqat tanlangan AI xizmatiga yuboriladi.</p>
+ <div class="aiprov" id="aiprov">
+  <button data-p="claude"><b>Claude</b><span>Eng sifatli matn va imlo. Pullik: Anthropic hisobidagi mablag'dan yechiladi.</span><a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Kalit olish ↗</a></button>
+  <button data-p="gemini"><b>Gemini</b><span>Google AI. Kaliti bepul, sifat va imlo biroz pastroq, kunlik limit bor.</span><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Bepul kalit olish ↗</a></button>
+ </div>
+ <label class="aik"><span>API kalit</span><input type="password" id="aikey" autocomplete="off" spellcheck="false" placeholder="Kalitni shu yerga qo'ying"></label>
+ <div class="aimsg" id="aimsg"></div>
+ <div class="airow"><button class="hot" id="aisave">Tekshirish va saqlash</button><button class="ghost" id="aidel">Kalitni o'chirish</button></div>
+</div></div>
 <div class="thpop" id="thpop" role="dialog" aria-label="Mavzu tanlash" hidden><h4>Sayt mavzusi</h4><p>Ranglar, shriftlar va bezaklar butun saytda almashadi. Tanlovingiz eslab qolinadi.</p><div class="thg" id="thg"></div></div>
 <div class="mega" id="mega" role="dialog" aria-modal="true" aria-label="Menyu" hidden>
  <div class="wrap mg">
@@ -650,13 +777,21 @@ html[data-th=glitch] .hot:not(.cta)::before{content:"> "}
 <main id="v-kutubxona" class="view">
  <div class="wrap">
   <section class="hero">
+   <div class="hword" id="hword" aria-hidden="true">KITOB</div>
    <div>
+    <span class="hkick" id="hkick">Kitob ustaxonasi · 2026</span>
     <h1>Siz g'oya berasiz. <em>Kitobni</em> AI yozadi.</h1>
     <p>Janrni tanlang, bir-ikki gap bilan g'oyangizni yozing. Reja, boblar, muqova, titul va mualliflik huquqi sahifasi tayyor bo'ladi.</p>
     <div class="row"><button class="hot" id="heroNew">Yangi kitob yaratish</button><button class="ghost" id="heroShelf">Kutubxonani ko'rish</button></div>
    </div>
    <div><div class="fan" id="fan"></div><p class="tiny" style="text-align:center">Namuna muqovalar</p></div>
   </section>
+  <div class="hstrip" aria-label="Imkoniyatlar">
+   <div><b>30</b><span>badiiy janr, har birining o'z sozlamalari</span></div>
+   <div><b>~200</b><span>betlik kitob, boblar bo'lak-bo'lak yoziladi</span></div>
+   <div><b>2×</b><span>tekshiruv: muharrir va korrektor</span></div>
+   <div><b>6</b><span>sayt mavzusi, palitra tugmasida</span></div>
+  </div>
  </div>
  <section class="lib" id="shelfSec">
   <div class="wrap">
@@ -1054,16 +1189,71 @@ const Store={mode:'local',db:null,uid:null,q:{},
 /* ---------- AI ---------- */
 let AIs=null;
 const ART_URL='https://claude.ai/artifact/DpSUYYYRnVoeSycuVqg681';
+/* ---------- AI: Claude ichida sample, tashqarida o'z API kaliti ---------- */
+const AIKEY='kitob-ustaxona-ai';
+let AIMEM=null;
+const aiSet=c=>{AIMEM=c;try{c?localStorage.setItem(AIKEY,JSON.stringify(c)):localStorage.removeItem(AIKEY)}catch(e){}};
+const aiCfg=()=>{try{const c=AIMEM||JSON.parse(localStorage.getItem(AIKEY));return c&&c.key&&(c.prov==='claude'||c.prov==='gemini')?c:null}catch(e){return null}};
+const PROV={claude:{n:'Claude',m:{quick:'claude-haiku-5-5',default:'claude-sonnet-5-5',complex:'claude-opus-5-5'}},gemini:{n:'Gemini',m:{quick:'gemini-flash-lite-latest',default:'gemini-flash-latest',complex:'gemini-flash-latest'}}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const sse=async(res,onEvent,signal)=>{const rd=res.body.getReader(),dec=new TextDecoder();let buf='';
+ for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});
+  let k;while((k=buf.search(/\r?\n\r?\n/))>=0){const blk=buf.slice(0,k);buf=buf.slice(k).replace(/^\r?\n\r?\n/,'');
+   const data=blk.split(/\r?\n/).filter(l=>l.startsWith('data:')).map(l=>l.slice(5).trim()).join('\n');
+   if(data&&data!=='[DONE]'){let j;try{j=JSON.parse(data)}catch(e){continue}onEvent(j)}}}};
+const httpErr=async(res,prov)=>{let m='';try{m=await res.text()}catch(e){}const t=m.toLowerCase(),st=res.status;
+ if(st===401||st===403||t.includes('api_key_invalid')||t.includes('invalid x-api-key')||t.includes('api key not valid'))return{code:'bad_key',message:m};
+ if(t.includes('credit balance')||t.includes('billing'))return{code:'no_credit',message:m};
+ if(st===429||t.includes('resource_exhausted'))return{code:'rate_limited',message:m,retry:+res.headers.get('retry-after')||0};
+ if(st===529||st>=500)return{code:'overloaded',message:m};
+ if(st===413||t.includes('prompt is too long')||t.includes('too many tokens'))return{code:'prompt_too_large',message:m};
+ return{code:'api_error',message:m,status:st,fb:t.includes('fallback')}};
+const callClaude=async(c,prompt,{onText,signal,modelTier},fb=true)=>{
+ const model=PROV.claude.m[modelTier]||PROV.claude.m.default,useFb=fb&&model!=='claude-haiku-5-5';
+ const h={'content-type':'application/json','x-api-key':c.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};
+ if(useFb)h['anthropic-beta']='server-side-fallback-2026-07-01';
+ const body={model,max_tokens:32000,stream:true,messages:[{role:'user',content:prompt}]};if(useFb)body.fallbacks='default';
+ const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:h,body:JSON.stringify(body),signal});
+ if(!res.ok){const e=await httpErr(res,'claude');if(useFb&&e.code==='api_error'&&e.status===400&&e.fb)return callClaude(c,prompt,{onText,signal,modelTier},false);throw e}
+ let text='',stop='',err=null;
+ await sse(res,j=>{if(j.type==='content_block_delta'&&j.delta&&j.delta.type==='text_delta'){text+=j.delta.text;onText&&onText({text,delta:j.delta.text})}
+  else if(j.type==='message_delta'&&j.delta&&j.delta.stop_reason)stop=j.delta.stop_reason;
+  else if(j.type==='error')err=j.error||{}},signal);
+ if(err)throw{code:err.type==='overloaded_error'?'overloaded':err.type==='rate_limit_error'?'rate_limited':'api_error',message:err.message,text};
+ if(stop==='refusal')throw{code:'refused',text};
+ return{text,truncated:stop==='max_tokens'}};
+const callGemini=async(c,prompt,{onText,signal,modelTier,json})=>{
+ const model=PROV.gemini.m[modelTier]||PROV.gemini.m.default;
+ const gc={maxOutputTokens:32768};if(json)gc.responseMimeType='application/json';
+ const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`,{method:'POST',signal,headers:{'content-type':'application/json','x-goog-api-key':c.key},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:gc})});
+ if(!res.ok)throw await httpErr(res,'gemini');
+ let text='',fin='',blocked=false;
+ await sse(res,j=>{if(j.promptFeedback&&j.promptFeedback.blockReason)blocked=true;const cd=(j.candidates||[])[0];if(!cd)return;
+  const t=((cd.content&&cd.content.parts)||[]).filter(x=>x.text&&!x.thought).map(x=>x.text).join('');
+  if(t){text+=t;onText&&onText({text,delta:t})}if(cd.finishReason)fin=cd.finishReason},signal);
+ if(blocked||/SAFETY|PROHIBITED|BLOCKLIST|RECITATION/.test(fin))throw{code:'refused',text};
+ return{text,truncated:fin==='MAX_TOKENS'}};
+const parseJSON=t=>{t=String(t||'').replace(/^\s*```(?:json)?/i,'').replace(/```\s*$/,'').trim();
+ try{return JSON.parse(t)}catch(e){}const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1))}catch(e){}}throw{code:'invalid_json'}};
+const mkAI=c=>{const call=async(prompt,o={})=>{let text='';
+  for(let k=0;;k++){try{return await(c.prov==='claude'?callClaude:callGemini)(c,prompt,{...o,onText:x=>{text=x.text;o.onText&&o.onText(x)}})}
+   catch(e){if(e&&e.name==='AbortError')throw{code:'cancelled',text};
+    if(e instanceof TypeError)e={code:'network',message:e.message};
+    if(e&&(e.code==='rate_limited'||e.code==='overloaded')&&k<2&&!text){await sleep((e.retry||(k?25:10))*1000);continue}
+    throw Object.assign({},e,{text:e.text||text})}}};
+ const f=(p,o)=>call(p,o);
+ f.json=async(p,o={})=>parseJSON((await call(p+"\n\nJavob sifatida faqat bitta to'g'ri JSON obyektini qaytar: izohsiz, markdown belgilarisiz.",{...o,json:true})).text);
+ f.prov=c.prov;return f};
 const ai=async()=>{
  if(window.__ai)return window.__ai;if(AIs)return AIs;
  const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
- for(let t=0;inFrame&&t<40&&!(window.claude&&claude.use);t++)await new Promise(r=>setTimeout(r,250));
- if(!(window.claude&&claude.use))return null;
- try{AIs=await claude.use('sample')}catch(e){AIs=null}
+ for(let t=0;inFrame&&t<40&&!(window.claude&&claude.use);t++)await sleep(250);
+ if(window.claude&&claude.use){try{AIs=await claude.use('sample')}catch(e){AIs=null}if(AIs)return AIs}
+ const c=aiCfg();if(c)AIs=mkAI(c);
  return AIs};
-const NOAI="AI bu oynada ulanmadi. Kitob ustaxonasi AI bilan faqat Claude ichida ishlaydi.";
-const noAI=()=>toast(NOAI);
-const errTxt=e=>({not_granted:"AI'dan foydalanishga ruxsat berilmadi.",sampling_disabled:"Bu hisobda AI mavjud emas.",rate_limited:"Limitga yetdingiz. Birozdan so'ng qayta urinib ko'ring.",refused:"AI bu so'rovni bajarmadi. G'oyani o'zgartirib ko'ring.",invalid_json:"AI javobini o'qib bo'lmadi. Qayta urinib ko'ring.",session_expired:"Qayta tizimga kiring.",prompt_too_large:"So'rov juda katta.",cancelled:"To'xtatildi."}[e&&e.code]||"Xatolik yuz berdi. Qayta urinib ko'ring.");
+const NOAI="AI hali ulanmagan. AI sozlamalarida Claude yoki Gemini API kalitini kiriting.";
+const noAI=()=>{toast(NOAI);openAI()};
+const errTxt=e=>({bad_key:"API kalit noto'g'ri yoki faol emas. AI sozlamalarini tekshiring.",no_credit:"API hisobingizda mablag' yetarli emas. Hisobni to'ldiring yoki Gemini'ga o'ting.",overloaded:"AI serveri hozir band. Birozdan so'ng qayta urinib ko'ring.",network:"Internet aloqasi uzildi. Qayta urinib ko'ring.",api_error:"AI so'rovni qabul qilmadi. Kalit va modelni tekshiring.",not_granted:"AI'dan foydalanishga ruxsat berilmadi.",sampling_disabled:"Bu hisobda AI mavjud emas.",rate_limited:"Limitga yetdingiz. Birozdan so'ng qayta urinib ko'ring.",refused:"AI bu so'rovni bajarmadi. G'oyani o'zgartirib ko'ring.",invalid_json:"AI javobini o'qib bo'lmadi. Qayta urinib ko'ring.",session_expired:"Qayta tizimga kiring.",prompt_too_large:"So'rov juda katta.",cancelled:"To'xtatildi."}[e&&e.code]||"Xatolik yuz berdi. Qayta urinib ko'ring.");
 
 /* ---------- state ---------- */
 let BOOKS=[],CUR=null,PART='cover',RUN=null,SEL=null;
@@ -1386,7 +1576,7 @@ const polish=async(s,b,i,txt,pre,ctl,qa)=>{
  const pass=async(phase,prompt)=>{RUN.phase=phase;renderTools();
   try{const r=await s(prompt,{modelTier:b.tier,signal:ctl.signal,cache:false,onText:({text})=>{RUN.text=pre+text;streamPaint()}});
    const t=String(r.text||'').replace(/^\s*"""|"""\s*$/g,'').trim();if(!r.truncated&&okLen(txt,t))txt=t}
-  catch(e){if(e&&e.code==='cancelled')throw{code:'cancelled',text:txt,whole:true};if(e&&(e.code==='rate_limited'||e.code==='not_granted'||e.code==='session_expired'))throw Object.assign({},e,{text:txt,whole:true})}
+  catch(e){if(e&&e.code==='cancelled')throw{code:'cancelled',text:txt,whole:true};if(e&&(e.code==='rate_limited'||e.code==='not_granted'||e.code==='session_expired'||e.code==='bad_key'||e.code==='no_credit'||e.code==='network'))throw Object.assign({},e,{text:txt,whole:true})}
   RUN.text=pre+txt;streamPaint()};
  if(qa>=2)await pass('muharrir',editPrompt(b,i,txt,pre));
  if(qa>=1)await pass('korrektor',proofPrompt(b,txt));
@@ -1520,10 +1710,10 @@ const m=()=>CUR.meta||{};
 const renderPage=()=>{
  const b=CUR,pg=$('page'),g=gOf(b.genre),M=m();pg.className='page';pg.style.cssText='--gc:'+g.c;
  if(['titul','bagish','epigraf','mundarija','muallif'].includes(PART)||/^c\d+$/.test(PART))pg.classList.add('rdp');
- if(b.err&&PART==='reja'){pg.innerHTML=`<div class="num">Xatolik</div><h2>Reja tuzilmadi</h2>${b.err==='noai'?`<p>${NOAI}</p><p style="font:15px/1.6 Manrope">Sahifani GitHub, kompyuterdagi fayl yoki boshqa saytdan ochgan bo'lsangiz, AI ishlamaydi. Uni Claude'da oching: <a href="${ART_URL}" target="_blank" rel="noopener">${ART_URL}</a></p><p style="font:15px/1.6 Manrope;color:#666">Claude ichida ochgan bo'lsangiz, sahifani yangilang (F5) va AI'dan foydalanishga ruxsat so'ralsa, ruxsat bering.</p>`:`<p>${esc(b.err)}</p>`}<div class="btns"><button class="hot" id="retry">Qayta urinish</button></div>`;$('retry').onclick=()=>makePlan(b);return}
+ if(b.err&&PART==='reja'){pg.innerHTML=`<div class="num">Xatolik</div><h2>Reja tuzilmadi</h2>${b.err==='noai'?`<p>${NOAI}</p><p style="font:15px/1.6 Manrope">Kalitni bir marta kiritasiz, u shu brauzerda saqlanadi. Claude kaliti eng sifatli natija beradi, Gemini kaliti esa bepul.</p>`:`<p>${esc(b.err)}</p>`}<div class="btns"><button class="hot" id="retry">Qayta urinish</button><button class="soft" id="aiset">AI sozlamalari</button></div>`;$('retry').onclick=()=>makePlan(b);$('aiset').onclick=openAI;return}
  if(RUN&&RUN.type==='plan'){pg.innerHTML=`<div class="num">${esc(g.n)}</div><h2>${RUN.phase==='tekshir'?'Reja tekshirilmoqda…':RUN.phase==='ulan'?"AI'ga ulanmoqda…":'Reja tuzilmoqda…'}</h2><div class="wait">${RUN.phase==='tekshir'?"Muharrir rejani qayta ko'rib chiqyapti: mantiqiy uzilishlar, qahramonlar motivatsiyasi, takrorlar va imlo. Kamchiliklar tuzatiladi.":`AI g'oyangizni o'qib, nom, annotatsiya, qahramonlar, ${b.n} ta ${unitName(b)} rejasi va muqovani tayyorlayapti.`} Bu odatda 30–90 soniya oladi.<br><br><b>G'oya:</b> ${esc(b.idea)}</div>`;return}
  if(!b.plan.length&&PART!=='reja')PART='reja';
- if(PART==='reja'&&!b.plan.length){pg.innerHTML=`<div class="num">${esc(g.n)} · reja</div><h2>Reja hali tuzilmagan</h2><p>Bu kitobning g'oyasi saqlangan, lekin AI hali reja tuzmagan. Pastdagi tugmani bosing: AI nom, qahramonlar, ${b.n} ta ${unitName(b)} rejasi va muqovani tayyorlaydi.</p><p style="font:15px/1.6 Manrope;color:#666"><b>G'oya:</b> ${esc(b.idea)}</p><div class="btns"><button class="hot" id="mkPlan">Reja tuzish</button><button class="soft" id="delB2">Kitobni o'chirish</button></div><p style="font:14px/1.6 Manrope;color:#777;margin-top:18px">AI faqat Claude ichida ishlaydi. Kompyuterdagi fayl yoki GitHub'dan ochilgan sahifada reja tuzilmaydi: <a href="${ART_URL}" target="_blank" rel="noopener">${ART_URL}</a></p>`;$('mkPlan').onclick=()=>makePlan(b);$('delB2').onclick=()=>$('delB').click();return}
+ if(PART==='reja'&&!b.plan.length){pg.innerHTML=`<div class="num">${esc(g.n)} · reja</div><h2>Reja hali tuzilmagan</h2><p>Bu kitobning g'oyasi saqlangan, lekin AI hali reja tuzmagan. Pastdagi tugmani bosing: AI nom, qahramonlar, ${b.n} ta ${unitName(b)} rejasi va muqovani tayyorlaydi.</p><p style="font:15px/1.6 Manrope;color:#666"><b>G'oya:</b> ${esc(b.idea)}</p><div class="btns"><button class="hot" id="mkPlan">Reja tuzish</button><button class="soft" id="delB2">Kitobni o'chirish</button></div><p style="font:14px/1.6 Manrope;color:#777;margin-top:18px">AI: ${aiCfg()?PROV[aiCfg().prov].n+' API kaliti ulangan':"ulanmagan. Yuqoridagi AI tugmasidan kalitni kiriting."}</p>`;$('mkPlan').onclick=()=>makePlan(b);$('delB2').onclick=()=>$('delB').click();return}
  const P=PART;
  if(P==='reja'){pg.classList.add('plan');
   pg.innerHTML=`<div class="num">${esc(g.n)} · reja</div><h2>${esc(b.title||'Reja')}</h2>
@@ -1694,9 +1884,11 @@ const THEMES=[
 const THKEY='kitob-ustaxona-th';
 const loadFont=t=>{if(!t||!t.font||document.getElementById('f-'+t.id))return;const l=document.createElement('link');l.id='f-'+t.id;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+t.font+'&display=swap';document.head.appendChild(l)};
 const curTh=()=>document.documentElement.dataset.th||'asl';
+const THTXT={asl:['KITOB','Kitob ustaxonasi · 2026'],olov:['','Raqamli kitob ustaxonasi — 2026'],qizil:['KUTUBXONA','AI yozuvchi · Kitob ustaxonasi'],bordo:['Kutubxona','Ijodiy kitob ustaxonasi'],noir:['KITOB',"G'oya beriladi. Kitob yoziladi. Afsona tug'iladi."],glitch:['KITOB.EXE','//KITOB_USTAXONASI · SYS_01']};
+const thText=()=>{const t=THTXT[curTh()]||THTXT.asl;$('hword').textContent=t[0];$('hkick').textContent=t[1]};
 const setTheme=id=>{const t=THEMES.find(x=>x.id===id)||THEMES[0];loadFont(t);
  if(t.id==='asl')delete document.documentElement.dataset.th;else document.documentElement.dataset.th=t.id;
- try{localStorage.setItem(THKEY,t.id)}catch(e){}renderThemes();requestAnimationFrame(moveInk)};
+ try{localStorage.setItem(THKEY,t.id)}catch(e){}renderThemes();thText();requestAnimationFrame(moveInk)};
 const renderThemes=()=>{$('thg').innerHTML=THEMES.map(t=>`<button class="thc${curTh()===t.id?' on':''}" data-th="${t.id}" aria-pressed="${curTh()===t.id}"><span class="pv" style="--b:${t.b};--i:${t.i};--a:${t.a};--f:${t.f};--w:${t.w}"><u></u><u></u><i></i><b>Aa</b></span><strong>${esc(t.n)}</strong><small>${esc(t.d)}</small></button>`).join('')};
 const openTh=()=>{THEMES.forEach(loadFont);renderThemes();$('thpop').hidden=false;$('thb').setAttribute('aria-expanded','true')};
 const closeTh=()=>{$('thpop').hidden=true;$('thb').setAttribute('aria-expanded','false')};
@@ -1704,7 +1896,27 @@ $('thb').onclick=e=>{e.stopPropagation();$('thpop').hidden?openTh():closeTh()};
 $('thg').onclick=e=>{const b=e.target.closest('[data-th]');if(b){setTheme(b.dataset.th);toast('Mavzu: '+THEMES.find(x=>x.id===b.dataset.th).n)}};
 document.addEventListener('click',e=>{if(!$('thpop').hidden&&!e.target.closest('#thpop,#thb'))closeTh()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTh();const t=e.target;if(e.key.toLowerCase()==='t'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(t.tagName)&&!t.isContentEditable){e.preventDefault();$('thpop').hidden?openTh():closeTh()}});
-loadFont(THEMES.find(x=>x.id===curTh()));
+loadFont(THEMES.find(x=>x.id===curTh()));thText();
+
+/* ---------- AI settings UI ---------- */
+let aiPick='claude';
+const aiDot=()=>{const c=aiCfg();$('aidot').className=c||(window.claude&&claude.use)?'on':'';$('aib').title=c?'AI: '+PROV[c.prov].n+' ulangan':'AI sozlamalari'};
+const aiProvUI=()=>document.querySelectorAll('#aiprov button').forEach(b=>b.classList.toggle('on',b.dataset.p===aiPick));
+const openAI=()=>{const c=aiCfg();aiPick=c?c.prov:'claude';$('aikey').value=c?c.key:'';$('aimsg').textContent=c?PROV[c.prov].n+' kaliti saqlangan.':'';$('aimsg').className='aimsg'+(c?' ok':'');aiProvUI();$('aimod').hidden=false;setTimeout(()=>$('aikey').focus(),50)};
+const closeAI=()=>{$('aimod').hidden=true};
+$('aib').onclick=openAI;$('aix').onclick=closeAI;
+$('aimod').onclick=e=>{if(e.target.id==='aimod')closeAI()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('aimod').hidden)closeAI()});
+$('aiprov').onclick=e=>{if(e.target.closest('a'))return;const b=e.target.closest('[data-p]');if(b){aiPick=b.dataset.p;aiProvUI();$('aikey').focus()}};
+$('aisave').onclick=async()=>{const key=$('aikey').value.trim(),m=$('aimsg');
+ if(key.length<20){m.className='aimsg bad';m.textContent="Kalitni to'liq qo'ying.";return}
+ const c={prov:aiPick,key},btn=$('aisave');btn.disabled=true;m.className='aimsg';m.textContent=PROV[aiPick].n+" bilan aloqa tekshirilmoqda…";
+ try{const r=await mkAI(c)("Faqat bitta so'z bilan javob ber: Salom",{modelTier:'quick'});if(!String(r.text||'').trim())throw{code:'api_error'};
+  aiSet(c);AIs=null;aiDot();m.className='aimsg ok';m.textContent=PROV[aiPick].n+" ulandi. Endi kitob yaratishingiz mumkin.";toast("AI ulandi: "+PROV[aiPick].n);setTimeout(closeAI,900)}
+ catch(e){m.className='aimsg bad';m.textContent=errTxt(e)}
+ btn.disabled=false};
+$('aidel').onclick=()=>{aiSet(null);AIs=null;$('aikey').value='';aiDot();$('aimsg').className='aimsg';$('aimsg').textContent="Kalit o'chirildi."};
+aiDot();setTimeout(aiDot,3000);
 /* ---------- start ---------- */
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('ov').classList.remove('show')});
 (async()=>{
