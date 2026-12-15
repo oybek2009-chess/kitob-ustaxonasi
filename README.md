@@ -1,62 +1,59 @@
-# Kitob ustaxonasi
+<div align="center">
 
-Kitob ustaxonasi badiiy kitob yaratish uchun bir sahifali veb-ilova. Siz janrni tanlab, g'oyangizni yozasiz, kitobni esa sun'iy intellekt yozadi.
+<img src="https://oybek2009-chess.github.io/img/kitob-ustaxonasi.webp" alt="Kitob ustaxonasi skrinshoti" width="100%">
 
-## Imkoniyatlar
+# 📖 Kitob ustaxonasi
 
-- **30 ta badiiy janr:** roman, to'plam, she'riyat va pyesa turlari. Ular orasida detektiv, fentezi, tarixiy roman, distopiya, urush romani, doston va boshqalar bor.
-- **Batafsil sozlamalar:** har bir janrning 6–8 ta o'z sozlamasi bor. Qo'shimcha 14 ta kengaytirilgan sozlama ham bor: syujet, qahramonlar, antagonist, final va boshqalar. Bundan tashqari hikoyachi, ohang, sur'at, uslub, hajm, til va AI sifatini tanlash mumkin.
-- **Professional sifat nazorati:** AI avval rejani yozadi, so'ng muharrir uni mantiq va izchillik bo'yicha tekshiradi. Har bir bo'lak yozilgach, muharrir mantiq va uslubni tuzatadi, korrektor esa imlo, grammatika va tinish belgilarini tekshiradi. Yozilgan boblarni "Imlo va mantiqni tekshirish" tugmasi bilan qayta tekshirtirish mumkin.
-- **6 ta sayt mavzusi:** Asl, Olov, Qizil portfolio, Bordo nafis, Noir gazeta va Glitch. Mavzu palitra tugmasi yoki T tugmasi bilan almashtiriladi. Kutubxona sahifasi har bir mavzuda o'z bezaklariga ega.
-- **Kitob hajmi:** 60, 120, 200 yoki 300 bet. Odatiy hajm taxminan 200 bet (~50 000 so'z). Uzun boblar bir necha bo'lakda yoziladi, to'xtab qolsa davom ettirish mumkin.
-- **O'qish sahifasi:** rim raqamli bob boshlanishi, bet raqamlari, Oq, Qog'oz va Tun fonlari, harf o'lchami, "Diqqat" rejimi va ← → bilan sahifa almashtirish.
-- **Jonli ko'rinish:** g'oya va sozlamalarni kiritayotganingizda muqova, kitob hajmi va bet soni shu zahoti ko'rinib turadi.
-- **To'liq kitob:** quyidagi qismlar tayyorlanadi:
-  - reja;
-  - muqova;
-  - titul;
-  - mualliflik huquqi sahifasi (ISBN, UDK, litsenziya);
-  - bag'ishlov va epigraf;
-  - mundarija;
-  - boblar;
-  - orqa muqova.
-- **Kutubxona:** kitoblar javonda turadi. Qidiruv, filtrlar va muqovalar ko'rinishi bor.
-- **Eksport:** PDF (tayyor A5 kitob fayli: muqova, mundarija, bet raqamlari, rasmlar), Word (.docx, A5 kitob sahifalari, rasmlar va bet raqamlari bilan), PowerPoint (.pptx, muqova, qahramonlar va har bir bob slaydi bilan kitob taqdimoti), EPUB va FB2 (elektron kitob o'quvchilar uchun), HTML, TXT va Markdown. Kitobni Telegram orqali ulashish mumkin.
-- **Zaxira:** barcha kitoblarni bitta faylga yuklab olib, boshqa qurilmada tiklash mumkin. Kitoblar brauzerning IndexedDB xotirasida saqlanadi.
-- **Ovozli o'qish:** bobni brauzer ovoz chiqarib o'qib beradi (o'zbekcha ovoz Microsoft Edge'da bor).
-- **AI yordamchi:** matndan bo'lakni belgilab, uni qayta yozdirish, kengaytirish, dialog qo'shish, qisqartirish yoki imlosini tuzatish mumkin.
-- **Qahramonlar va olam:** ismlar, joylar va faktlar bir sahifada turadi; AI har bir bobni shularga tayanib yozadi.
-- **Lotin ↔ kirill:** tayyor kitobning boshqa alifbodagi nusxasini yaratadi.
-- **Ilova:** saytni telefon yoki kompyuterga ilova sifatida o'rnatish mumkin, yozilgan kitoblar internetsiz ham ochiladi.
-- **AI muqova va rasmlar:** muqovani va har bir bob uchun illyustratsiyani AI chizadi (Cloudflare FLUX, limit tugasa Pollinations).
-- **Ochiq kutubxona:** kitobni saytda hamma uchun e'lon qilish, o'qish, layk bosish, shikoyat qilish va kitobni o'z kutubxonangizga saqlash. Har bir kitobning Telegram'da muqova bilan ochiladigan havolasi bor.
-- **Muharrir bilan suhbat:** kitob haqida AI muharrir bilan gaplashasiz; u bobni qayta yozishni yoki faktlar daftariga yozib qo'yishni taklif qiladi.
-- **Davomi va tarjima:** bitta tugma bilan kitobning 2-qismini boshlash yoki uni 13 tildan biriga bob-bob tarjima qilish mumkin.
-- **Audio fayl (sinov):** bobni Gemini ovozi bilan WAV faylga aylantirish.
-- **Uzoq yozishda:** ekran o'chmaydi, sahifa nomida jarayon ko'rinadi, tugaganda bildirishnoma keladi, sahifa yopilib qolsa keyingi safar davom ettirish taklif qilinadi.
-- **Yozish statistikasi:** bugun yozilgan so'zlar, ketma-ket kunlar seriyasi va 14 kunlik grafik.
+**Janrni tanlang, g'oyangizni yozing — badiiy kitobni sun'iy intellekt yozadi.**
 
-## Ishga tushirish
+[![Ochish](https://img.shields.io/badge/Ochish-oybek2009--chess.github.io%2Fkitob--ustaxonasi%2F-7c3aed?style=for-the-badge&logo=googlechrome&logoColor=white)](https://oybek2009-chess.github.io/kitob-ustaxonasi/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-oybek2009--chess.github.io-4f46e5?style=for-the-badge&logo=github&logoColor=white)](https://oybek2009-chess.github.io/)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![PWA](https://img.shields.io/badge/PWA-5A0FC8?style=flat-square&logo=pwa&logoColor=white) ![Litsenziya](https://img.shields.io/badge/litsenziya-himoyalangan-64748b?style=flat-square)
 
-`index.html` faylini brauzerda oching yoki saytni istalgan statik hostingga joylang (GitHub Pages, Cloudflare Pages). Server kerak emas.
+</div>
 
-Sayt manzili: https://oybek2009-chess.github.io/kitob-ustaxonasi/
+## ✨ Imkoniyatlar
+- **30 ta badiiy janr:** roman, to'plam, she'riyat va pyesa turlari (detektiv, fentezi, tarixiy roman, distopiya, urush romani, doston va boshqalar).
+- **Batafsil sozlamalar:** har bir janrning 6–8 ta o'z sozlamasi, 14 ta kengaytirilgan sozlama (syujet, qahramonlar, antagonist, final), shuningdek hikoyachi, ohang, sur'at, uslub, hajm, til va AI sifati.
+- **Sifat nazorati:** AI avval reja yozadi, muharrir uni tekshiradi; har bir bo'lakni muharrir (mantiq, uslub) va korrektor (imlo, grammatika, tinish belgilari) ko'zdan kechiradi.
+- **Kitob hajmi:** 60, 120, 200 yoki 300 bet (odatda ~200 bet, ~50 000 so'z). To'xtab qolsa, yozishni davom ettirish mumkin.
+- **To'liq kitob:** reja, muqova, titul, mualliflik huquqi sahifasi (ISBN, UDK, litsenziya), bag'ishlov va epigraf, mundarija, boblar, orqa muqova.
+- **O'qish sahifasi:** bet raqamlari, Oq / Qog'oz / Tun fonlari, harf o'lchami, "Diqqat" rejimi, ← → bilan varaqlash.
+- **Kutubxona:** kitoblar javonda, qidiruv va filtrlar bilan. **Ochiq kutubxona** orqali kitobni hamma uchun e'lon qilish, o'qish, layk bosish va saqlash mumkin.
+- **Eksport:** PDF (A5), Word (.docx), PowerPoint (.pptx), EPUB, FB2, HTML, TXT va Markdown; Telegram orqali ulashish.
+- **AI yordamchi va muharrir suhbati:** matn bo'lagini qayta yozish, kengaytirish, dialog qo'shish, qisqartirish yoki imlosini tuzatish; AI muharrir bilan suhbat.
+- **AI muqova va rasmlar:** muqova va har bir bob uchun illyustratsiyani AI chizadi.
+- **Qo'shimcha:** lotin ↔ kirill, davomi (2-qism), 13 tilga tarjima, ovozli o'qish, audio fayl (sinov), 6 ta sayt mavzusi, yozish statistikasi.
+- **Internetsiz va xavfsiz:** ilova sifatida o'rnatiladi, kitoblar brauzerda (IndexedDB) saqlanadi va bitta fayl bilan zaxiralanadi.
 
-AI avtomatik ulangan: sayt bepul umumiy Gemini AI bilan Cloudflare Worker orqali ishlaydi (kod va yo'riqnoma `worker/` papkasida). Uning kunlik limiti barcha foydalanuvchilar uchun umumiy.
+## 🛠️ Texnologiyalar
+- Bir sahifali veb-ilova: oddiy HTML, CSS va JavaScript; PWA (service worker, manifest).
+- AI: sayt bepul umumiy **Gemini** bilan **Cloudflare Worker** orqali ishlaydi (kod va yo'riqnoma `worker/` papkasida). Muqova va rasmlar uchun Cloudflare FLUX, limit tugasa Pollinations.
+- Xohlagan foydalanuvchi o'z kalitini ulashi mumkin: **Claude** (pullik) yoki **Gemini** (kaliti bepul, kunlik limiti bor).
 
-Xohlagan foydalanuvchi yuqoridagi **AI** tugmasini bosib, o'z API kalitini ulashi mumkin:
+## 🚀 Ishga tushirish
+Saytni oching: **[oybek2009-chess.github.io/kitob-ustaxonasi](https://oybek2009-chess.github.io/kitob-ustaxonasi/)**.
 
-- **Claude** (eng sifatli, pullik): kalitni [platform.claude.com](https://platform.claude.com/settings/keys) saytidan olasiz.
-- **Gemini** (kaliti bepul, kunlik limiti bor): kalitni [aistudio.google.com](https://aistudio.google.com/apikey) saytidan olasiz.
+Mahalliy: `index.html` faylini brauzerda oching yoki saytni istalgan statik hostingga (GitHub Pages, Cloudflare Pages) joylang. Server kerak emas.
 
-Kalit faqat foydalanuvchining brauzerida saqlanadi va faqat tanlangan AI xizmatiga yuboriladi. Kitoblar ham shu brauzerda saqlanadi.
+<details>
+<summary>AI ulash va kalitlar</summary>
 
-## Mualliflik huquqi
+Umumiy Gemini AI ning kunlik limiti barcha foydalanuvchilar uchun umumiy. Yuqoridagi **AI** tugmasi orqali o'z kalitingizni ulang:
 
-© 2026 Kitob ustaxonasi. Barcha huquqlar himoyalangan.
+- **Claude** (eng sifatli, pullik): kalit [platform.claude.com](https://platform.claude.com/settings/keys) saytidan olinadi.
+- **Gemini** (kaliti bepul, kunlik limiti bor): kalit [aistudio.google.com](https://aistudio.google.com/apikey) saytidan olinadi.
 
-Aloqa:
+Kalit faqat sizning brauzeringizda saqlanadi va faqat tanlangan AI xizmatiga yuboriladi.
+</details>
 
-- Telegram: [@x3_stone](https://t.me/x3_stone)
-- Gmail: pb8074485@gmail.com
-- Telefon: +998 93 283 81 33
+## 📄 Litsenziya
+© 2026 Oybek. Barcha huquqlar himoyalangan. Saytdan bepul foydalanish mumkin; kodni nusxalash, o'zgartirish yoki tarqatish uchun muallif ruxsati kerak. Batafsil: [LICENSE](LICENSE)
+
+Uchinchi tomon xizmatlari (Gemini, Claude, Cloudflare FLUX, Pollinations) o'z shartlari bo'yicha ishlaydi.
+
+---
+
+<div align="center">
+<sub>Muallif: <b>Oybek</b> · <a href="https://t.me/x3_stone">Telegram @x3_stone</a> · <a href="https://oybek2009-chess.github.io/">Portfolio</a></sub>
+</div>
