@@ -11,6 +11,14 @@ const GEMINI_CHAIN = {
 };
 // Oxirgi zaxira: Cloudflare'ning o'z AI modellari (kalit kerak emas, kunlik bepul limit bor)
 const CF_MODELS = ['@cf/google/gemma-3-12b-it', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct'];
+// Muqova rasmlari: Cloudflare Workers AI rasm modellari (kalit kerak emas)
+const IMG_MODELS = [
+  { id: '@cf/black-forest-labs/flux-1-schnell', input: p => ({ prompt: p, steps: 8 }) },
+  { id: '@cf/leonardo/lucid-origin', input: p => ({ prompt: p, width: 832, height: 1248 }) },
+  { id: '@cf/leonardo/phoenix-1.0', input: p => ({ prompt: p, width: 832, height: 1248 }) },
+  { id: '@cf/black-forest-labs/flux-2-klein-4b', input: p => ({ prompt: p }) },
+];
+const b64 = buf => { const u = new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
 const MAX_BODY = 600000;
 const HEAD_TIMEOUT = 15000; // javob boshlanishini kutish (ms)
 // Yaqinda ishlamagan modellar bir necha daqiqa chetlab o'tiladi (har so'rovda kutmaslik uchun)
@@ -69,6 +77,30 @@ export default {
     const url = new URL(req.url);
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/health'))
       return json({ ok: true, service: 'kitob-ai', key: !!env.GEMINI_KEY, backup: !!env.AI }, 200, cors);
+
+    if (req.method === 'POST' && url.pathname === '/image') {
+      if (!allowed) return json({ error: 'origin' }, 403, cors);
+      if (!env.AI) return json({ error: 'no_image' }, 503, cors);
+      if (env.LIMITER) {
+        const { success } = await env.LIMITER.limit({ key: 'img:' + (req.headers.get('cf-connecting-ip') || 'anon') });
+        if (!success) return json({ error: 'slow_down' }, 429, { ...cors, 'retry-after': '30' });
+      }
+      let body; try { body = await req.json(); } catch { return json({ error: 'bad_json' }, 400, cors); }
+      const prompt = String(body && body.prompt || '').slice(0, 1800).trim();
+      if (prompt.length < 10) return json({ error: 'empty' }, 400, cors);
+      const errs = [];
+      for (const mdl of IMG_MODELS) {
+        try {
+          const r = await env.AI.run(mdl.id, mdl.input(prompt));
+          let data, type = 'image/jpeg';
+          if (r && typeof r.image === 'string') data = r.image;
+          else if (r instanceof ReadableStream) { data = b64(await new Response(r).arrayBuffer()); type = 'image/png'; }
+          else if (r instanceof ArrayBuffer || ArrayBuffer.isView(r)) { data = b64(r.buffer || r); type = 'image/png'; }
+          if (data && data.length > 1000) return json({ image: `data:${type};base64,${data}`, model: mdl.id }, 200, cors);
+        } catch (e) { errs.push(mdl.id.split('/').pop() + ': ' + String(e && e.message || e).slice(0, 160)); }
+      }
+      return json({ error: 'image_failed', detail: errs }, 503, cors);
+    }
 
     const m = url.pathname.match(/^\/gemini\/([\w.-]+)$/);
     if (req.method !== 'POST' || !m) return json({ error: 'not_found' }, 404, cors);

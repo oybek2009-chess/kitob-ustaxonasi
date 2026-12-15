@@ -204,7 +204,7 @@ body.lock{overflow:hidden}
 .cv{position:relative;aspect-ratio:2/3;overflow:hidden;background:var(--bg2,#222);color:var(--fg,#fff);container-type:inline-size;border-radius:3px 8px 8px 3px}
 .cv::after{content:"";position:absolute;inset:0 auto 0 0;width:4%;background:linear-gradient(90deg,#0005,#0000)}
 .cv img,.cv svg.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cv .cT{position:absolute;left:8%;right:8%;top:9%;font:900 11cqw/1 var(--fd);letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+.cv .cT{position:absolute;left:8%;right:8%;top:9%;font:900 11cqw/1 var(--fd);letter-spacing:-.02em;overflow-wrap:break-word;hyphens:manual;text-wrap:balance;z-index:1}
 .cv .cS{display:block;font:italic 400 4.6cqw/1.2 var(--fd);margin-top:4cqw;letter-spacing:0}
 .cv .cA{position:absolute;left:8%;right:8%;bottom:7%;font:800 4.4cqw/1.2 var(--fu);letter-spacing:.06em;text-transform:uppercase}
 .cv .cA b{display:block;width:12cqw;height:1.2cqw;background:var(--ac,#ff3d2e);margin-bottom:3cqw}
@@ -219,6 +219,16 @@ body.lock{overflow:hidden}
 .cv.s-sirli .cT{top:40%;text-align:center;font-style:italic;font-weight:400}
 .cv.s-sirli .cA{text-align:center}.cv.s-sirli .cA b{margin-inline:auto}
 .cv.busy::before{content:"Muqova chizilmoqda…";position:absolute;inset:auto 0 45% 0;text-align:center;font-size:5cqw;z-index:2}
+
+/* AI-painted cover */
+.cv.has-img::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#000a 0%,#0000 38%,#0000 70%,#000b 100%);pointer-events:none}
+.cv.has-img .cT,.cv.has-img .cA{z-index:1;text-shadow:0 2px 20px #000c}
+.cv.has-img.s-minimal img{opacity:1}
+.cv.has-img.s-sirli img{filter:brightness(.8) saturate(1.15)}
+.cv.has-img.s-sirli::before{background:radial-gradient(ellipse at 50% 50%,#0000 20%,#000a 100%)}
+.cv.has-img.s-retro::before{inset:4%;background:none;border:1cqw solid var(--fg);z-index:1}
+.cv.busy::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(100deg,#fff0 30%,#fff3 50%,#fff0 70%) 0 0/250% 100%;animation:cvsh 1.6s linear infinite}
+@keyframes cvsh{to{background-position:-250% 0}}
 /* create */
 .nw{padding-top:34px}
 .nhead{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:26px}
@@ -1452,6 +1462,7 @@ const clean=svg=>{
  return s.includes('xmlns=')?s:s.replace(/<svg/i,'<svg xmlns="http://www.w3.org/2000/svg"');
 };
 const artURL=b=>{
+ if(b.cover&&typeof b.cover.img==='string'&&b.cover.img.startsWith('data:image/'))return b.cover.img;
  const key=b.id+':'+(b.cover&&b.cover.v||0);
  if(ART.has(key))return ART.get(key);
  const s=clean(b.cover&&b.cover.svg);const u=s?URL.createObjectURL(new Blob([s],{type:'image/svg+xml'})):null;ART.set(key,u);return u;
@@ -1466,8 +1477,10 @@ const coverHTML=(b,opts={})=>{
  const g=gOf(b.genre),c=b.cover||{};
  const bg=hex(c.bg,g.c),fg=hex(c.fg,g.gi),ac=hex(c.accent,'#ff3d2e');
  const u=artURL(b),st=COVST.includes(b.meta&&b.meta.cst)?b.meta.cst:'illyustrativ';
- return `<div class="cv s-${st}${opts.busy?' busy':''}" style="--bg2:${bg};--fg:${fg};--ac:${ac}">${u?`<img src="${u}" alt="">`:fallbackArt(b,bg,ac,fg)}
- <div class="cT">${esc(b.title||'Nomsiz kitob')}${b.subtitle&&!opts.mini?`<span class="cS">${esc(b.subtitle)}</span>`:''}</div>
+ // eng uzun so'z sig'adigan shrift o'lchami: so'zlar o'rtasidan bo'linmasin
+ const lw=Math.max(4,...String(b.title||'Nomsiz kitob').split(/\s+/).map(x=>x.length)),base={minimal:13,retro:13}[st]||11,ts=Math.min(base,(st==='geometrik'?62:80)/(lw*(st==='retro'?.72:.6)));
+ return `<div class="cv s-${st}${c.img?' has-img':''}${opts.busy?' busy':''}" style="--bg2:${bg};--fg:${fg};--ac:${ac}">${u?`<img src="${u}" alt="">`:fallbackArt(b,bg,ac,fg)}
+ <div class="cT" style="font-size:${ts.toFixed(2)}cqw">${esc(b.title||'Nomsiz kitob')}${b.subtitle&&!opts.mini?`<span class="cS">${esc(b.subtitle)}</span>`:''}</div>
  <div class="cA"><b></b>${esc(b.meta&&b.meta.author||'')}</div></div>`;
 };
 
@@ -1790,6 +1803,7 @@ const makePlan=async b=>{
   b.status='ready';b.updated=Date.now();await Store.saveBook(b);toast("Reja tayyor. Endi boblarni yozdirishingiz mumkin.");
  }catch(e){b.err=errTxt(e)}
  RUN=null;renderBook();
+ if(FREE_AI&&!b.err&&b.plan.length&&!(b.cover&&b.cover.img))paintCover(b,true);
 };
 const writeCh=async(b,i,extra='',fresh=false)=>{
  const s=await ai();if(!s){noAI();return false}
@@ -1825,7 +1839,7 @@ const writeAll=async b=>{
  for(let i=0;i<b.plan.length;i++){if(b.chDone[i])continue;const ok=await writeCh(b,i);if(!ok)break}
  if(b.plan.every((_,i)=>b.chDone[i]))toast("Kitob to'liq yozildi!");
 };
-const redrawCover=async b=>{
+const redrawCover=async b=>{if(FREE_AI)return paintCover(b);
  const s=await ai();if(!s)return noAI();
  RUN={type:'cover',ctl:new AbortController()};renderBook();
  try{const r=await s.json(`Badiiy kitob muqovasi uchun yangi illyustratsiya chiz.\nNomi: ${b.title}\nJanr: ${gOf(b.genre).n}\nAnnotatsiya: ${b.annotation}\nSVG: viewBox="0 0 600 900", faqat path, circle, ellipse, rect, polygon, polyline, line, g, defs, linearGradient, radialGradient, stop. Matn, rasm, style yo'q. Kontrastli, esda qoladigan, ramziy kompozitsiya. Yuqori 35% sokinroq. 7000 belgidan oshmasin.\nFaqat JSON: {"bg":"#RRGGBB","fg":"#RRGGBB","accent":"#RRGGBB","svg":"<svg ...>...</svg>"}`,{modelTier:b.tier,signal:RUN.ctl.signal,cache:false});
@@ -2006,7 +2020,7 @@ const copyPage=b=>{const M=b.meta||{},g=gOf(b.genre);
 /* ---------- export ---------- */
 const plainBook=b=>{const M=b.meta||{};return [b.title,b.subtitle,M.author,'',b.annotation,'',...b.plan.map((c,i)=>`${i+1}. ${c.title}\n\n${(b.ch[i]||'').replace(/^## /gm,'')}\n`)].filter(x=>x!==undefined).join('\n')};
 const htmlBook=b=>{const M=b.meta||{},g=gOf(b.genre),c=b.cover||{},bg=hex(c.bg,g.c),fg=hex(c.fg,g.gi),ac=hex(c.accent,'#ff3d2e'),s=clean(c.svg);
- const art=s?`<img src="data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(s)))}" alt="">`:fallbackArt(b,bg,ac,fg);
+ const art=c.img?`<img src="${c.img}" alt="">`:s?`<img src="data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(s)))}" alt="">`:fallbackArt(b,bg,ac,fg);
  const pg=x=>`<section class="pg">${x}</section>`;
  return `<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(b.title)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,900;1,9..144,400&family=Literata:ital,opsz@0,7..72;1,7..72&family=Manrope:wght@400;800&display=swap" rel="stylesheet">
@@ -2113,6 +2127,45 @@ loadFont(THEMES.find(x=>x.id===curTh()));thText();
 
 
 
+
+/* ---------- AI-painted covers ---------- */
+const ARTSTY=["sirli kino posteri (cinematic matte painting)","syurrealizm, Dali va Magritte ruhida","qo'sh ekspozitsiya (double exposure) siluet","qog'ozdan qirqib yasalgan qatlamli diorama (layered paper cut)","Sharq miniatyurasi, zamonaviy talqinda","risograf bosma, 2-3 rangli","neon-noir, yomg'irli tun","akvarel va siyoh dog'lari","art-deko plakat","minimalist Shveytsariya plakati, katta geometrik shakl","barokko moyli rasm, dramatik yorug'lik","izometrik miniatyura olami","linogravyura, kuchli kontrast","kosmik fantastika, katta masshtab","ertak kitobi illyustratsiyasi, iliq ranglar","grafik roman (komiks) uslubi, qalin chiziqlar"];
+const artPrompt=(b,hint)=>{const g=gOf(b.genre);
+ return `Sen dunyodagi eng ijodiy kitob muqovasi art-direktorisan. Vazifang: ko'rgan odam "voy!" deb to'xtab qoladigan, odatiy bo'lmagan muqova g'oyasini o'ylab topish.
+
+Kitob: ${b.title}${b.subtitle?' — '+b.subtitle:''}
+Janr: ${g.n}
+Annotatsiya: ${b.annotation||b.idea}
+Olam: ${b.world||''}
+Asosiy qahramonlar: ${(b.chars||[]).slice(0,3).map(c=>c.name+' ('+c.role+')').join(', ')}
+
+Qoidalar:
+- Kutilmagan vizual metafora top: kitobning asosiy sirini yoki hissiyotini bitta kuchli, g'alati, esda qoladigan obrazga aylantir (masalan: soat ichida shahar, qahramon soyasi boshqa narsaga aylangan, kalit shaklidagi orol). Klishedan (shunchaki qahramon portreti, oddiy manzara) qoch.
+- Uslub: ${hint}.
+- Kompozitsiya vertikal (2:3), asosiy obraz markazda yoki pastki yarmida; yuqori uchdan bir qismi sokin, bo'sh fon bo'lsin (u yerda sarlavha turadi).
+- Rasmda hech qanday matn, harf, raqam, logotip bo'lmasin.
+- "prompt" ingliz tilida, 60-110 so'z, rasm modeli uchun aniq: obraz, uslub, ranglar palitrasi, yorug'lik, tafsilotlar, kompozitsiya. Oxirida: "vertical book cover composition, empty space at top for title, no text, no letters, no watermark".
+- "fg" sarlavha rangi: rasmning yuqori qismida yaxshi o'qiladigan bo'lsin.
+
+Faqat JSON: {"concept":"o'zbekcha 1 jumla: g'oya","prompt":"...","bg":"#RRGGBB","fg":"#RRGGBB","accent":"#RRGGBB","style":"illyustrativ|minimal|retro|sirli"}`};
+const fitCover=src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const W=720,H=1080,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);res(cv.toDataURL('image/jpeg',.86))};im.onerror=()=>rej({code:'image_failed'});im.src=src});
+const paintCover=async(b,auto=false)=>{if(RUN&&!auto)return toast("Avval joriy ish tugashini kuting.");if(RUN)return;
+ const s=await ai();if(!s)return noAI();
+ RUN={type:'cover',ctl:new AbortController()};renderBook();
+ try{const hint=ARTSTY[Math.floor(Math.random()*ARTSTY.length)];
+  let r={};try{r=await s.json(artPrompt(b,hint),{modelTier:'default',signal:RUN.ctl.signal,cache:false})}catch(e){if(e&&e.code==='cancelled')throw e}
+  const g=gOf(b.genre),prompt=String(r.prompt||'').trim().length>40?String(r.prompt):`A striking, unexpected surreal book cover illustration for a ${g.n} novel titled "${b.title}": ${b.annotation||b.idea}. Style: ${hint}. Bold visual metaphor, cinematic lighting, rich colors, vertical book cover composition, empty space at top for title, no text, no letters, no watermark`;
+  let res=null;for(let k=0;k<2&&!res;k++){try{const q=await fetch(FREE_AI.replace(/\/$/,'')+'/image',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt}),signal:RUN.ctl.signal});
+   const j=await q.json().catch(()=>({}));if(q.ok&&j.image)res=j;else if(q.status===429)await sleep(15000)}catch(e){if(e&&e.name==='AbortError')throw{code:'cancelled'}}}
+  if(!res)throw{code:'image_failed'};
+  const img=await fitCover(res.image);
+  b.cover={...(b.cover||{}),bg:hex(r.bg,b.cover&&b.cover.bg||''),fg:hex(r.fg,b.cover&&b.cover.fg||''),accent:hex(r.accent,b.cover&&b.cover.accent||''),img,concept:String(r.concept||''),v:Date.now()};
+  if(['illyustrativ','minimal','retro','sirli'].includes(r.style)&&!auto)b.meta.cst=r.style;
+  if(auto)b.meta.cst=b.meta.cst==='geometrik'?'illyustrativ':(b.meta.cst||'illyustrativ');
+  b.updated=Date.now();await Store.saveBook(b);toast(r.concept?'Muqova tayyor: '+r.concept:'Muqova tayyor');
+ }catch(e){if(e&&e.code!=='cancelled')toast(e&&e.code==='image_failed'?"Rasm chizilmadi, birozdan keyin «Muqovani qayta chizish»ni bosing":errTxt(e))}
+ RUN=null;renderBook()};
 /* ---------- export: PDF, EPUB, share ---------- */
 const SITE=/^https?:/.test(location.protocol)?location.origin+location.pathname:'https://oybek2009-chess.github.io/kitob-ustaxonasi/';
 const printBook=b=>{const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
@@ -2136,10 +2189,11 @@ const xBody=t=>String(t||'').split(/\n\s*\n/).map(x=>{x=x.trim();if(!x)return'';
 const LCODE=l=>/kirill/.test(l)?'uz-Cyrl':/O'zbek/.test(l)?'uz':/Rus/.test(l)?'ru':'en';
 const epubBook=b=>{try{const M=b.meta||{},g=gOf(b.genre),lg=LCODE(b.lang),c=b.cover||{},bg=hex(c.bg,g.c),fg=hex(c.fg,g.gi);
  const page=(t,body)=>`<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="${lg}" lang="${lg}"><head><meta charset="utf-8"/><title>${esc(t)}</title><link rel="stylesheet" href="style.css" type="text/css"/></head><body>${body}</body></html>`;
- const ded=M.ded!=='-'&&(M.ded||b.aiDed);
+ const ded=M.ded!=='-'&&(M.ded||b.aiDed),cimg=c.img&&/^data:image\/jpeg;base64,/.test(c.img)?Uint8Array.from(atob(c.img.split(',')[1]),ch=>ch.charCodeAt(0)):null;
  const F=[{name:'mimetype',data:'application/epub+zip'},
   {name:'META-INF/container.xml',data:'<?xml version="1.0" encoding="utf-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>'},
   {name:'OEBPS/style.css',data:`body{font-family:serif;line-height:1.6;margin:0 4%}h1,h2,h3{font-family:sans-serif;line-height:1.2}h2{margin:2em 0 .3em}p{margin:0 0 .4em;text-indent:1.4em}.sep{text-align:center;text-indent:0;margin:1em 0}.cv{background:${bg};color:${fg};padding:30% 8%;text-align:center}.cv h1{font-size:2.2em;margin:0 0 .3em}.cv p,.ct p,.n{text-indent:0}.n{font-family:sans-serif;font-size:.8em;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-top:3em}.ct{text-align:center;margin-top:30%}.ded{text-align:right;font-style:italic;margin-top:40%;text-indent:0}.small{font-size:.85em;text-indent:0}`},
+  ...(cimg?[{name:'OEBPS/cover.jpg',data:cimg},{name:'OEBPS/cover.xhtml',data:page(b.title,`<div style="text-align:center;margin:0;padding:0"><img src="cover.jpg" alt="${esc(b.title)}" style="max-width:100%;max-height:100vh"/></div>`)}]:[]),
   {name:'OEBPS/title.xhtml',data:page(b.title,`<section class="cv" epub:type="titlepage"><h1>${esc(b.title)}</h1>${b.subtitle?`<p><i>${esc(b.subtitle)}</i></p>`:''}<p>${esc(M.author||'')}</p><p class="small">${esc(g.n)}</p></section>${b.annotation?`<p class="small" style="margin-top:2em">${esc(b.annotation)}</p>`:''}<div class="small" style="margin-top:2em">${copyPage(b).replace(/<(br|hr)>/g,'<$1/>')}</div>`)}];
  if(ded)F.push({name:'OEBPS/ded.xhtml',data:page("Bag'ishlov",`<p class="ded">${esc(ded)}</p>`)});
  if(b.epigraph&&b.epigraph.text)F.push({name:'OEBPS/epi.xhtml',data:page('Epigraf',`<p class="ded">${esc(b.epigraph.text)}<br/>— ${esc(b.epigraph.source||'')}</p>`)});
@@ -2147,9 +2201,9 @@ const epubBook=b=>{try{const M=b.meta||{},g=gOf(b.genre),lg=LCODE(b.lang),c=b.co
  if(M.about)F.push({name:'OEBPS/about.xhtml',data:page('Muallif haqida',`<h2>Muallif haqida</h2><p>${esc(M.about)}</p>`)});
  F.push({name:'OEBPS/nav.xhtml',data:page('Mundarija',`<nav epub:type="toc" id="toc"><h2>Mundarija</h2><ol>${b.plan.map((c,i)=>`<li><a href="c${i}.xhtml">${i+1}. ${esc(c.title)}</a></li>`).join('')}</ol></nav>`)});
  const items=F.filter(f=>f.name.startsWith('OEBPS/')&&f.name.endsWith('.xhtml')).map(f=>f.name.slice(6));
- const order=['title.xhtml','ded.xhtml','epi.xhtml','nav.xhtml',...b.plan.map((_,i)=>`c${i}.xhtml`),'about.xhtml'].filter(x=>items.includes(x));
+ const order=['cover.xhtml','title.xhtml','ded.xhtml','epi.xhtml','nav.xhtml',...b.plan.map((_,i)=>`c${i}.xhtml`),'about.xhtml'].filter(x=>items.includes(x));
  const mod=new Date().toISOString().replace(/\.\d+Z$/,'Z');
- F.push({name:'OEBPS/content.opf',data:`<?xml version="1.0" encoding="utf-8"?>\n<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bid" xml:lang="${lg}"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bid">urn:kitob:${esc(b.id)}</dc:identifier><dc:title>${esc(b.title)}</dc:title><dc:creator>${esc(M.author||'Muallif')}</dc:creator><dc:language>${lg}</dc:language>${b.annotation?`<dc:description>${esc(b.annotation)}</dc:description>`:''}<dc:subject>${esc(g.n)}</dc:subject><meta property="dcterms:modified">${mod}</meta></metadata><manifest><item id="css" href="style.css" media-type="text/css"/>${order.map(x=>`<item id="${x.replace('.xhtml','')}" href="${x}" media-type="application/xhtml+xml"${x==='nav.xhtml'?' properties="nav"':''}/>`).join('')}</manifest><spine>${order.map(x=>`<itemref idref="${x.replace('.xhtml','')}"/>`).join('')}</spine></package>`});
+ F.push({name:'OEBPS/content.opf',data:`<?xml version="1.0" encoding="utf-8"?>\n<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bid" xml:lang="${lg}"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bid">urn:kitob:${esc(b.id)}</dc:identifier><dc:title>${esc(b.title)}</dc:title><dc:creator>${esc(M.author||'Muallif')}</dc:creator><dc:language>${lg}</dc:language>${b.annotation?`<dc:description>${esc(b.annotation)}</dc:description>`:''}<dc:subject>${esc(g.n)}</dc:subject><meta property="dcterms:modified">${mod}</meta></metadata><manifest><item id="css" href="style.css" media-type="text/css"/>${cimg?'<item id="cimg" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/>':''}${order.map(x=>`<item id="${x.replace('.xhtml','')}" href="${x}" media-type="application/xhtml+xml"${x==='nav.xhtml'?' properties="nav"':''}/>`).join('')}</manifest><spine>${order.map(x=>`<itemref idref="${x.replace('.xhtml','')}"/>`).join('')}</spine></package>`});
  const z=mkZip(F);dlFile(slug(b.title)+'.epub',z);toast("EPUB yuklab olinmoqda")}catch(e){toast("EPUB yaratib bo'lmadi")}};
 const shareBook=async b=>{const text=`«${b.title}»${b.meta&&b.meta.author?' — '+b.meta.author:''}\n${(b.tagline||b.annotation||'').slice(0,240)}`;
  try{const f=new File([htmlBook(b)],slug(b.title)+'.html',{type:'text/html'});
