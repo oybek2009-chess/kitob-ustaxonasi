@@ -27,12 +27,12 @@ Kitob ustaxonasi badiiy kitob yaratish uchun bir sahifali veb-ilova. Siz janrni 
 
 `index.html` faylini brauzerda oching yoki saytni istalgan statik hostingga joylang (GitHub Pages, Cloudflare Pages). Server kerak emas.
 
-AI ikki yo'l bilan ulanadi:
+Sayt manzili: https://oybek2009-chess.github.io/kitob-ustaxonasi/
 
-- **Claude ichida:** sahifa Claude artefakti sifatida ochilsa, Claude AI'si o'zi ulanadi: https://claude.ai/artifact/DpSUYYYRnVoeSycuVqg681
-- **Boshqa joyda:** yuqoridagi **AI** tugmasini bosib, o'z API kalitingizni kiriting:
-  - **Claude** (eng sifatli, pullik): kalitni [platform.claude.com](https://platform.claude.com/settings/keys) saytidan olasiz.
-  - **Gemini** (kaliti bepul, kunlik limiti bor): kalitni [aistudio.google.com](https://aistudio.google.com/apikey) saytidan olasiz.
+AI'ni ulash uchun yuqoridagi **AI** tugmasini bosib, o'z API kalitingizni kiriting:
+
+- **Claude** (eng sifatli, pullik): kalitni [platform.claude.com](https://platform.claude.com/settings/keys) saytidan olasiz.
+- **Gemini** (kaliti bepul, kunlik limiti bor): kalitni [aistudio.google.com](https://aistudio.google.com/apikey) saytidan olasiz.
 
 Kalit faqat foydalanuvchining brauzerida saqlanadi va faqat tanlangan AI xizmatiga yuboriladi. Kitoblar ham shu brauzerda saqlanadi.
 
