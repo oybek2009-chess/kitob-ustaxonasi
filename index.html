@@ -356,7 +356,7 @@ details>.grid,details>.cgs{margin-top:18px}
 .rprog{position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none}
 .rprog i{display:block;height:100%;width:0;background:var(--gc,var(--acc))}
 .stage{padding:40px 20px 100px;display:grid;justify-items:center;gap:26px}
-.pnav{width:100%;max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pnav{background:none;border-radius:0;padding:0;width:100%;max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pnav button{display:grid;gap:4px;text-align:left;background:var(--p1);border-radius:16px;padding:16px 18px;min-height:76px;color:var(--ink);font-weight:400;border:1px solid var(--line);transition:transform .2s,border-color .2s}
 .pnav button:hover{transform:translateY(-3px);border-color:var(--gc,var(--acc))}
 .pnav .nx{text-align:right;grid-column:2}
@@ -448,15 +448,63 @@ footer a{color:var(--ink)}
 .fc{display:flex;flex-wrap:wrap;gap:8px}
 .fc a,.fc span{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:var(--p2);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
 .fc a:hover{background:var(--acc)}
-.legal .lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:40px}
-.legal section{background:var(--p1);border-radius:18px;padding:22px;border-top:4px solid var(--acc)}
-.legal h3,.ch3{font:700 22px/1.2 Fraunces,serif;margin:0 0 10px}
-.legal section p{margin:0;color:var(--mute)}
-.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.contacts a,.contacts div{display:block;background:var(--ink);color:var(--bg);border-radius:18px;padding:22px;text-decoration:none}
-.contacts a:hover{background:var(--acc);color:#fff}
-.contacts small{display:block;font-size:13px;font-weight:700;opacity:.65;margin-bottom:6px}
-.contacts b{font:800 20px/1.2 Manrope,sans-serif;overflow-wrap:anywhere}
+/* legal */
+.legal{padding-top:34px}
+.lhero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;margin-bottom:34px}
+.lhero h2{font:900 clamp(46px,8vw,110px)/.9 Fraunces,serif;letter-spacing:-.04em;margin:0 0 18px}
+.lhero h2 em{font-style:italic;font-weight:400;color:var(--acc)}
+.lhero .lead{max-width:560px;margin:0 0 18px}
+.lmeta{display:flex;flex-wrap:wrap;gap:8px}
+.lmeta span{font:700 12.5px Manrope,sans-serif;padding:6px 12px;border-radius:999px;background:var(--p1);color:var(--mute)}
+.lmeta b{color:var(--ink)}
+.stamp{width:clamp(150px,20vw,230px);height:auto;color:var(--acc);overflow:visible}
+.stamp .ring{animation:spin 26s linear infinite;transform-origin:100px 100px}
+.stamp text{fill:currentColor;font:800 13.5px Manrope,sans-serif;letter-spacing:.18em}
+.stamp .c{font:900 92px Fraunces,serif;letter-spacing:0;fill:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:48px}
+.q{position:relative;overflow:hidden;border-radius:22px;padding:22px 22px 24px;background:var(--qc);color:var(--qi)}
+.q i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--qi);color:var(--qc);font:900 22px Manrope,sans-serif;font-style:normal;margin-bottom:34px}
+.q b{display:block;font:900 26px/1.05 Fraunces,serif;margin-bottom:8px}
+.q span{font-size:14px;opacity:.85;line-height:1.45}
+.q::after{content:attr(data-n);position:absolute;right:14px;top:-6px;font:900 110px/1 Fraunces,serif;opacity:.14}
+.ldoc{display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px;align-items:start}
+.ltoc{position:sticky;top:120px;display:grid;gap:4px;background:none;border-radius:0;padding:0}
+.ltoc .k{font:800 11px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 8px 12px}
+.ltoc button{display:flex;gap:10px;align-items:center;text-align:left;background:transparent;color:var(--mute);font-weight:700;font-size:14.5px;min-height:42px;padding:0 12px;border-radius:12px}
+.ltoc button span{font:900 15px Fraunces,serif;color:var(--acc);width:26px}
+.ltoc button:hover{color:var(--ink);background:var(--p1)}
+.ltoc button.on{background:var(--ink);color:var(--bg)}
+.art{position:relative;background:var(--p1);border-radius:26px;padding:34px 34px 32px 120px;margin-bottom:16px;scroll-margin-top:120px;border:1px solid var(--line)}
+.art .sn{position:absolute;left:30px;top:24px;font:900 62px/1 Fraunces,serif;color:transparent;-webkit-text-stroke:1.5px var(--acc)}
+.art h3{font:900 clamp(24px,3vw,32px)/1.1 Fraunces,serif;margin:0 0 12px;letter-spacing:-.01em}
+.art p{color:var(--mute);margin:0 0 14px;max-width:680px}
+.art p b{color:var(--ink)}
+.lst{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}
+.lst li{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:14px;padding:12px 14px;font-size:15px}
+.lst li::before{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:900 13px Manrope,sans-serif;margin-top:1px}
+.lst.ok li::before{content:"✓";background:#3ddc84;color:#06240f}
+.lst.no li::before{content:"✕";background:var(--acc);color:#fff}
+.lst.st{counter-reset:s}.lst.st li::before{counter-increment:s;content:counter(s);background:#ffd23f;color:#111}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.cols2 h4{font:800 12px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.lic{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.lic span{font:700 13px Manrope,sans-serif;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line)}
+.lic span:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:8px}
+.ccard{position:relative;display:grid;border-radius:20px;padding:20px 20px 18px;background:var(--cc);color:var(--ci);min-height:150px;align-content:end;transition:transform .25s}
+.clink{display:grid;gap:6px;min-width:0;color:inherit;text-decoration:none}.clink::after{content:"";position:absolute;inset:0;border-radius:20px}.clink:focus-visible{outline:none}.ccard:has(.clink:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.ccard:hover{transform:translateY(-4px) rotate(-.6deg)}
+.ccard small{font:800 11.5px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.ccard b{font:800 17px/1.2 Manrope,sans-serif;overflow-wrap:anywhere}
+.ccard .go2{position:absolute;top:16px;left:20px;font:900 26px Fraunces,serif}
+.ccard .cpy{z-index:1;position:absolute;top:12px;right:12px;min-height:34px;padding:0 12px;font-size:12.5px;background:color-mix(in srgb,var(--ci) 14%,transparent);color:var(--ci);border-radius:999px}
+.seal{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between;margin-top:30px;padding:26px 30px;border-radius:26px;border:2px dashed var(--line)}
+.seal p{margin:0;color:var(--mute);font-size:14px;max-width:560px}
+.seal strong{display:block;font:900 24px/1.1 Fraunces,serif;color:var(--ink);margin-bottom:4px}
+.sig{font:italic 400 34px Fraunces,serif;color:var(--acc);transform:rotate(-4deg)}
+@media(max-width:900px){.ldoc{grid-template-columns:minmax(0,1fr)}.ltoc{position:sticky;top:100px;z-index:4;display:flex;overflow-x:auto;background:var(--bg);padding:8px 0;margin:0 -4px}.ltoc .k{display:none}.ltoc button{flex:none}.qs{grid-template-columns:minmax(0,1fr)}.q i{margin-bottom:18px}}
+@media(max-width:600px){.lhero{grid-template-columns:minmax(0,1fr)}.stamp{width:130px;order:-1}.art{padding:84px 20px 22px}.art .sn{left:20px;top:18px;font-size:50px}.cols2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){
  .hero{grid-template-columns:minmax(0,1fr);padding-top:32px}.fan{height:340px}
  .rd{grid-template-columns:minmax(0,1fr)}
@@ -589,17 +637,43 @@ footer a{color:var(--ink)}
 
 <main id="v-huquqlar" class="view" hidden>
  <div class="wrap sec legal">
-  <h2>Mualliflik huquqlari</h2>
-  <p class="lead">Kitob ustaxonasi saytidan foydalanish shartlari va aloqa.</p>
-  <div class="lg">
-   <section><h3>Sayt va dizayn</h3><p>© <span class="yr"></span> Kitob ustaxonasi. Barcha huquqlar himoyalangan. Sayt dizayni, interfeys matnlari, janrlar tuzilmasi va dastur kodi muallifning intellektual mulki hisoblanadi. Ularni ruxsatsiz nusxalash, sotish yoki o'z nomidan tarqatish taqiqlanadi.</p></section>
-   <section><h3>Siz yaratgan kitoblar</h3><p>Sayt orqali yaratilgan kitob matni, nomi va muqovasi uni yaratgan foydalanuvchiga tegishli. Har bir kitobning mualliflik huquqi sahifasini o'zingiz to'ldirasiz: muallif, nashriyot, ISBN va litsenziya turi.</p></section>
-   <section><h3>Sun'iy intellekt haqida</h3><p>Matnlar va muqovalar sun'iy intellekt yordamida yaratiladi. Kitobni nashr qilish yoki sotishdan oldin uni o'qib chiqing, tahrir qiling va boshqa asarlarga o'xshash emasligini tekshiring. Nashr qilingan kitob uchun javobgarlik muallifga yuklanadi.</p></section>
-   <section><h3>Taqiqlanadi</h3><p>Boshqa mualliflarning asarlarini o'z nomingizdan chiqarish, haqiqiy shaxslar haqida yolg'on ma'lumot tarqatish va qonunga zid mazmun yaratish.</p></section>
+  <div class="lhero">
+   <div><span class="kick">Huquqlar va shartlar</span><h2>Mualliflik <em>huquqlari</em></h2>
+    <p class="lead">Kitob ustaxonasi saytidan foydalanish shartlari: sayt kimga tegishli, siz yozgan kitob kimga tegishli va nimalar mumkin emas.</p>
+    <div class="lmeta"><span>Amalda: <b class="yr"></b>-yil</span><span><b>5</b> bo'lim</span><span>O'qish: <b>~2 daqiqa</b></span></div></div>
+   <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="stampC" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+    <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 5"/>
+    <g class="ring"><text><textPath href="#stampC" textLength="495">KITOB USTAXONASI · BARCHA HUQUQLAR HIMOYALANGAN ·</textPath></text></g>
+    <text class="c" x="100" y="132" text-anchor="middle">©</text></svg>
   </div>
-  <h3 class="ch3">Aloqa</h3>
-  <p class="lead">Hamkorlik, taklif yoki huquqlar bo'yicha savollar uchun:</p>
-  <div class="contacts" id="contacts"></div>
+  <div class="qs">
+   <div class="q" data-n="1" style="--qc:#3ddc84;--qi:#06240f"><i>✓</i><b>Kitob sizniki</b><span>Yaratgan kitobingiz matni, nomi va muqovasi sizga tegishli.</span></div>
+   <div class="q" data-n="2" style="--qc:#ffd23f;--qi:#111"><i>!</i><b>AI matnini tekshiring</b><span>Nashrdan oldin o'qing, tahrir qiling va o'xshashlikni tekshiring.</span></div>
+   <div class="q" data-n="3" style="--qc:#ff3d2e;--qi:#fff"><i>✕</i><b>Ko'chirish taqiqlanadi</b><span>Sayt dizayni va kodini ruxsatsiz nusxalab bo'lmaydi.</span></div>
+  </div>
+  <div class="ldoc">
+   <nav class="ltoc" id="ltoc" aria-label="Bo'limlar"><div class="k">Mundarija</div>
+    <button data-to="lg1"><span>§1</span>Sayt va dizayn</button><button data-to="lg2"><span>§2</span>Sizning kitoblaringiz</button><button data-to="lg3"><span>§3</span>Sun'iy intellekt</button><button data-to="lg4"><span>§4</span>Taqiqlanadi</button><button data-to="lg5"><span>§5</span>Aloqa</button></nav>
+   <div>
+    <article class="art" id="lg1"><span class="sn">§1</span><h3>Sayt va dizayn</h3>
+     <p>© <span class="yr"></span> Kitob ustaxonasi. <b>Barcha huquqlar himoyalangan.</b> Sayt dizayni, interfeys matnlari, janrlar tuzilmasi va dastur kodi muallifning intellektual mulki hisoblanadi.</p>
+     <ul class="lst no"><li>Saytni yoki uning dizaynini ruxsatsiz nusxalash</li><li>Saytni sotish yoki o'z nomidan tarqatish</li></ul></article>
+    <article class="art" id="lg2"><span class="sn">§2</span><h3>Siz yaratgan kitoblar</h3>
+     <p>Sayt orqali yaratilgan kitob matni, nomi va muqovasi <b>uni yaratgan foydalanuvchiga tegishli</b>. Har bir kitobning mualliflik huquqi sahifasini o'zingiz to'ldirasiz: muallif, nashriyot, ISBN va litsenziya turi.</p>
+     <p style="margin-bottom:8px">Kitobingiz uchun tanlash mumkin bo'lgan litsenziyalar:</p>
+     <div class="lic" id="licList"></div></article>
+    <article class="art" id="lg3"><span class="sn">§3</span><h3>Sun'iy intellekt haqida</h3>
+     <p>Matnlar va muqovalar sun'iy intellekt yordamida yaratiladi. <b>Nashr qilingan kitob uchun javobgarlik muallifga yuklanadi.</b> Kitobni nashr qilish yoki sotishdan oldin:</p>
+     <ul class="lst st"><li>Kitobni boshdan oxirigacha o'qib chiqing</li><li>Xato va noaniqliklarni tahrir qiling</li><li>Boshqa asarlarga o'xshash emasligini tekshiring</li></ul></article>
+    <article class="art" id="lg4"><span class="sn">§4</span><h3>Nimalar mumkin, nimalar mumkin emas</h3>
+     <div class="cols2"><div><h4>Mumkin</h4><ul class="lst ok"><li>O'z kitobingizni nashr qilish va sotish</li><li>Matnni istalgancha tahrirlash</li><li>Kitobga istalgan litsenziyani tanlash</li></ul></div>
+     <div><h4>Taqiqlanadi</h4><ul class="lst no"><li>Boshqa mualliflarning asarlarini o'z nomingizdan chiqarish</li><li>Haqiqiy shaxslar haqida yolg'on ma'lumot tarqatish</li><li>Qonunga zid mazmun yaratish</li></ul></div></div></article>
+    <article class="art" id="lg5"><span class="sn">§5</span><h3>Aloqa</h3>
+     <p>Hamkorlik, taklif yoki huquqlar bo'yicha savollar uchun:</p>
+     <div class="contacts" id="contacts"></div></article>
+    <div class="seal"><div><strong>Kitob ustaxonasi</strong><p>Saytdan foydalanish orqali siz ushbu shartlarga rozilik bildirasiz. © <span class="yr"></span>. Barcha huquqlar himoyalangan.</p></div><span class="sig" aria-hidden="true">Kitob ustaxonasi</span></div>
+   </div>
+  </div>
  </div>
 </main>
 
@@ -1254,7 +1328,13 @@ const CONTACT=[
  {l:'Gmail',v:'pb8074485@gmail.com',h:'mailto:pb8074485@gmail.com'},
  {l:'Telefon',v:'+998 93 283 81 33',h:'tel:+998932838133'}];
 document.querySelectorAll('.yr').forEach(e=>e.textContent=YEAR);
-$('contacts').innerHTML=CONTACT.map(c=>`<a href="${c.h}" target="_blank" rel="noopener"><small>${c.l}</small><b>${esc(c.v)}</b></a>`).join('');
+const CCOL={Telegram:['#2aabee','#fff'],Gmail:['#ff3d2e','#fff'],Telefon:['#3ddc84','#06240f']};
+$('contacts').innerHTML=CONTACT.map(c=>{const[cc,ci]=CCOL[c.l]||['#f6f3ec','#111'];return `<div class="ccard" style="--cc:${cc};--ci:${ci}"><a class="clink" href="${c.h}" target="_blank" rel="noopener"><span class="go2" aria-hidden="true">↗</span><small>${c.l}</small><b>${esc(c.v)}</b></a><button type="button" class="cpy" data-cp="${esc(c.v)}" aria-label="${c.l} manzilini nusxalash">Nusxalash</button></div>`}).join('');
+$('contacts').addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.cp);toast('Nusxalandi: '+b.dataset.cp)}catch(x){toast("Nusxalab bo'lmadi")}});
+$('licList').innerHTML=LIC.map(l=>`<span>${esc(l.split(' — ')[0])}</span>`).join('');
+$('ltoc').onclick=e=>{const b=e.target.closest('[data-to]');if(b)$(b.dataset.to).scrollIntoView({behavior:'smooth',block:'start'})};
+const lgIO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)document.querySelectorAll('#ltoc button').forEach(b=>b.classList.toggle('on',b.dataset.to===x.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('.art').forEach(a=>lgIO.observe(a));
 $('fcontacts').innerHTML=CONTACT.map(c=>`<a href="${c.h}" target="_blank" rel="noopener" title="${c.l}">${esc(c.v)}</a>`).join('');
 
 /* ---------- menu ---------- */
