@@ -35,7 +35,9 @@ Kitob ustaxonasi badiiy kitob yaratish uchun bir sahifali veb-ilova. Siz janrni 
 
 Sayt manzili: https://oybek2009-chess.github.io/kitob-ustaxonasi/
 
-AI'ni ulash uchun yuqoridagi **AI** tugmasini bosib, o'z API kalitingizni kiriting:
+AI avtomatik ulangan: sayt bepul umumiy Gemini AI bilan Cloudflare Worker orqali ishlaydi (kod va yo'riqnoma `worker/` papkasida). Uning kunlik limiti barcha foydalanuvchilar uchun umumiy.
+
+Xohlagan foydalanuvchi yuqoridagi **AI** tugmasini bosib, o'z API kalitini ulashi mumkin:
 
 - **Claude** (eng sifatli, pullik): kalitni [platform.claude.com](https://platform.claude.com/settings/keys) saytidan olasiz.
 - **Gemini** (kaliti bepul, kunlik limiti bor): kalitni [aistudio.google.com](https://aistudio.google.com/apikey) saytidan olasiz.
