@@ -2,6 +2,8 @@
 // Gemini kaliti Cloudflare'da yashirin saqlanadi (GEMINI_KEY) va brauzerga hech qachon chiqmaydi.
 // Zaxira tartibi: so'ralgan Gemini modeli -> boshqa Gemini modellari -> Cloudflare Workers AI.
 
+import { handlePub } from './pub.js';
+
 const ALLOWED_ORIGINS = ['https://oybek2009-chess.github.io'];
 const MODELS = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
 // Gemini zaxiralari: band, topilmadi yoki javob bermasa, keyingisi sinaladi
@@ -66,7 +68,7 @@ export default {
     const allowed = ALLOWED_ORIGINS.includes(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
     const cors = {
       'access-control-allow-origin': allowed ? origin : ALLOWED_ORIGINS[0],
-      'access-control-allow-methods': 'POST, OPTIONS',
+      'access-control-allow-methods': 'GET, POST, OPTIONS',
       'access-control-allow-headers': 'content-type',
       'access-control-expose-headers': 'retry-after, x-free-limit, x-model',
       'access-control-max-age': '86400',
@@ -78,9 +80,49 @@ export default {
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/health'))
       return json({ ok: true, service: 'kitob-ai', key: !!env.GEMINI_KEY, backup: !!env.AI }, 200, cors);
 
+    if (url.pathname === '/pub' || url.pathname.startsWith('/pub/') || url.pathname.startsWith('/b/')) {
+      const r = await handlePub(req, env, url, cors, json, allowed);
+      if (r) return r;
+      return json({ error: 'not_found' }, 404, cors);
+    }
+
+    if (req.method === 'POST' && url.pathname === '/tts') {
+      if (!allowed) return json({ error: 'origin' }, 403, cors);
+      if (!env.GEMINI_KEY) return json({ error: 'no_tts' }, 503, cors);
+      if (env.LIMITER) {
+        const { success } = await env.LIMITER.limit({ key: 'tts:' + (req.headers.get('cf-connecting-ip') || 'anon') });
+        if (!success) return json({ error: 'slow_down' }, 429, { ...cors, 'retry-after': '30' });
+      }
+      let body; try { body = await req.json(); } catch { return json({ error: 'bad_json' }, 400, cors); }
+      const text = String(body && body.text || '').slice(0, 1500).trim();
+      const voice = /^[A-Z][a-z]+$/.test(body && body.voice || '') ? body.voice : 'Kore';
+      if (!text) return json({ error: 'empty' }, 400, cors);
+      const errs = [];
+      for (const tm of ['gemini-2.5-flash-preview-tts']) {
+        if (DOWN.get(tm) > Date.now()) continue;
+        try {
+          const g = await withTimeout(`https://generativelanguage.googleapis.com/v1beta/models/${tm}:generateContent`, {
+            method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_KEY },
+            body: JSON.stringify({ contents: [{ parts: [{ text: String(body.style || 'Read this book passage aloud as a warm, expressive audiobook narrator') + ':\n\n' + text }] }],
+              generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } } }),
+          }, 200000);
+          if (!g) { errs.push(tm + ': timeout'); continue; }
+          const j = await g.json().catch(() => ({}));
+          const part = (((j.candidates || [])[0] || {}).content || {}).parts?.find(x => x.inlineData && x.inlineData.data);
+          if (g.ok && part) {
+            const rate = +((part.inlineData.mimeType || '').match(/rate=(\d+)/) || [])[1] || 24000;
+            return json({ audio: part.inlineData.data, rate, model: tm }, 200, cors);
+          }
+          errs.push(tm + ': ' + g.status + ' ' + String(j.error && j.error.message || 'no audio').slice(0, 140));
+          if (g.status === 429) return json({ error: 'free_limit', detail: errs }, 429, { ...cors, 'x-free-limit': '1' });
+          DOWN.set(tm, Date.now() + (g.status === 404 || g.status === 400 ? 6 * 3600e3 : 2 * 60e3));
+        } catch (e) { errs.push(tm + ': ' + String(e && e.message || e).slice(0, 100)); }
+      }
+      return json({ error: 'tts_failed', detail: errs }, 503, cors);
+    }
+
     if (req.method === 'POST' && url.pathname === '/image') {
       if (!allowed) return json({ error: 'origin' }, 403, cors);
-      if (!env.AI) return json({ error: 'no_image' }, 503, cors);
       if (env.LIMITER) {
         const { success } = await env.LIMITER.limit({ key: 'img:' + (req.headers.get('cf-connecting-ip') || 'anon') });
         if (!success) return json({ error: 'slow_down' }, 429, { ...cors, 'retry-after': '30' });
@@ -88,8 +130,10 @@ export default {
       let body; try { body = await req.json(); } catch { return json({ error: 'bad_json' }, 400, cors); }
       const prompt = String(body && body.prompt || '').slice(0, 1800).trim();
       if (prompt.length < 10) return json({ error: 'empty' }, 400, cors);
-      const errs = [];
-      for (const mdl of IMG_MODELS) {
+      const errs = [], wide = body.shape === 'wide';
+      const W = wide ? 1024 : 832, H = wide ? 640 : 1248;
+      // 1) Cloudflare Workers AI (kunlik bepul limit bor)
+      for (const mdl of (env.AI && !(DOWN.get('cf-img') > Date.now()) ? IMG_MODELS : [])) {
         try {
           const r = await env.AI.run(mdl.id, mdl.input(prompt));
           let data, type = 'image/jpeg';
@@ -97,7 +141,26 @@ export default {
           else if (r instanceof ReadableStream) { data = b64(await new Response(r).arrayBuffer()); type = 'image/png'; }
           else if (r instanceof ArrayBuffer || ArrayBuffer.isView(r)) { data = b64(r.buffer || r); type = 'image/png'; }
           if (data && data.length > 1000) return json({ image: `data:${type};base64,${data}`, model: mdl.id }, 200, cors);
-        } catch (e) { errs.push(mdl.id.split('/').pop() + ': ' + String(e && e.message || e).slice(0, 160)); }
+        } catch (e) {
+          const msg = String(e && e.message || e);
+          errs.push(mdl.id.split('/').pop() + ': ' + msg.slice(0, 160));
+          if (/4006|daily free allocation/.test(msg)) { DOWN.set('cf-img', Date.now() + 30 * 60e3); break; }
+        }
+      }
+      // 2) Gemini rasm modellari (kalit orqali)
+      for (const gm of (env.GEMINI_KEY ? ['gemini-2.5-flash-image', 'gemini-2.0-flash-preview-image-generation'] : [])) {
+        if (DOWN.get(gm) > Date.now()) continue;
+        try {
+          const g = await withTimeout(`https://generativelanguage.googleapis.com/v1beta/models/${gm}:generateContent`, {
+            method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_KEY },
+            body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt + (wide ? ' Wide horizontal 16:10 image.' : ' Tall vertical 2:3 image.') }] }], generationConfig: { responseModalities: ['TEXT', 'IMAGE'] } }),
+          }, 60000);
+          const j = await g.json().catch(() => ({}));
+          const part = (((j.candidates || [])[0] || {}).content || {}).parts?.find(x => x.inlineData && x.inlineData.data);
+          if (g.ok && part) return json({ image: `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`, model: gm }, 200, cors);
+          errs.push(gm + ': ' + g.status + ' ' + String(j.error && j.error.message || 'no image').slice(0, 120));
+          DOWN.set(gm, Date.now() + (g.status === 429 ? 10 * 60e3 : g.status === 404 || g.status === 400 ? 6 * 3600e3 : 2 * 60e3));
+        } catch (e) { errs.push(gm + ': ' + String(e && e.message || e).slice(0, 100)); }
       }
       return json({ error: 'image_failed', detail: errs }, 503, cors);
     }

@@ -1,5 +1,5 @@
 // Kitob ustaxonasi: oflayn ishlash uchun keshlash
-const C = 'kitob-v4';
+const C = 'kitob-v5';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -23,4 +23,10 @@ self.addEventListener('fetch', e => {
       return hit || net;
     }));
   }
+});
+
+// bildirishnomani bosganda saytni ochish
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => l.length ? l[0].focus() : self.clients.openWindow('./')));
 });

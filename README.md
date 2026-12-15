@@ -28,6 +28,13 @@ Kitob ustaxonasi badiiy kitob yaratish uchun bir sahifali veb-ilova. Siz janrni 
 - **Qahramonlar va olam:** ismlar, joylar va faktlar bir sahifada turadi; AI har bir bobni shularga tayanib yozadi.
 - **Lotin ↔ kirill:** tayyor kitobning boshqa alifbodagi nusxasini yaratadi.
 - **Ilova:** saytni telefon yoki kompyuterga ilova sifatida o'rnatish mumkin, yozilgan kitoblar internetsiz ham ochiladi.
+- **AI muqova va rasmlar:** muqovani va har bir bob uchun illyustratsiyani AI chizadi (Cloudflare FLUX, limit tugasa Pollinations).
+- **Ochiq kutubxona:** kitobni saytda hamma uchun e'lon qilish, o'qish, layk bosish, shikoyat qilish va kitobni o'z kutubxonangizga saqlash. Har bir kitobning Telegram'da muqova bilan ochiladigan havolasi bor.
+- **Muharrir bilan suhbat:** kitob haqida AI muharrir bilan gaplashasiz; u bobni qayta yozishni yoki faktlar daftariga yozib qo'yishni taklif qiladi.
+- **Davomi va tarjima:** bitta tugma bilan kitobning 2-qismini boshlash yoki uni 13 tildan biriga bob-bob tarjima qilish mumkin.
+- **Audio fayl (sinov):** bobni Gemini ovozi bilan WAV faylga aylantirish.
+- **Uzoq yozishda:** ekran o'chmaydi, sahifa nomida jarayon ko'rinadi, tugaganda bildirishnoma keladi, sahifa yopilib qolsa keyingi safar davom ettirish taklif qilinadi.
+- **Yozish statistikasi:** bugun yozilgan so'zlar, ketma-ket kunlar seriyasi va 14 kunlik grafik.
 
 ## Ishga tushirish
 

@@ -229,6 +229,78 @@ body.lock{overflow:hidden}
 .cv.has-img.s-retro::before{inset:4%;background:none;border:1cqw solid var(--fg);z-index:1}
 .cv.busy::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(100deg,#fff0 30%,#fff3 50%,#fff0 70%) 0 0/250% 100%;animation:cvsh 1.6s linear infinite}
 @keyframes cvsh{to{background-position:-250% 0}}
+
+/* chapter illustrations */
+.ill{position:relative;margin:0 0 28px;border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:#0001}
+.ill img{display:block;width:100%;height:100%;object-fit:cover}
+.ill.busy{display:grid;place-items:center;font:700 15px var(--fu);color:#888;background:linear-gradient(100deg,#0000 30%,#fff4 50%,#0000 70%) 0 0/250% 100%,#00000010;animation:cvsh 1.6s linear infinite}
+.illx{position:absolute;top:10px;right:10px;min-height:0;width:34px;height:34px;padding:0;background:#000a;color:#fff;opacity:0;transition:opacity .2s}
+.ill:hover .illx,.illx:focus-visible{opacity:1}
+@media (hover:none){.illx{opacity:.8}}
+/* open library */
+.pubv .lead{max-width:720px}
+.pbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 22px}
+.pbar select,.pbar input{min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--p1);padding:0 16px}
+.pbar input{flex:1;min-width:200px}
+.seg button.on{background:var(--acc);color:var(--acci)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:26px 16px}
+.pcard{display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none;transition:transform .2s}
+.pcard:hover{transform:translateY(-4px)}
+.pcard .cv{border-radius:6px;box-shadow:0 14px 30px #0006}
+.pc-t b{display:block;font:800 16px/1.25 var(--fd)}
+.pc-t span{display:block;font-size:13px;color:var(--mute);margin-top:3px}
+.pc-t .pc-m{color:var(--acc);font-weight:700}
+.pempty{grid-column:1/-1;color:var(--mute);padding:30px 0}
+.pmore{text-align:center;margin:30px 0}
+.oqback{display:inline-block;margin:6px 0 20px;color:var(--mute);text-decoration:none;font-weight:700}
+.oqh{display:grid;grid-template-columns:minmax(200px,320px) 1fr;gap:40px;align-items:start}
+.oqc .cv{border-radius:8px;box-shadow:0 30px 60px #0008}
+.oqi h1{font:900 clamp(34px,5vw,60px)/1.02 var(--fd);margin:10px 0 8px;letter-spacing:-.02em}
+.oqs{font:italic 20px var(--fd);margin:0 0 6px;color:var(--mute)}
+.oqa{font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:14px}
+.oqm{color:var(--mute);font-size:14px;margin:14px 0}
+.oqi .btns{display:flex;flex-wrap:wrap;gap:10px}
+.oqtoc{columns:2 260px;margin:40px 0;padding:0;list-style:none}
+.oqtoc button{background:none;min-height:36px;padding:0;text-align:left;font-weight:600;color:var(--ink)}
+.oqtoc button:hover{color:var(--acc)}
+.oqrd{display:block;padding:0;background:none}
+.oqp{margin:0 auto}
+.oqch{margin-bottom:70px}
+.oqend{text-align:center;padding:40px 0 10px;font-family:var(--fu)}
+.oqmk{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--p2);color:var(--ink);text-decoration:none;font-weight:700}
+.plink{width:100%;margin-top:12px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--p1);padding:0 12px;font-size:14px}
+.trsel{width:100%;margin-top:12px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--p1);padding:0 12px}
+@media (max-width:700px){.oqh{grid-template-columns:1fr;gap:24px}.oqc{max-width:240px}}
+/* editor chat */
+.chatb{position:fixed;right:20px;bottom:20px;z-index:40;background:var(--acc);color:var(--acci);box-shadow:0 12px 30px #0007;min-height:52px;padding:0 22px}
+.chatp{position:fixed;right:20px;bottom:20px;z-index:41;width:min(400px,calc(100vw - 24px));height:min(620px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--p1);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 70px #000a;overflow:hidden}
+.chatp[hidden]{display:none}
+.chh{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 18px;border-bottom:1px solid var(--line)}
+.chh button{min-height:38px;width:38px;padding:0}
+.chm{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ch0{color:var(--mute);font-size:14px;line-height:1.5;margin:0}
+.cm{max-width:88%;padding:10px 14px;border-radius:16px;font-size:14.5px;line-height:1.5;background:var(--p2);align-self:flex-start}
+.cm.u{align-self:flex-end;background:var(--acc);color:var(--acci)}
+.cm.typing{color:var(--mute);font-style:italic}
+.cm small{display:block;margin-top:6px;color:var(--mute)}
+.cma{display:block;margin-top:8px;min-height:36px;font-size:13px;padding:0 14px;background:var(--bg);color:var(--ink)}
+#chatF{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+#chatF textarea{flex:1;resize:none;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:8px 12px;font-size:14.5px}
+#chatF button{width:48px;padding:0}
+@media (max-width:600px){.chatp{right:8px;left:8px;bottom:8px;width:auto;height:calc(100vh - 90px)}.chatb{right:12px;bottom:12px}}
+/* writing stats */
+.ws{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;background:var(--p1);border-radius:20px;padding:16px 22px;margin:0 0 18px}
+.ws-n{display:flex;flex-wrap:wrap;gap:8px 28px}
+.ws-n b{display:block;font:900 28px/1 var(--fd)}
+.ws-n b.a{color:var(--acc)}
+.ws-n span{font-size:13px;color:var(--mute)}
+.ws-c{display:flex;align-items:flex-end;gap:4px;height:54px}
+.ws-c i{width:10px;height:var(--h);background:var(--mute);border-radius:3px;opacity:.55}
+.ws-c i.z{opacity:.2}
+.ws-c i.t{background:var(--acc);opacity:1}
+.audbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0 0;font-family:var(--fu)}
+.audbox audio{flex:1;min-width:240px}
+.audbox a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;background:var(--p2);color:var(--ink);font-weight:700}
 /* create */
 .nw{padding-top:34px}
 .nhead{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:26px}
@@ -380,8 +452,8 @@ details>.grid,details>.cgs{margin-top:18px}
 .pnav b{font:700 17px/1.25 var(--fd);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .page.rdp{--gk:color-mix(in srgb,var(--gc,#ff3d2e) 70%,#000);background-image:linear-gradient(90deg,#00000012,transparent 5%);transition:background-color .3s,color .3s}
 .page.prose,.page.poetry{font-size:var(--fs,18px)}
-.th-qogoz .page.rdp{background-color:#f3e9d2;color:#2a2016}
-.th-tun .page.rdp{--gk:var(--gc,#ff3d2e);background-color:#18181b;color:#d9d3c5;background-image:linear-gradient(90deg,#ffffff08,transparent 5%);box-shadow:0 30px 80px -30px #000,0 0 0 1px #2a2a2f}
+.th-qogoz .page.rdp{--pb:#f3e9d2;background-color:#f3e9d2;color:#2a2016}
+.th-tun .page.rdp{--pb:#18181b;--gk:var(--gc,#ff3d2e);background-color:#18181b;color:#d9d3c5;background-image:linear-gradient(90deg,#ffffff08,transparent 5%);box-shadow:0 30px 80px -30px #000,0 0 0 1px #2a2a2f}
 .th-tun .page.rdp .wait{border-color:#34343a;color:#aaa}
 .th-tun .page.rdp .soft{background:#2a2a2f!important;color:#eee!important}
 .th-tun .titul .s,.th-tun .titul .g,.th-tun .titul .pub,.th-tun .epi cite{color:#9a958b}
@@ -389,7 +461,7 @@ details>.grid,details>.cgs{margin-top:18px}
 .rh{display:flex;justify-content:space-between;gap:20px;font:700 10.5px var(--fu);letter-spacing:.16em;text-transform:uppercase;opacity:.5;margin:-28px 0 46px;padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent)}
 .rh span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chop{text-align:center;margin-bottom:46px}
-.chop .cn{display:block;font:900 clamp(84px,13vw,150px)/.9 var(--fd);color:transparent;-webkit-text-stroke:2px var(--gk);letter-spacing:-.02em}
+.chop .cn{display:block;font:900 clamp(84px,13vw,150px)/.9 var(--fd);color:var(--pb,#fff);-webkit-text-stroke:4px var(--gk);paint-order:stroke fill;letter-spacing:-.02em}
 .page .chop .num{color:var(--gk);margin:14px 0 8px}
 .chop h2{margin:0 auto;max-width:540px}
 .corn{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gk);margin-top:22px;font-size:14px}
@@ -397,7 +469,7 @@ details>.grid,details>.cgs{margin-top:18px}
 .pf{margin-top:50px;text-align:center;font:700 11.5px var(--fu);letter-spacing:.14em;opacity:.5}
 .toc li button em{font:600 13px var(--fu);font-style:normal;opacity:.6;padding-top:4px}
 .toc .ld{flex:1;border-bottom:1.5px dotted currentColor;opacity:.25;margin-bottom:8px;min-width:20px}
-.page{width:100%;max-width:760px;background:var(--paper);color:#16161a;padding:64px clamp(22px,8vw,84px) 80px;box-shadow:0 30px 80px -30px #000;font:18px/1.75 Literata,Georgia,serif;border-radius:2px}
+.page{--pb:var(--paper);width:100%;max-width:760px;background:var(--paper);color:#16161a;padding:64px clamp(22px,8vw,84px) 80px;box-shadow:0 30px 80px -30px #000;font:18px/1.75 Literata,Georgia,serif;border-radius:2px}
 .page.cvp{padding:0;background:none;box-shadow:none;max-width:480px}
 .page h2{font:900 clamp(30px,4vw,44px)/1.05 var(--fd);letter-spacing:-.02em;margin:0 0 32px}
 .page .num{font:800 13px var(--fu);color:var(--acc);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
@@ -492,7 +564,7 @@ footer a{color:var(--ink)}
 .ltoc button:hover{color:var(--ink);background:var(--p1)}
 .ltoc button.on{background:var(--ink);color:var(--bg)}
 .lart{position:relative;background:var(--p1);border-radius:26px;padding:34px 34px 32px 120px;margin-bottom:16px;scroll-margin-top:120px;border:1px solid var(--line)}
-.lart .sn{position:absolute;left:30px;top:24px;font:900 62px/1 var(--fd);color:transparent;-webkit-text-stroke:1.5px var(--acc)}
+.lart .sn{position:absolute;left:30px;top:24px;font:900 62px/1 var(--fd);color:var(--p1);-webkit-text-stroke:3px var(--acc);paint-order:stroke fill;}
 .lart h3{font:900 clamp(24px,3vw,32px)/1.1 var(--fd);margin:0 0 12px;letter-spacing:-.01em}
 .lart p{color:var(--mute);margin:0 0 14px;max-width:680px}
 .lart p b{color:var(--ink)}
@@ -580,9 +652,10 @@ footer a{color:var(--ink)}
 .bkup button{min-height:42px;font-size:14px}
 /* ---------- new book x themes ---------- */
 .nhead{position:relative;isolation:isolate}
-.nword{position:absolute;z-index:-1;right:0;top:50%;transform:translateY(-58%);font:900 clamp(90px,15vw,220px)/.8 var(--fd);letter-spacing:-.04em;white-space:nowrap;pointer-events:none;user-select:none;color:transparent;-webkit-text-stroke:1.5px var(--line);max-width:100%;overflow:hidden}
+.nword{position:absolute;z-index:-1;right:0;top:50%;transform:translateY(-58%);font:900 clamp(90px,15vw,220px)/.8 var(--fd);letter-spacing:-.04em;white-space:nowrap;pointer-events:none;user-select:none;color:var(--bg);paint-order:stroke fill;-webkit-text-stroke:3px var(--line);max-width:100%;overflow:hidden}
 .nw{overflow-x:clip}
 /* olov */
+html[data-th=olov] :is(.nword,.hero>.hword){-webkit-text-stroke:0;color:#ff6a1a;opacity:.08}
 html[data-th=olov] .nw{background:radial-gradient(700px 380px at 85% 0,#ff6a1a2e,transparent 70%)}
 html[data-th=olov] .kick{color:var(--ink);background:#ffffff0d;border:1px solid #ffffff1f;border-radius:999px;padding:8px 14px;letter-spacing:.08em}
 html[data-th=olov] .kick::before{content:"● ";color:var(--acc)}
@@ -600,7 +673,7 @@ html[data-th=olov] .bh i{border-color:#ffffff33;color:var(--ink);background:#fff
 html[data-th=olov] .go{background:linear-gradient(90deg,#28180e,#3a1a08)}
 html[data-th=olov] .go .hot{box-shadow:0 10px 30px -8px #ff6a1a}
 /* qizil */
-html[data-th=qizil] .nword{-webkit-text-stroke:0;background:linear-gradient(#e3172b,#e3172b40 60%,transparent 92%);-webkit-background-clip:text;background-clip:text;font-size:clamp(70px,12vw,190px)}
+html[data-th=qizil] .nword{-webkit-text-stroke:0;color:transparent;background:linear-gradient(#e3172b,#e3172b40 60%,transparent 92%);-webkit-background-clip:text;background-clip:text;font-size:clamp(70px,12vw,190px)}
 html[data-th=qizil] .kick{color:var(--acc)}
 html[data-th=qizil] .nsteps{background:none;border:1px solid var(--line);padding:0;gap:0}
 html[data-th=qizil] .nsteps li{border-right:1px solid var(--line);padding:10px 16px 10px 10px;text-transform:uppercase;font-size:12px;letter-spacing:.06em}
@@ -668,7 +741,7 @@ html[data-th=noir] .cgo button.on{background:#111;color:#fff}
 html[data-th=noir] .go{background:#111;color:#ddd}
 html[data-th=noir] .go .hot{background:#fff;color:#111}
 /* glitch */
-html[data-th=glitch] .nword{-webkit-text-stroke:1px #39ff1450;text-shadow:5px 0 #39ff141a,-5px 0 #ff00ff14;font-size:clamp(60px,11vw,180px)}
+html[data-th=glitch] .nword{-webkit-text-stroke:2px #39ff1450;text-shadow:5px 0 #39ff141a,-5px 0 #ff00ff14;font-size:clamp(60px,11vw,180px)}
 html[data-th=glitch] .kick{color:var(--acc)}
 html[data-th=glitch] .kick::before{content:"//"}
 html[data-th=glitch] .nsteps{background:none;outline:1px solid #39ff1455;padding:0;gap:0}
@@ -677,7 +750,7 @@ html[data-th=glitch] .nsteps li.now{background:var(--acc);color:#021002}
 html[data-th=glitch] .nsteps li.now::before,html[data-th=glitch] .nsteps li.now::after{color:#021002}
 html[data-th=glitch] .gc{background:#050805;color:#e8f6e8;outline:1px solid #39ff1433;outline-offset:-1px}
 html[data-th=glitch] .gc::before{background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px)}
-html[data-th=glitch] .gc .L{color:transparent;-webkit-text-stroke:1.5px var(--g);opacity:.55}
+html[data-th=glitch] .gc .L{color:#050805;-webkit-text-stroke:3px var(--g);paint-order:stroke fill;opacity:.55}
 html[data-th=glitch] .gc .no::before{content:"#"}
 html[data-th=glitch] .gc .no{color:var(--acc);opacity:1}
 html[data-th=glitch] .gc .kd{background:none;outline:1px solid #39ff1455;color:var(--acc)}
@@ -689,7 +762,7 @@ html[data-th=glitch] .fhead{background:#030503;color:var(--g);border-bottom:1px 
 html[data-th=glitch] .fhead::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 40%,color-mix(in srgb,var(--g) 30%,transparent)),repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 3px)}
 html[data-th=glitch] .fhead h3{text-shadow:3px 0 #ff00ff44,-3px 0 #39ff1444}
 html[data-th=glitch] .fhead p{color:var(--ink)}
-html[data-th=glitch] .fhead .L{color:transparent;-webkit-text-stroke:2px var(--g);opacity:.4}
+html[data-th=glitch] .fhead .L{color:#030503;-webkit-text-stroke:4px var(--g);paint-order:stroke fill;opacity:.4}
 html[data-th=glitch] .fhead button{background:none;outline:1px solid var(--g);color:var(--g)}
 html[data-th=glitch] .fprev{background:#030503;border-color:#39ff1433}
 html[data-th=glitch] .bh i::before{content:"["}html[data-th=glitch] .bh i::after{content:"]"}
@@ -725,7 +798,7 @@ html[data-th=glitch] .go{background:#030503;border-top:1px dashed #39ff1455}
 /* ---------- library x themes ---------- */
 .hero{position:relative;overflow:hidden}
 .hero>*{position:relative;z-index:1}
-.hero>.hword{position:absolute;z-index:0;left:50%;top:46%;transform:translate(-50%,-50%);font:900 clamp(110px,21vw,320px)/.8 var(--fd);letter-spacing:-.04em;white-space:nowrap;pointer-events:none;color:transparent;-webkit-text-stroke:1.5px var(--line);user-select:none}
+.hero>.hword{position:absolute;z-index:0;left:50%;top:46%;transform:translate(-50%,-50%);font:900 clamp(110px,21vw,320px)/.8 var(--fd);letter-spacing:-.04em;white-space:nowrap;pointer-events:none;color:var(--bg);paint-order:stroke fill;-webkit-text-stroke:3px var(--line);user-select:none}
 .hkick{display:inline-flex;align-items:center;gap:8px;font:800 12px/1 var(--fu);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:8px 14px;margin-bottom:22px}
 .hkick::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
 .hstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--p1);border-radius:22px;margin:0 0 48px;overflow:hidden}
@@ -751,7 +824,7 @@ html[data-th=olov] .srow::after{background:linear-gradient(#ff8a3d,#7a2c06);box-
 html[data-th=olov] .bk .cv{box-shadow:0 26px 50px -24px #ff6a1a}
 html[data-th=olov] .bk h3{font-weight:300;text-transform:uppercase;letter-spacing:-.02em}
 /* qizil: giant red word, red numbers */
-html[data-th=qizil] .hero>.hword{top:0;transform:translate(-50%,0);font-size:clamp(64px,12.6vw,230px);-webkit-text-stroke:0;background:linear-gradient(#e3172b,#e3172b55 55%,#e3172b00 90%);-webkit-background-clip:text;background-clip:text;opacity:.9;letter-spacing:-.01em}
+html[data-th=qizil] .hero>.hword{top:0;transform:translate(-50%,0);font-size:clamp(64px,12.6vw,230px);-webkit-text-stroke:0;color:transparent;background:linear-gradient(#e3172b,#e3172b55 55%,#e3172b00 90%);-webkit-background-clip:text;background-clip:text;opacity:.9;letter-spacing:-.01em}
 html[data-th=qizil] .hkick{border:0;padding:0;color:var(--acc);font-size:13px}
 html[data-th=qizil] .hkick::before{display:none}
 html[data-th=qizil] :is(.hstrip,.lstats){background:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -793,7 +866,7 @@ html[data-th=noir] .bk h3{text-transform:uppercase}
 html[data-th=noir] .bk .pb{background:#333}
 html[data-th=noir] .spn{filter:grayscale(1)}html[data-th=noir] .spn:hover{filter:none}
 /* glitch: brackets, terminal labels */
-html[data-th=glitch] .hero>.hword{font-size:clamp(70px,13vw,240px);-webkit-text-stroke:1px #39ff1455;text-shadow:6px 0 #39ff1422,-6px 0 #ff00ff1a;letter-spacing:-.06em}
+html[data-th=glitch] .hero>.hword{font-size:clamp(70px,13vw,240px);-webkit-text-stroke:2px #39ff1455;text-shadow:6px 0 #39ff1422,-6px 0 #ff00ff1a;letter-spacing:-.06em}
 html[data-th=glitch] .hkick{border:0;padding:0;color:var(--acc);border-radius:0}
 html[data-th=glitch] .hkick::before{content:"●●";width:auto;height:auto;background:none;letter-spacing:2px}
 html[data-th=glitch] .hero p{background:linear-gradient(var(--acc),var(--acc)) 0 0/0 0 no-repeat}
@@ -878,6 +951,7 @@ html[data-th=glitch] .hot:not(.cta)::before{content:"> "}
  <symbol id="i-lib" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.5 4.6l3.8 1 -3.9 14.8-3.8-1z"/></symbol>
  <symbol id="i-new" viewBox="0 0 24 24"><path d="M12 3l2.2 6.8H21l-5.5 4 2.1 6.7L12 16.4 6.4 20.5l2.1-6.7L3 9.8h6.8z"/></symbol>
  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5c3-1.5 6-1.5 9 1 3-2.5 6-2.5 9-1v14c-3-1.5-6-1.5-9 1-3-2.5-6-2.5-9-1z M12 6v14"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
  <symbol id="i-law" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5"/></symbol>
  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h12M3 17h18"/></symbol>
  <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
@@ -893,6 +967,7 @@ html[data-th=glitch] .hot:not(.cta)::before{content:"> "}
    <a href="#kutubxona" data-v="kutubxona"><svg class="ic"><use href="#i-lib"/></svg>Kutubxona<span class="cnt" id="cntBooks">0</span></a>
    <a href="#yangi" data-v="yangi"><svg class="ic"><use href="#i-new"/></svg>Janrlar<span class="cnt" id="cntG">30</span></a>
    <a href="#kitob" data-v="kitob" id="navBook" hidden><svg class="ic"><use href="#i-book"/></svg><span id="navBookT">Ochiq kitob</span><span class="ring" id="navRing"></span></a>
+   <a href="#ochiq" data-v="ochiq"><svg class="ic"><use href="#i-globe"/></svg>Ochiq kutubxona</a>
    <a href="#huquqlar" data-v="huquqlar"><svg class="ic"><use href="#i-law"/></svg>Huquqlar</a>
    <span class="ink" id="navInk"></span>
   </nav>
@@ -925,6 +1000,7 @@ html[data-th=glitch] .hot:not(.cta)::before{content:"> "}
     <a class="mlink" href="#kutubxona" data-v="kutubxona"><span>Kutubxona</span><svg class="ic"><use href="#i-arrow"/></svg></a>
     <a class="mlink" href="#yangi" data-v="yangi"><span>Yangi kitob</span><svg class="ic"><use href="#i-arrow"/></svg></a>
     <a class="mlink" href="#kitob" data-v="kitob" id="mBookLink" hidden><span>Ochiq kitob</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+    <a class="mlink" href="#ochiq" data-v="ochiq"><span>Ochiq kutubxona</span><svg class="ic"><use href="#i-arrow"/></svg></a>
     <a class="mlink" href="#huquqlar" data-v="huquqlar"><span>Huquqlar va aloqa</span><svg class="ic"><use href="#i-arrow"/></svg></a>
     <div class="mstats" id="mstats"></div>
    </section>
@@ -973,6 +1049,7 @@ html[data-th=glitch] .hot:not(.cta)::before{content:"> "}
     <div><h2 class="lt">Mening <em>kutubxonam</em></h2><p class="lead" id="shelfLead">Siz yaratgan kitoblar shu yerda turadi.</p></div>
     <div class="lstats" id="lstats"></div>
    </div>
+   <div id="wstats"></div>
    <div class="bkup" id="bkup"><span class="bk-i">⛁</span><div class="bk-t"><b>Zaxira nusxa</b><span id="bkInfo">Kitoblar shu brauzerda saqlanadi. Boshqa qurilmaga o'tkazish yoki yo'qotmaslik uchun zaxira faylini yuklab oling.</span></div><button id="bkSave">Zaxirani yuklab olish</button><button class="ghost" id="bkLoad">Fayldan tiklash</button><button class="ghost" id="pwaBtn" hidden>Ilovani o'rnatish</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
    <div id="featured"></div>
    <div class="lbar" id="lbar">
@@ -1008,7 +1085,21 @@ html[data-th=glitch] .hot:not(.cta)::before{content:"> "}
    <div class="stage"><article class="page" id="page"></article><nav class="pnav" id="pnav" aria-label="Sahifalar"></nav></div>
   </div>
  </div>
+ <button class="chatb" id="chatB" hidden>💬 Muharrir</button>
+ <aside class="chatp" id="chatP" hidden aria-label="Muharrir bilan suhbat"><div class="chh"><b>Muharrir bilan suhbat</b><button id="chatX" aria-label="Yopish">✕</button></div><div class="chm" id="chatM"></div>
+  <form id="chatF"><textarea id="chatI" rows="2" placeholder="Masalan: 3-bobda qahramon nega bunday qildi? Oxirini kutilmagan qil."></textarea><button class="hot" aria-label="Yuborish">➤</button></form></aside>
 </main>
+
+<main id="v-ochiq" class="view" hidden>
+ <div class="wrap sec pubv">
+  <span class="kick">Ochiq kutubxona</span><h2 class="nt">Boshqalar <em>yozgan</em> kitoblar</h2>
+  <p class="lead">Mualliflar AI bilan yozgan kitoblarini shu yerda e'lon qiladi. O'qing, yoqqanini belgilang va do'stlaringizga ulashing. O'z kitobingizni e'lon qilish uchun uni oching: Eksport → «Ochiq kutubxonaga».</p>
+  <div class="pbar"><div class="seg" id="psort"><button data-s="new" class="on">Yangi</button><button data-s="top">Mashhur</button></div><select id="pgen" aria-label="Janr"><option value="">Barcha janrlar</option></select><input type="search" id="pq" placeholder="Nom yoki muallif bo'yicha qidirish" aria-label="Qidirish"></div>
+  <div class="pgrid" id="pgrid"></div>
+  <div class="pmore"><button class="soft" id="pmore" hidden>Yana ko'rsatish</button></div>
+ </div>
+</main>
+<main id="v-oqish" class="view" hidden><div class="wrap sec" id="oq"></div></main>
 
 <main id="v-huquqlar" class="view" hidden>
  <div class="wrap sec legal">
@@ -1462,7 +1553,7 @@ const clean=svg=>{
  return s.includes('xmlns=')?s:s.replace(/<svg/i,'<svg xmlns="http://www.w3.org/2000/svg"');
 };
 const artURL=b=>{
- if(b.cover&&typeof b.cover.img==='string'&&b.cover.img.startsWith('data:image/'))return b.cover.img;
+ if(b.cover&&typeof b.cover.img==='string'&&(b.cover.img.startsWith('data:image/')||FREE_AI&&b.cover.img.startsWith(FREE_AI+'/pub/')))return b.cover.img;
  const key=b.id+':'+(b.cover&&b.cover.v||0);
  if(ART.has(key))return ART.get(key);
  const s=clean(b.cover&&b.cover.svg);const u=s?URL.createObjectURL(new Blob([s],{type:'image/svg+xml'})):null;ART.set(key,u);return u;
@@ -1494,7 +1585,7 @@ const updateNav=()=>{
  $('cntBooks').textContent=BOOKS.length;
  $('navBook').hidden=$('mBookLink').hidden=!CUR;
  if(CUR){$('navBookT').textContent=CUR.title||'Ochiq kitob';$('navRing').style.setProperty('--p',progress(CUR));$('mBookLink').firstElementChild.textContent=CUR.title||'Ochiq kitob'}
- document.querySelectorAll('#nav a,.mlink').forEach(a=>a.classList.toggle('on',a.dataset.v===VIEW));
+ document.querySelectorAll('#nav a,.mlink').forEach(a=>a.classList.toggle('on',a.dataset.v===(VIEW==='oqish'?'ochiq':VIEW)));
  requestAnimationFrame(moveInk);
 };
 const show=v=>{
@@ -1505,9 +1596,11 @@ const show=v=>{
  updateNav();
  if(v==='kutubxona')renderShelf();
  if(v==='kitob')renderBook();
+ if(v==='ochiq')renderPub();
+ if(v==='oqish')renderReader();
  scrollTo(0,0);
 };
-const route=()=>show((location.hash||'#kutubxona').slice(1)||'kutubxona');
+const route=()=>{const h=(location.hash||'#kutubxona').slice(1)||'kutubxona';if(h.startsWith('o/')){PUBV.id=h.slice(2).replace(/[^a-z0-9]/g,'');return show('oqish')}show(h)};
 addEventListener('hashchange',route);
 const go=v=>{if(location.hash==='#'+v)route();else location.hash=v};
 
@@ -1545,7 +1638,7 @@ const renderShelf=()=>{
  const has=BOOKS.length,tot=BOOKS.reduce((a,b)=>a+bWords(b),0);
  $('shelfLead').textContent=has?`${Store.mode==='db'?"Kitoblar Claude hisobingizda saqlanadi.":"Kitoblar shu brauzerda saqlanadi."} Kitob qirrasini bosing, u javondan chiqadi.`:"Javon hozircha bo'sh. Birinchi kitobingizni yarating.";
  $('lstats').innerHTML=has?`<div><b>${BOOKS.length}</b><span>kitob</span></div><div><b class="a">${BOOKS.filter(b=>stOf(b)==='tayyor').length}</b><span>tayyor</span></div><div><b>${BOOKS.reduce((a,b)=>a+doneCh(b),0)}</b><span>bob</span></div><div><b>${tot>9999?Math.round(tot/1000)+'k':fmt(tot)}</b><span>so'z</span></div>`:'';
- bkInfo();$('lstats').hidden=!has;$('lbar').hidden=$('gfilter').hidden=!has;
+ bkInfo();$('wstats').innerHTML=statsHTML();$('lstats').hidden=!has;$('lbar').hidden=$('gfilter').hidden=!has;
  // featured
  const fb=BOOKS.slice().sort((a,b)=>(b.updated||0)-(a.updated||0)).find(b=>stOf(b)!=='tayyor')||null;
  if(fb&&has){const{bg,fg}=colsOf(fb),p=progress(fb),n=(fb.plan||[]).length;
@@ -1807,7 +1900,7 @@ const makePlan=async b=>{
 };
 const writeCh=async(b,i,extra='',fresh=false)=>{
  const s=await ai();if(!s){noAI();return false}
- const k=Math.max(1,Math.ceil((b.size||1300)/PART_W));b.cp=b.cp||{};
+ const w0=fresh||extra?0:words(b.ch[i]||''),k=Math.max(1,Math.ceil((b.size||1300)/PART_W));b.cp=b.cp||{};
  let j=0,base='';
  if(!fresh&&!extra&&!b.chDone[i]&&b.ch[i]&&b.cp[i]>0&&b.cp[i]<k){j=b.cp[i];base=b.ch[i]}
  const ctl=new AbortController();RUN={type:'ch',i,ctl,text:base,j,k};PART='c'+i;renderBook();
@@ -1822,10 +1915,10 @@ const writeCh=async(b,i,extra='',fresh=false)=>{
    const txt=await polish(s,b,i,raw,pre,ctl,b.qa??2);
    base=tidy(pre+txt);b.ch[i]=base;b.cp[i]=j+1;b.updated=Date.now();await Store.saveCh(b,i);await Store.saveBook(b);
   }
-  b.chDone[i]=true;b.updated=Date.now();await Store.saveBook(b);RUN=null;renderBook();return true;
+  b.chDone[i]=true;b.updated=Date.now();await Store.saveBook(b);statAdd(words(b.ch[i])-w0);RUN=null;renderBook();return true;
  }catch(e){const part=e&&e.text;RUN=null;if(e&&e.code!=='cancelled')toast(errTxt(e));
   if(part&&e.code!=='refused'){b.ch[i]=tidy((base?base+'\n\n':'')+part);if(e.whole)b.cp[i]=j+1}else if(base)b.ch[i]=base;
-  b.chDone[i]=false;await Store.saveCh(b,i);await Store.saveBook(b);renderBook();return false}
+  b.chDone[i]=false;statAdd(words(b.ch[i]||'')-w0);await Store.saveCh(b,i);await Store.saveBook(b);renderBook();return false}
 };
 const reviewCh=async(b,i)=>{const s=await ai();if(!s)return noAI();
  const ctl=new AbortController(),parts=chunks(b.ch[i],PART_W),out=[];RUN={type:'ch',i,ctl,text:b.ch[i],j:0,k:parts.length,review:true};PART='c'+i;renderBook();
@@ -1835,10 +1928,9 @@ const reviewCh=async(b,i)=>{const s=await ai();if(!s)return noAI();
  RUN=null;renderBook()};
 const noHead=t=>String(t).replace(/^\s*(?:#+\s*)?(?:\d+\s*-?\s*(?:bob|qism|bo'lim|parda|hikoya|глава|бўлим|боб)\b|(?:bob|chapter)\s+\d+)[^\n]*\n+/i,'');
 const tidy=t=>String(t).replace(/\*\*(.+?)\*\*/g,'$1').replace(/^\s*#\s+/gm,'## ').replace(/\n{3,}/g,'\n\n').trim();
-const writeAll=async b=>{
- for(let i=0;i<b.plan.length;i++){if(b.chDone[i])continue;const ok=await writeCh(b,i);if(!ok)break}
- if(b.plan.every((_,i)=>b.chDone[i]))toast("Kitob to'liq yozildi!");
-};
+const writeAll=async b=>{if(b.tr&&b.tr.src)return bgRun(b,()=>translateRest(b));
+ return bgRun(b,async()=>{for(let i=0;i<b.plan.length;i++){if(b.chDone[i])continue;const ok=await writeCh(b,i);if(!ok)return false}
+  if(b.plan.every((_,i)=>b.chDone[i])){toast("Kitob to'liq yozildi!");notify(`«${b.title}» to'liq yozildi!`,"Kitobingiz tayyor: o'qing, eksport qiling yoki Ochiq kutubxonada e'lon qiling.")}return true})};
 const redrawCover=async b=>{if(FREE_AI)return paintCover(b);
  const s=await ai();if(!s)return noAI();
  RUN={type:'cover',ctl:new AbortController()};renderBook();
@@ -1893,12 +1985,12 @@ const renderSide=()=>{
 $('rside').onclick=e=>{const p=e.target.closest('[data-p]');if(p){PART=p.dataset.p;renderBook();$('page').scrollIntoView({block:'start'})}};
 const renderTools=()=>{const b=CUR;if(!b)return;const n=b.plan.length,d=b.plan.filter((_,i)=>b.chDone[i]).length,tp=tgtPages(b),wp=Math.round(totalW(b)/WPP);
  const rs=`<div class="rset" role="group" aria-label="O'qish sozlamalari">${[['oq','Oq'],['qogoz',"Qog'oz"],['tun','Tun']].map(([t,l])=>`<button class="sw sw-${t}${RP.th===t?' on':''}" data-th="${t}" title="${l}" aria-label="${l} fon"></button>`).join('')}<button data-fs="-1" aria-label="Harfni kichraytirish">A−</button><button data-fs="1" aria-label="Harfni kattalashtirish">A+</button><button data-focus class="${RP.focus?'on':''}" title="Yon panelni yashirish">Diqqat</button></div>`;
- $('tools').innerHTML=(RUN?`<div class="tst"><span class="pulse"></span><b>${RUN.type==='plan'?(RUN.phase==='tekshir'?'Muharrir rejani tekshirmoqda…':'Reja tuzilmoqda…'):RUN.type==='cover'?'Muqova chizilmoqda…':`${RUN.i+1}-${unitName(b)}: ${RUN.phase==='muharrir'?'muharrir mantiq va uslubni tekshirmoqda':RUN.phase==='korrektor'?'korrektor imloni tekshirmoqda':RUN.review?'tekshirilmoqda':'yozilmoqda'}`}</b>${RUN.type==='ch'?`<span id="rw">${fmt(words(RUN.text||''))} so'z</span>${RUN.k>1?`<span class="qp">${RUN.j+1}/${RUN.k} bo'lak</span>`:''}`:''}</div><div class="bar"><i style="width:${n?Math.min(100,wp/tp*100):5}%"></i></div><span class="sp"></span>${rs}<button class="hot" id="stop">To'xtatish</button>`
+ $('tools').innerHTML=(RUN?`<div class="tst"><span class="pulse"></span><b>${RUN.type==='plan'?(RUN.phase==='tekshir'?'Muharrir rejani tekshirmoqda…':'Reja tuzilmoqda…'):RUN.type==='cover'?'Muqova chizilmoqda…':`${RUN.i+1}-${unitName(b)}: ${RUN.phase==='muharrir'?'muharrir mantiq va uslubni tekshirmoqda':RUN.phase==='korrektor'?'korrektor imloni tekshirmoqda':RUN.tr?'tarjima qilinmoqda':RUN.review?'tekshirilmoqda':'yozilmoqda'}`}</b>${RUN.type==='ch'?`<span id="rw">${fmt(words(RUN.text||''))} so'z</span>${RUN.k>1?`<span class="qp">${RUN.j+1}/${RUN.k} bo'lak</span>`:''}`:''}</div><div class="bar"><i style="width:${n?Math.min(100,wp/tp*100):5}%"></i></div><span class="sp"></span>${rs}<button class="hot" id="stop">To'xtatish</button>`
  :`${n?`${d===n?'<span class="done">✓ Kitob tayyor</span>':`<button class="hot" id="all">${d||wp?`Davom ettirish (${n-d} ${unitName(b)})`:'Butun kitobni yozish'}</button>`}<div class="bpg"><span><b>${wp}</b> / ${tp} bet</span><div class="bar"><i style="width:${Math.min(100,wp/tp*100)}%"></i></div></div>`:''}<span class="sp"></span>${rs}
- ${n?`<details class="expm" id="expm"><summary>Eksport ▾</summary><div class="expl"><button id="dlP"><b>PDF</b><small>chop etish yoki saqlash</small></button><button id="dlE"><b>EPUB</b><small>telefondagi kitob ilovalari</small></button><button id="dlH"><b>HTML</b><small>brauzerda ochiladi</small></button><button id="dlT"><b>TXT</b><small>oddiy matn</small></button><button id="shr"><b>Telegram / ulashish</b><small>kitobni yuborish</small></button>${/O'zbek/.test(b.lang)?`<button id="tlit"><b>${/kirill/.test(b.lang)?"Lotinga o'girish":"Kirillga o'girish"}</b><small>yangi nusxa yaratiladi</small></button>`:''}<button id="cp"><b>Nusxa olish</b><small>butun matn</small></button></div></details>`:''}<button class="ghost" id="delB">O'chirish</button>`)+'<span class="rprog"><i id="rprog"></i></span>';
+ ${n?`<details class="expm" id="expm"><summary>Eksport ▾</summary><div class="expl"><button id="dlP"><b>PDF</b><small>chop etish yoki saqlash</small></button><button id="dlE"><b>EPUB</b><small>telefondagi kitob ilovalari</small></button><button id="dlH"><b>HTML</b><small>brauzerda ochiladi</small></button><button id="dlT"><b>TXT</b><small>oddiy matn</small></button><button id="shr"><b>Telegram / ulashish</b><small>kitobni yuborish</small></button>${/O'zbek/.test(b.lang)?`<button id="tlit"><b>${/kirill/.test(b.lang)?"Lotinga o'girish":"Kirillga o'girish"}</b><small>yangi nusxa yaratiladi</small></button>`:''}${FREE_AI?`<button id="pubB"><b>${b.pub?"E'lonni yangilash":'Ochiq kutubxonaga'}</b><small>${b.pub?'havola ishlayapti':"hamma o'qiy oladi"}</small></button>${b.pub?`<button id="unpubB"><b>E'londan olish</b><small>havolani o'chirish</small></button>`:''}`:''}<button id="trB"><b>Tarjima qilish</b><small>boshqa tildagi nusxa</small></button><button id="seqB"><b>Davomini yozish</b><small>${(b.series&&b.series.n||1)+1}-qism</small></button><button id="cp"><b>Nusxa olish</b><small>butun matn</small></button></div></details>`:''}<button class="ghost" id="delB">O'chirish</button>`)+'<span class="rprog"><i id="rprog"></i></span>';
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
- on('stop',()=>RUN&&RUN.ctl.abort());on('all',()=>writeAll(b));on('dlH',()=>download(b,'html'));on('dlT',()=>download(b,'txt'));on('cp',()=>copyAll(b));
- on('dlP',()=>printBook(b));on('dlE',()=>epubBook(b));on('shr',()=>shareBook(b));on('tlit',()=>translitBook(b));
+ on('stop',()=>{RUN&&RUN.ctl.abort();try{localStorage.removeItem('kitob-writing')}catch(e){}});on('all',()=>writeAll(b));on('dlH',()=>download(b,'html'));on('dlT',()=>download(b,'txt'));on('cp',()=>copyAll(b));
+ on('dlP',()=>printBook(b));on('dlE',()=>epubBook(b));on('shr',()=>shareBook(b));on('tlit',()=>translitBook(b));on('pubB',()=>publishBook(b));on('unpubB',()=>unpublish(b));on('trB',()=>translateAsk(b));on('seqB',()=>sequel(b));chatSync();
  const em=$('expm');if(em)em.addEventListener('click',e=>{if(e.target.closest('.expl button'))em.open=false});
  on('delB',()=>ask("Kitobni o'chirasizmi?",`"${b.title||'Nomsiz kitob'}" butunlay o'chadi: reja, boblar va muqova. Buni qaytarib bo'lmaydi.`,async()=>{
   RUN&&RUN.ctl.abort();await Store.del(b);BOOKS=BOOKS.filter(x=>x!==b);CUR=null;go('kutubxona');toast("Kitob o'chirildi")},"O'chirish"));
@@ -1966,7 +2058,7 @@ const renderPage=()=>{
  if(P==='huquq'){pg.classList.add('copy');pg.innerHTML=copyPage(b);return}
  if(P==='bagish'){pg.innerHTML=`<div class="ded">${esc(M.ded&&M.ded!=='-'?M.ded:b.aiDed)}</div>`;return}
  if(P==='epigraf'){pg.innerHTML=`<div class="epi"><q>${esc(b.epigraph.text)}</q>${b.epigraph.source?`<cite>— ${esc(b.epigraph.source)}</cite>`:''}</div>`;return}
- if(P==='mundarija'){pg.classList.add('toc');const pm=pageMap(b);pg.innerHTML=`<h2>Mundarija</h2><ol>${b.plan.map((c,i)=>`<li><button data-go="c${i}"><span>${i+1}</span>${esc(c.title)}<i class="ld"></i><em>${b.ch[i]?pm[i][0]:'—'}</em></button></li>`).join('')}</ol>`;
+ if(P==='mundarija'){pg.classList.add('toc');const pm=pageMap(b);pg.innerHTML=`<h2>Mundarija</h2><ol>${b.plan.map((c,i)=>`<li><button data-go="c${i}"><span>${i+1}</span>${esc(c.title)}<i class="ld"></i><em>${b.ch[i]?pm[i][0]:'—'}</em></button></li>`).join('')}</ol>`+(FREE_AI&&b.plan.some((_,i)=>b.ch[i]&&!(b.ill&&b.ill[i]))?'<div class="btns" style="justify-content:center"><button class="soft" id="illAll">🎨 Barcha boblarga rasm chizish</button></div>':'');{const ia=$('illAll');if(ia)ia.onclick=()=>illAll(b)}
   pg.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{PART=x.dataset.go;renderBook()});return}
  if(P==='muallif'){pg.innerHTML=`<div class="num">Muallif haqida</div><h2>${esc(M.author||'Muallif')}</h2><p>${esc(M.about)}</p>`;return}
  if(P==='orqa'){pg.classList.add('back');pg.style.cssText=`--bg2:${hex(b.cover&&b.cover.bg,g.c)};--fg:${hex(b.cover&&b.cover.fg,g.gi)}`;
@@ -1993,11 +2085,15 @@ const renderPage=()=>{
   const foot=b.ch[i]?`<div class="pf">${pm[0]===pm[1]?pm[0]+'-bet':pm[0]+'–'+pm[1]+'-betlar'} · ${fmt(words(b.ch[i]))} so'z</div>`:'';
   if(RUN&&RUN.type==='ch'&&RUN.i===i){pg.innerHTML=head+`<div class="txt" id="streamTxt">${RUN.text?prose(RUN.text):'<p style="color:#888;text-indent:0">AI o\'ylayapti… birinchi jumlalar tez orada chiqadi.</p>'}<span class="caret"></span></div>`;return}
   const t=b.ch[i];
-  pg.innerHTML=head+(t?`<div class="txt" id="txt">${prose(t)}</div>${b.chDone[i]?'':'<div class="wait">Bu qism to\'liq yozilmagan (to\'xtatilgan yoki uzilgan). «Davom ettirish» tugmasi qolganini yozadi.</div>'}${foot}`:`<div class="wait"><b>Reja:</b> ${esc(c.summary)}</div>`)+
-  `<div class="btns" style="font-family:Manrope">${t&&!b.chDone[i]?`<button class="hot" id="cont" ${RUN?'disabled':''}>Davom ettirish</button>`:''}${t?`<button class="soft" id="say">${SAY.on&&SAY.i===i?"⏹ To'xtatish":'🔊 Tinglash'}</button><button class="soft" id="edit">Tahrirlash</button><button class="soft" id="rv" ${RUN?'disabled':''}>Imlo va mantiqni tekshirish</button>`:''}<button class="${t?'soft':'hot'}" id="wr" ${RUN?'disabled':''}>${t?'Qayta yozish':'Shu qismni yozish'}</button></div>`;
+  pg.innerHTML=head+illFig(b,i)+(t?`<div class="txt" id="txt">${prose(t)}</div>${b.chDone[i]?'':'<div class="wait">Bu qism to\'liq yozilmagan (to\'xtatilgan yoki uzilgan). «Davom ettirish» tugmasi qolganini yozadi.</div>'}${foot}`:`<div class="wait"><b>Reja:</b> ${esc(c.summary)}</div>`)+
+  `<div class="btns" style="font-family:Manrope">${t&&!b.chDone[i]?`<button class="hot" id="cont" ${RUN?'disabled':''}>Davom ettirish</button>`:''}${t?`<button class="soft" id="say">${SAY.on&&SAY.i===i?"⏹ To'xtatish":'🔊 Tinglash'}</button>${FREE_AI?`<button class="soft" id="aud" ${AUD.busy[b.id+':'+i]?'disabled':''}>${AUD.busy[b.id+':'+i]?'🎧 Tayyorlanmoqda…':'🎧 Audio fayl'}</button>`:''}<button class="soft" id="edit">Tahrirlash</button><button class="soft" id="rv" ${RUN?'disabled':''}>Imlo va mantiqni tekshirish</button>`:''}${t&&FREE_AI?`<button class="soft" id="ill" ${ILL.busy[b.id+':'+i]?'disabled':''}>${ILL.busy[b.id+':'+i]?'🎨 Chizilmoqda…':b.ill&&b.ill[i]?'🎨 Rasmni qayta chizish':'🎨 Rasm chizish'}</button>`:''}<button class="${t?'soft':'hot'}" id="wr" ${RUN?'disabled':''}>${t?'Qayta yozish':'Shu qismni yozish'}</button></div>`;
   const ct=$('cont');if(ct)ct.onclick=()=>writeCh(b,i);
   const rv=$('rv');if(rv)rv.onclick=()=>reviewCh(b,i);
   const sy=$('say');if(sy)sy.onclick=()=>SAY.on?sayStop():sayStart(b,i);
+  const il=$('ill');if(il)il.onclick=()=>paintIll(b,i);
+  const au=$('aud');if(au)au.onclick=()=>audioCh(b,i);
+  const ak=AUD[b.id+':'+i],bt=pg.querySelector('.btns');if(ak&&bt)bt.insertAdjacentHTML('beforebegin',`<div class="audbox"><audio controls src="${ak}"></audio><a class="soft" download="${slug(b.title)}-${i+1}.wav" href="${ak}">⬇ Yuklab olish</a></div>`);
+  const ix=pg.querySelector('[data-illx]');if(ix)ix.onclick=()=>{delete b.ill[i];b.updated=Date.now();Store.saveBook(b);renderPage()};
   $('wr').onclick=()=>{if(!t)return writeCh(b,i);ask('Qayta yozish',"Ixtiyoriy: nimani o'zgartirish kerakligini yozing.",()=>writeCh(b,i,($('rwx')||{}).value||'',true),'Qayta yozish',`<textarea id="rwx" rows="3" placeholder="Masalan: dialoglar ko'proq, oxiri keskinroq bo'lsin"></textarea>`)};
   const ed=$('edit');if(ed)ed.onclick=()=>{const x=$('txt');const on=x.isContentEditable;
    if(on){x.contentEditable='false';b.ch[i]=serialize(x);b.chDone[i]=true;b.updated=Date.now();Store.saveCh(b,i);Store.saveBook(b);ed.textContent='Tahrirlash';renderSideOnly();toast('Saqlandi')}
@@ -2036,7 +2132,7 @@ ${pg(`<div class="small">${copyPage(b)}</div>`)}
 ${M.ded!=='-'&&(M.ded||b.aiDed)?pg(`<p style="text-align:right;font-style:italic;margin-top:300px">${esc(M.ded||b.aiDed)}</p>`):''}
 ${b.epigraph?pg(`<p style="text-align:right;font-style:italic;margin-top:300px">${esc(b.epigraph.text)}<br><span class="small">— ${esc(b.epigraph.source)}</span></p>`):''}
 ${pg(`<h2>Mundarija</h2>${b.plan.map((c,i)=>`<p>${i+1}. ${esc(c.title)}</p>`).join('')}`)}
-${b.plan.map((c,i)=>pg(`<div class="n">${i+1}-${unitName(b)}</div><h2>${esc(c.title)}</h2><div class="${g.kind==='poetry'?'poem':'txt'}">${prose(b.ch[i]||'')}</div>`)).join('')}
+${b.plan.map((c,i)=>pg(`<div class="n">${i+1}-${unitName(b)}</div><h2>${esc(c.title)}</h2>${b.ill&&b.ill[i]?`<img src="${b.ill[i]}" alt="" style="width:100%;border-radius:6px;margin:0 0 24px">`:''}<div class="${g.kind==='poetry'?'poem':'txt'}">${prose(b.ch[i]||'')}</div>`)).join('')}
 ${M.about?pg(`<h2>Muallif haqida</h2><p>${esc(M.about)}</p>`):''}
 <section class="pg" style="background:${bg};color:${fg}"><h2>${esc(b.tagline||b.title)}</h2><p>${esc(b.annotation)}</p><p class="small">${M.isbn?'ISBN '+esc(M.isbn):''}</p></section>
 </body></html>`};
@@ -2148,24 +2244,247 @@ Qoidalar:
 - "fg" sarlavha rangi: rasmning yuqori qismida yaxshi o'qiladigan bo'lsin.
 
 Faqat JSON: {"concept":"o'zbekcha 1 jumla: g'oya","prompt":"...","bg":"#RRGGBB","fg":"#RRGGBB","accent":"#RRGGBB","style":"illyustrativ|minimal|retro|sirli"}`};
-const fitCover=src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const W=720,H=1080,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
- const r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);res(cv.toDataURL('image/jpeg',.86))};im.onerror=()=>rej({code:'image_failed'});im.src=src});
 const paintCover=async(b,auto=false)=>{if(RUN&&!auto)return toast("Avval joriy ish tugashini kuting.");if(RUN)return;
  const s=await ai();if(!s)return noAI();
  RUN={type:'cover',ctl:new AbortController()};renderBook();
  try{const hint=ARTSTY[Math.floor(Math.random()*ARTSTY.length)];
   let r={};try{r=await s.json(artPrompt(b,hint),{modelTier:'default',signal:RUN.ctl.signal,cache:false})}catch(e){if(e&&e.code==='cancelled')throw e}
   const g=gOf(b.genre),prompt=String(r.prompt||'').trim().length>40?String(r.prompt):`A striking, unexpected surreal book cover illustration for a ${g.n} novel titled "${b.title}": ${b.annotation||b.idea}. Style: ${hint}. Bold visual metaphor, cinematic lighting, rich colors, vertical book cover composition, empty space at top for title, no text, no letters, no watermark`;
-  let res=null;for(let k=0;k<2&&!res;k++){try{const q=await fetch(FREE_AI.replace(/\/$/,'')+'/image',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt}),signal:RUN.ctl.signal});
-   const j=await q.json().catch(()=>({}));if(q.ok&&j.image)res=j;else if(q.status===429)await sleep(15000)}catch(e){if(e&&e.name==='AbortError')throw{code:'cancelled'}}}
-  if(!res)throw{code:'image_failed'};
-  const img=await fitCover(res.image);
+  const res=await imgGen(prompt,RUN.ctl.signal,'tall');
+  const img=await fitImg(res.src,720,1080,.86,res.crop);
   b.cover={...(b.cover||{}),bg:hex(r.bg,b.cover&&b.cover.bg||''),fg:hex(r.fg,b.cover&&b.cover.fg||''),accent:hex(r.accent,b.cover&&b.cover.accent||''),img,concept:String(r.concept||''),v:Date.now()};
   if(['illyustrativ','minimal','retro','sirli'].includes(r.style)&&!auto)b.meta.cst=r.style;
   if(auto)b.meta.cst=b.meta.cst==='geometrik'?'illyustrativ':(b.meta.cst||'illyustrativ');
   b.updated=Date.now();await Store.saveBook(b);toast(r.concept?'Muqova tayyor: '+r.concept:'Muqova tayyor');
  }catch(e){if(e&&e.code!=='cancelled')toast(e&&e.code==='image_failed'?"Rasm chizilmadi, birozdan keyin «Muqovani qayta chizish»ni bosing":errTxt(e))}
  RUN=null;renderBook()};
+/* ---------- shared image helpers ---------- */
+const fitImg=(src,W,H,q=.84,crop=false)=>new Promise((res,rej)=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const h0=crop?im.height*.92:im.height;let sw,sh,sx=0,sy=0;if(im.width/h0>W/H){sh=h0;sw=h0*W/H;sx=(im.width-sw)/2}else{sw=im.width;sh=sw*H/W;sy=(h0-sh)/2}
+ x.drawImage(im,sx,sy,sw,sh,0,0,W,H);res(cv.toDataURL('image/jpeg',q))}catch(e){rej({code:'image_failed'})}};im.onerror=()=>rej({code:'image_failed'});im.src=src});
+// rasm: avval Cloudflare (bizning Worker), limit tugasa Pollinations (kalitsiz ochiq xizmat, logotipi kesib tashlanadi)
+const imgGen=async(prompt,signal,shape='tall')=>{
+ for(let k=0;k<2;k++){try{const q=await fetch(FREE_AI.replace(/\/$/,'')+'/image',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt,shape}),signal});
+  const j=await q.json().catch(()=>({}));if(q.ok&&j.image)return{src:j.image};if(q.status===429){await sleep(12000);continue}break}catch(e){if(e&&e.name==='AbortError')throw{code:'cancelled'};break}}
+ const [w,h]=shape==='wide'?[1024,700]:[832,1360];
+ for(let k=0;k<2;k++){try{const r=await fetch(`https://image.pollinations.ai/prompt/${encodeURIComponent(prompt.slice(0,900))}?width=${w}&height=${h}&nologo=true&seed=${Math.floor(Math.random()*1e9)}`,{signal});
+  if(r.ok&&/^image\//.test(r.headers.get('content-type')||'')){const bl=await r.blob();if(bl.size>5000)return{src:URL.createObjectURL(bl),crop:true}}}catch(e){if(e&&e.name==='AbortError')throw{code:'cancelled'}}}
+ throw{code:'image_failed'}};
+
+/* ---------- chapter illustrations ---------- */
+const ILL={busy:{}};
+const illFig=(b,i)=>b.ill&&b.ill[i]?`<figure class="ill"><img src="${b.ill[i]}" alt=""><button class="illx" data-illx="${i}" aria-label="Rasmni olib tashlash" title="Rasmni olib tashlash">✕</button></figure>`:ILL.busy[b.id+':'+i]?'<figure class="ill busy"><span>🎨 Rasm chizilmoqda…</span></figure>':'';
+const illPrompt=(b,i,style)=>{const c=b.plan[i],g=gOf(b.genre);
+ return `Sen kitob illyustratorisan. Quyidagi bobning eng kuchli, esda qoladigan lahzasini bitta rasm uchun tanla va uni rasm modeli uchun tasvirlab ber.
+
+Kitob: ${b.title} (${g.n})
+Qahramonlar: ${(b.chars||[]).slice(0,5).map(x=>x.name+' — '+(x.desc||x.role)).join('; ')}
+Bob: ${i+1}. ${c.title}
+Bob matnidan parcha:
+"""
+${String(b.ch[i]||c.summary||'').slice(0,3500)}
+"""
+
+Qoidalar:
+- Butun kitob bir xil uslubda bezatiladi. Uslub: ${style}.
+- Sahna aniq: kim, qayerda, nima qilyapti, kayfiyat, yorug'lik, ranglar. Qahramonlarning tashqi ko'rinishini matnga mos tasvirla.
+- Gorizontal kompozitsiya (16:10). Rasmda hech qanday matn, harf, raqam bo'lmasin.
+- "prompt" ingliz tilida, 50-90 so'z, oxirida: "horizontal book illustration, no text, no letters, no watermark".
+
+Faqat JSON: {"prompt":"..."}`};
+const paintIll=async(b,i,auto=false)=>{const key=b.id+':'+i;if(!FREE_AI||ILL.busy[key])return false;const s=await ai();if(!s){if(!auto)noAI();return false}
+ ILL.busy[key]=1;if(CUR===b&&VIEW==='kitob'&&PART==='c'+i)renderPage();let ok=false;
+ try{b.istyle=b.istyle||ARTSTY[Math.floor(Math.random()*ARTSTY.length)];
+  let r={};try{r=await s.json(illPrompt(b,i,b.istyle),{modelTier:'default',cache:false})}catch(e){}
+  const c=b.plan[i],prompt=String(r.prompt||'').trim().length>40?String(r.prompt):`Book illustration for a ${gOf(b.genre).n} story, chapter "${c.title}": ${c.summary||''}. Style: ${b.istyle}. Atmospheric, detailed, cinematic lighting, horizontal book illustration, no text, no letters, no watermark`;
+  const g2=await imgGen(prompt,undefined,'wide'),img=await fitImg(g2.src,800,500,.78,g2.crop);
+  b.ill=b.ill||{};b.ill[i]=img;b.updated=Date.now();await Store.saveBook(b);ok=true;if(!auto)toast('Rasm tayyor')}
+ catch(e){if(!auto)toast(e&&e.code==='image_failed'?"Rasm chizilmadi: bepul limit tugagan bo'lishi mumkin, birozdan keyin qayta urinib ko'ring":errTxt(e))}
+ delete ILL.busy[key];if(CUR===b&&VIEW==='kitob')renderBook();return ok};
+const illAll=async b=>{const L=b.plan.map((_,i)=>i).filter(i=>b.ch[i]&&!(b.ill&&b.ill[i]));let fail=0,done=0;toast(`${L.length} ta rasm chiziladi, sahifani yopmang`);
+ for(const i of L){if(await paintIll(b,i,true)){done++;fail=0;toast(`Rasmlar: ${done}/${L.length}`)}else if(++fail>=2)break}
+ toast(done===L.length?'Barcha rasmlar tayyor':`${done} ta rasm chizildi. Qolganini keyinroq chizing (bepul limit).`)};
+
+/* ---------- ochiq kutubxona ---------- */
+const PAPI=()=>FREE_AI.replace(/\/$/,'');
+const pubLink=id=>PAPI()+'/b/'+id;
+const PUBV={id:'',sort:'new',g:'',q:'',off:0,list:[],cur:null,liked:new Set()};
+try{PUBV.liked=new Set(JSON.parse(localStorage.getItem('kitob-liked')||'[]'))}catch(e){}
+const shareLink=async(url,title,text)=>{try{if(navigator.share){await navigator.share({title,text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+ window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text),'_blank','noopener')};
+const lookOf=x=>{try{return typeof x.look==='string'?JSON.parse(x.look||'{}'):(x.look||{})}catch(e){return{}}};
+const pubCover=(x,mini=1)=>{const l=lookOf(x);return coverHTML({id:'p-'+x.id,genre:x.genre,title:x.title,meta:{author:x.author,cst:COVST.includes(l.cst)?l.cst:'illyustrativ'},cover:{bg:l.bg,fg:l.fg,accent:l.accent,img:x.hc?PAPI()+'/pub/'+x.id+'/cover.jpg':undefined}},mini?{mini:1}:{})};
+const renderPub=async(more=false)=>{const el=$('pgrid');if(!FREE_AI){el.innerHTML='<p class="pempty">Ochiq kutubxona hozir ulanmagan.</p>';return}
+ const sel=$('pgen');if(sel.options.length<2)sel.insertAdjacentHTML('beforeend',G.map(g=>`<option value="${g.id}">${esc(g.n)}</option>`).join(''));
+ if(!more){PUBV.off=0;PUBV.list=[];el.innerHTML='<p class="pempty">Yuklanmoqda…</p>'}
+ const tk=PUBV.tk=(PUBV.tk||0)+1;
+ try{const q=new URLSearchParams({sort:PUBV.sort,limit:'24',offset:String(PUBV.off)});if(PUBV.g)q.set('g',PUBV.g);if(PUBV.q)q.set('q',PUBV.q);
+  const r=await fetch(PAPI()+'/pub?'+q),j=await r.json();if(tk!==PUBV.tk)return;const L=j.books||[];PUBV.list.push(...L);PUBV.off+=L.length;
+  el.innerHTML=PUBV.list.length?PUBV.list.map(x=>`<a class="pcard" href="#o/${esc(x.id)}">${pubCover(x)}<div class="pc-t"><b>${esc(x.title)}</b><span>${esc(x.author||'Muallif')} · ${esc(gOf(x.genre).n)}</span><span class="pc-m">♥ ${+x.likes||0} · ${fmt(+x.words||0)} so'z</span></div></a>`).join('')
+   :`<p class="pempty">${PUBV.q||PUBV.g?'Hech narsa topilmadi.':"Hali hech kim kitob e'lon qilmagan. Birinchi bo'ling: kitobingizni oching → Eksport → «Ochiq kutubxonaga»."}</p>`;
+  $('pmore').hidden=L.length<24}
+ catch(e){if(tk===PUBV.tk)el.innerHTML="<p class=\"pempty\">Ochiq kutubxonani yuklab bo'lmadi. Internetni tekshiring.</p>"}};
+$('psort').onclick=e=>{const x=e.target.closest('[data-s]');if(!x)return;PUBV.sort=x.dataset.s;$('psort').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x));renderPub()};
+$('pgen').onchange=e=>{PUBV.g=e.target.value;renderPub()};
+$('pq').oninput=e=>{clearTimeout(PUBV.qt);PUBV.qt=setTimeout(()=>{PUBV.q=e.target.value.trim();renderPub()},350)};
+$('pmore').onclick=()=>renderPub(true);
+const renderReader=async()=>{const el=$('oq'),id=PUBV.id;el.innerHTML='<p class="pempty">Kitob yuklanmoqda…</p>';
+ let x;try{const r=await fetch(PAPI()+'/pub/'+id);if(!r.ok)throw 0;x=(await r.json()).book}catch(e){el.innerHTML=`<p class="pempty">Kitob topilmadi yoki o'chirilgan. <a href="#ochiq">Ochiq kutubxonaga qaytish</a></p>`;return}
+ PUBV.cur=x;const g=gOf(x.genre),un=x.unit||gUnit(g),liked=PUBV.liked.has(id),ch=x.ch||{};
+ el.innerHTML=`<a class="oqback" href="#ochiq">← Ochiq kutubxona</a><div class="oqh"><div class="oqc">${pubCover(x,0)}</div><div class="oqi"><span class="kick">${esc(g.n)}</span><h1>${esc(x.title)}</h1>${x.subtitle?`<p class="oqs">${esc(x.subtitle)}</p>`:''}<p class="oqa">${esc(x.author||'Muallif')}</p><p class="lead">${esc(x.annotation||'')}</p>
+  <div class="oqm">${+x.chapters||0} ${esc(un)} · ${fmt(+x.words||0)} so'z · ${new Date(+x.created).toLocaleDateString('uz-UZ')}</div>
+  <div class="btns"><button class="hot" id="oLike" ${liked?'disabled':''} aria-label="Yoqdi">♥ <span id="oLn">${+x.likes||0}</span></button><button class="soft" id="oRead">O'qishni boshlash</button><button class="soft" id="oShare">Ulashish</button><button class="soft" id="oSave">Kutubxonamga saqlash</button><button class="ghost" id="oRep">Shikoyat</button></div></div></div>
+  <ol class="oqtoc">${(x.plan||[]).map((c,i)=>`<li><button data-oc="${i}">${i+1}. ${esc(c.title)}</button></li>`).join('')}</ol>
+  <div class="rd th-${RP.th} oqrd" style="--fs:${RP.fs}px"><article class="page rdp oqp" id="oqp">${x.epigraph&&x.epigraph.text?`<div class="epi"><q>${esc(x.epigraph.text)}</q>${x.epigraph.source?`<cite>— ${esc(x.epigraph.source)}</cite>`:''}</div>`:''}
+  ${(x.plan||[]).map((c,i)=>`<section class="oqch ${x.kind==='poetry'?'poetry':'prose'}" id="oc${i}"><div class="chop"><span class="cn" aria-hidden="true">${roman(i+1)}</span><div class="num">${i+1}-${esc(un)}</div><h2>${esc(c.title)}</h2><div class="corn"><i></i>✦<i></i></div></div>${x.ill&&typeof x.ill[i]==='string'&&x.ill[i].startsWith('data:image/jpeg')?`<figure class="ill"><img src="${x.ill[i]}" alt=""></figure>`:''}<div class="txt">${prose(ch[i]||'',x.kind)}</div></section>`).join('')}
+  <div class="oqend"><p>Kitob tugadi. Yoqdimi?</p><button class="hot" id="oLike2" ${liked?'disabled':''}>♥ Yoqdi</button> <a class="soft oqmk" href="#yangi">O'z kitobimni yozish</a></div></article></div>`;
+ const like=async()=>{if(PUBV.liked.has(id))return;try{const r=await fetch(PAPI()+'/pub/'+id+'/like',{method:'POST'});const j=await r.json();$('oLn').textContent=j.likes;PUBV.liked.add(id);try{localStorage.setItem('kitob-liked',JSON.stringify([...PUBV.liked].slice(-500)))}catch(e){}$('oLike').disabled=$('oLike2').disabled=true;toast('Rahmat! Muallifga yoqdi belgisi yuborildi')}catch(e){toast("Bo'lmadi, qayta urinib ko'ring")}};
+ $('oLike').onclick=$('oLike2').onclick=like;
+ $('oRead').onclick=()=>$('oqp').scrollIntoView({behavior:'smooth'});
+ el.querySelector('.oqtoc').onclick=e=>{const b=e.target.closest('[data-oc]');if(b)$('oc'+b.dataset.oc).scrollIntoView({behavior:'smooth'})};
+ $('oShare').onclick=()=>shareLink(pubLink(id),x.title,`«${x.title}»${x.author?' — '+x.author:''}\n${(x.tagline||x.annotation||'').slice(0,200)}`);
+ $('oRep').onclick=()=>ask("Shikoyat qilasizmi?","Kitobda nomaqbul, haqoratli matn bo'lsa yoki u birovning asaridan ko'chirilgan bo'lsa, shikoyat qiling. 3 ta shikoyatdan keyin kitob avtomatik yashiriladi.",async()=>{try{await fetch(PAPI()+'/pub/'+id+'/report',{method:'POST'});toast('Shikoyatingiz qabul qilindi')}catch(e){toast("Bo'lmadi")}},'Shikoyat qilish');
+ $('oSave').onclick=async()=>{if(BOOKS.some(b=>b.from&&b.from.pub===id))return toast('Bu kitob kutubxonangizda bor');
+  const l=lookOf(x);let img;if(x.hc){try{const bl=await (await fetch(PAPI()+'/pub/'+id+'/cover.jpg')).blob();img=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(bl)})}catch(e){}}
+  const n=(x.plan||[]).length,nb={id:uid(),genre:x.genre,idea:x.annotation||x.title,set:{},n,size:Math.round((+x.words||1300*n)/Math.max(1,n)),lang:x.lang||LANG[0],tier:'default',qa:2,
+   title:x.title,subtitle:x.subtitle||'',tagline:x.tagline||'',annotation:x.annotation||'',epigraph:x.epigraph&&x.epigraph.text?x.epigraph:null,
+   meta:{author:x.author||'',cst:COVST.includes(l.cst)?l.cst:'illyustrativ',year:String(YEAR),lic:LIC[0],ded:x.dedication||'-'},cover:{bg:hex(l.bg,''),fg:hex(l.fg,''),accent:hex(l.accent,''),img,v:Date.now()},
+   plan:(x.plan||[]).map(c=>({title:c.title,summary:''})),ch:{},chDone:{},cp:{},ill:x.ill||{},from:{pub:id},created:Date.now(),updated:Date.now(),status:'ready',_loaded:true};
+  (x.plan||[]).forEach((_,i)=>{nb.ch[i]=ch[i]||'';nb.chDone[i]=!!ch[i]});
+  BOOKS.push(nb);await Store.saveBook(nb);for(let i=0;i<n;i++)await Store.saveCh(nb,i);toast("Kutubxonangizga saqlandi: endi internetsiz ham o'qiysiz");openBook(nb.id)}};
+const coverJPG=async b=>{const c=b.cover||{};if(c.img&&c.img.startsWith('data:image/jpeg'))return c.img;try{const u=artURL(b);return u?await fitImg(u,720,1080,.85):null}catch(e){return null}};
+const publishBook=async b=>{if(!FREE_AI)return toast("Ochiq kutubxona hozir ulanmagan");if(totalW(b)<200)return toast("E'lon qilish uchun avval kamida bitta bobni yozing");
+ const n=b.plan.filter((_,i)=>b.chDone[i]).length;
+ ask(b.pub?"E'lonni yangilaysizmi?":"Ochiq kutubxonaga e'lon qilasizmi?",`${n<b.plan.length?`Kitobning ${n}/${b.plan.length} qismi yozilgan. `:''}Kitob hamma uchun ochiq bo'ladi: saytdagi «Ochiq kutubxona»da ko'rinadi va havola orqali o'qiladi. Nomaqbul yoki haqoratli matn, birovning asarini joylash taqiqlanadi: 3 ta shikoyat tushsa, kitob avtomatik yashiriladi. E'londan istalgan vaqtda olib tashlashingiz mumkin.`,async()=>{
+  toast("E'lon qilinmoqda…");
+  try{const M=b.meta||{},{bg,fg,ac}=colsOf(b);
+   const body={id:b.pub&&b.pub.id,token:b.pub&&b.pub.token,book:{title:b.title,subtitle:b.subtitle||'',author:M.author||'',genre:b.genre,lang:b.lang,annotation:b.annotation||'',tagline:b.tagline||'',cover:await coverJPG(b),look:{cst:M.cst,bg,fg,accent:ac},
+    plan:b.plan.map(c=>({title:c.title})),ch:Object.fromEntries(b.plan.map((_,i)=>[i,b.ch[i]||''])),ill:b.ill||{},epigraph:b.epigraph||null,dedication:M.ded&&M.ded!=='-'?M.ded:(b.aiDed||''),unit:unitName(b),kind:gOf(b.genre).kind}};
+   const r=await fetch(PAPI()+'/pub',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}),j=await r.json().catch(()=>({}));
+   if(!r.ok||!j.id)throw j.error||'net';b.pub={id:j.id,token:j.token,at:Date.now()};await Store.saveBook(b);if(CUR===b)renderTools();
+   const u=pubLink(b.pub.id);ask("Kitob e'lon qilindi!","Endi uni havola orqali ulashing: Telegram'da muqova bilan chiroyli ko'rinadi.",()=>shareLink(u,b.title,`«${b.title}» — o'qing!`),'Ulashish',`<input class="plink" readonly value="${esc(u)}" aria-label="Havola">`);
+   const pl=document.querySelector('.plink');if(pl)pl.onclick=()=>pl.select()}
+  catch(e){toast(e==='too_large'?"Kitob juda katta: boblardagi rasmlarni kamaytirib qayta urinib ko'ring":e==='slow_down'?"Biroz kutib, qayta urinib ko'ring":e==='too_short'?"Kitob juda qisqa":"E'lon qilib bo'lmadi. Internetni tekshiring")}
+ },b.pub?'Yangilash':"E'lon qilish")};
+const unpublish=b=>ask("E'londan olasizmi?","Kitob Ochiq kutubxonadan o'chiriladi va havola ishlamay qoladi. Kitobning o'zi sizda qoladi.",async()=>{
+ try{const r=await fetch(PAPI()+'/pub/'+b.pub.id+'/delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:b.pub.token})});if(!r.ok)throw 0;delete b.pub;await Store.saveBook(b);if(CUR===b)renderTools();toast("E'londan olindi")}catch(e){toast("Bo'lmadi, qayta urinib ko'ring")}},"E'londan olish");
+
+/* ---------- muharrir bilan suhbat ---------- */
+const CHAT={busy:false};
+const chatSync=()=>{const on=!!(CUR&&CUR.plan.length);$('chatB').hidden=!on;if(!on)$('chatP').hidden=true;else if(!$('chatP').hidden)chatRender()};
+const chatPrompt=(b,t)=>{const g=gOf(b.genre),i=String(PART)[0]==='c'?+String(PART).slice(1):-1,H=(b.chat||[]).slice(-13,-1);
+ return `Sen tajribali adabiy muharrir va hammuallifsan. Muallif bilan uning kitobi haqida suhbatlashyapsan. Muallif yozgan tilda samimiy, aniq va qisqa (2-6 jumla) javob ber. Maslahat bersang, aniq va amaliy bo'lsin; maqtov bilan cheklanma.
+
+KITOB: «${b.title}» — ${g.n}, tili: ${b.lang}
+Annotatsiya: ${b.annotation||b.idea}
+Olam: ${b.world||'-'}
+Qahramonlar: ${(b.chars||[]).map(c=>`${c.name} (${c.role}): ${c.desc}`).join('; ')||'-'}
+Faktlar daftari: ${b.notes||'-'}
+Reja:
+${b.plan.map((c,k)=>`${k+1}. ${c.title}${b.ch[k]?' [yozilgan]':' [yozilmagan]'}: ${c.summary||''}`).join('\n')}
+${i>=0&&b.ch[i]?`\nMuallif hozir ${i+1}-${unitName(b)}ni ochib turibdi. Uning matni:\n"""\n${b.ch[i].slice(0,9000)}\n"""\n`:''}
+${H.length?'Oldingi suhbat:\n'+H.map(m=>(m.r==='u'?'Muallif: ':'Muharrir: ')+m.t).join('\n')+'\n':''}
+Muallifning yangi xabari: ${t}
+
+Agar muallif biror qismni o'zgartirishni so'rasa (qayta yozish, oxirini o'zgartirish, dialog yoki sahna qo'shish, uslubni o'zgartirish) yoki sen aniq o'zgartirish taklif qilsang, "action" ga {"type":"rewrite","ch":qism raqami (1 dan),"instruction":"yozuvchi AI uchun aniq va batafsil ko'rsatma: nimani saqlash va nimani o'zgartirish"} qo'y. Agar yangi fakt yoki qahramon haqida ma'lumotni eslab qolish kerak bo'lsa: {"type":"note","text":"..."}. Aks holda "action": null.
+Faqat JSON: {"reply":"...","action":null}`};
+const chatRender=()=>{const b=CUR;if(!b)return;const L=b.chat||[];
+ $('chatM').innerHTML=(L.length?'':`<p class="ch0">Kitobingiz haqida so'rang yoki o'zgartirish buyuring. Muharrir butun reja, qahramonlar va hozir ochiq bobni biladi.<br><br>Masalan: «Qahramonim zerikarli chiqdi, nima qilsam bo'ladi?», «2-bobga ko'proq dialog qo'sh».</p>`)
+  +L.map((m,k)=>`<div class="cm ${m.r==='u'?'u':'a'}">${esc(m.t).replace(/\n/g,'<br>')}${m.act&&!m.done?`<button class="soft cma" data-ca="${k}">${m.act.type==='rewrite'?`✎ ${m.act.ch}-${esc(unitName(b))}ni shunday qayta yozish`:"＋ Faktlar daftariga qo'shish"}</button>`:''}${m.done?'<small>✓ bajarildi</small>':''}</div>`).join('')
+  +(CHAT.busy?'<div class="cm a typing">Muharrir yozmoqda…</div>':'');
+ $('chatM').scrollTop=1e9};
+$('chatB').onclick=()=>{$('chatP').hidden=false;chatRender();$('chatI').focus()};
+$('chatX').onclick=()=>{$('chatP').hidden=true};
+$('chatI').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('chatF').requestSubmit()}};
+$('chatF').onsubmit=async e=>{e.preventDefault();const b=CUR,t=$('chatI').value.trim();if(!b||!t||CHAT.busy)return;const s=await ai();if(!s)return noAI();
+ b.chat=b.chat||[];b.chat.push({r:'u',t});$('chatI').value='';CHAT.busy=true;chatRender();
+ try{const r=await s.json(chatPrompt(b,t),{modelTier:'default',cache:false}),a=r&&r.action;
+  const ok=a&&(a.type==='rewrite'&&b.plan[(+a.ch||0)-1]&&a.instruction||a.type==='note'&&a.text);
+  b.chat.push({r:'a',t:String(r&&r.reply||'…'),act:ok?{type:a.type,ch:+a.ch||0,instruction:String(a.instruction||''),text:String(a.text||'')}:null})}
+ catch(e){b.chat.push({r:'a',t:'Kechirasiz, javob bera olmadim: '+errTxt(e)})}
+ b.chat=b.chat.slice(-40);CHAT.busy=false;b.updated=Date.now();Store.saveBook(b);if(CUR===b)chatRender()};
+$('chatM').onclick=e=>{const x=e.target.closest('[data-ca]');if(!x)return;const b=CUR,m=b.chat[+x.dataset.ca],a=m&&m.act;if(!a)return;
+ if(a.type==='note'){b.notes=((b.notes||'')+'\n'+a.text).trim();m.done=true;Store.saveBook(b);chatRender();toast("Faktlar daftariga qo'shildi");return}
+ if(RUN)return toast("Avval joriy ish tugashini kuting.");
+ ask(`${a.ch}-${unitName(b)} qayta yozilsinmi?`,`Ko'rsatma: ${a.instruction}\n\nHozirgi matn yangisi bilan almashtiriladi.`,()=>{m.done=true;Store.saveBook(b);chatRender();if(innerWidth<900)$('chatP').hidden=true;writeCh(b,a.ch-1,a.instruction,true)},'Qayta yozish')};
+
+/* ---------- davomi va tarjima ---------- */
+const sequel=b=>{if(RUN)return toast("Avval joriy ish tugashini kuting.");const n=(b.series&&b.series.n||1)+1;
+ ask("Davomini yozamizmi?",`«${b.title}»ning ${n}-qismi uchun yangi kitob yaratiladi. Qahramonlar, olam va faktlar o'tadi, AI voqealarni birinchi qism tugagan joydan davom ettiradi.`,async()=>{
+  const last=b.plan.length?String(b.ch[b.plan.length-1]||'').slice(-1500):'';
+  const nb={id:uid(),genre:b.genre,set:{...(b.set||{})},n:b.plan.length||b.n,pages:b.pages,size:b.size,lang:b.lang,tier:b.tier,qa:b.qa,meta:{...(b.meta||{}),isbn:''},series:{of:(b.series&&b.series.of)||b.id,n,prev:b.id},
+   idea:`«${b.title}» kitobining davomi (${n}-qism).\nOldingi qism mazmuni: ${b.annotation||''}\nOldingi qism voqealari: ${b.plan.map((c,k)=>`${k+1}) ${c.summary||c.title}`).join(' ')}\nOldingi qism oxiri: ${last}\nQahramonlar: ${(b.chars||[]).map(c=>`${c.name} (${c.role}) — ${c.desc}`).join('; ')}\nOlam: ${b.world||''}\nFaktlar: ${b.notes||''}\nYangi qismda voqealar mantiqan davom etsin, yangi sir va to'qnashuv bo'lsin, qahramonlar o'sib-o'zgarsin. Nomi birinchi qismga ohangdosh bo'lsin.`,
+   notes:b.notes||'',title:'',plan:[],chDone:{},ch:{},cp:{},created:Date.now(),updated:Date.now(),status:'plan',_loaded:true};
+  BOOKS.push(nb);CUR=nb;PART='reja';await Store.saveBook(nb);go('kitob');makePlan(nb)},'Davomini boshlash')};
+const TRL=["O'zbek (lotin)","O'zbek (kirill)","Rus","Ingliz","Turk","Qozoq","Qirg'iz","Tojik","Nemis","Fransuz","Ispan","Arab","Koreys","Xitoy"];
+const translateAsk=b=>{if(RUN)return toast("Avval joriy ish tugashini kuting.");if(totalW(b)<50)return toast("Avval kitobni yozing, keyin tarjima qilamiz");
+ ask("Qaysi tilga tarjima qilamiz?","Kitobning yangi nusxasi yaratiladi va AI uni bob-bob adabiy tarjima qiladi. Asl kitob o'zgarmaydi.",()=>translateBook(b,$('trLang').value),'Tarjima qilish',`<select id="trLang" class="trsel" aria-label="Til">${TRL.filter(l=>l!==b.lang).map(l=>`<option>${esc(l)}</option>`).join('')}</select>`)};
+const trPrompt=(lang,txt,kind)=>`Quyidagi badiiy matnni ${lang} tiliga tarjima qil. Bu adabiy tarjima: ma'no, uslub, ohang, dialoglar va obrazlarni saqla, so'zma-so'z emas, tabiiy va jonli yoz. Ismlar o'zgarmaydi. ${kind==='poetry'?"She'r bo'lsa, qofiya va ritmni iloji boricha saqla. ":''}${lang==="O'zbek (lotin)"?"O'zbek lotin imlosiga qat'iy rioya qil. ":lang==="O'zbek (kirill)"?"O'zbek kirill imlosida yoz. ":''}Faqat tarjimani qaytar: izohsiz, sarlavhasiz. Xatboshilar orasida bo'sh qator qoldir.\n\nMATN:\n${txt}`;
+const translateBook=async(src,lang)=>{const s=await ai();if(!s)return noAI();
+ const {ch,_loaded,pub,chat,...rest}=src,nb=JSON.parse(JSON.stringify(rest));
+ Object.assign(nb,{id:uid(),lang,ch:{},chDone:{},cp:{},created:Date.now(),updated:Date.now(),status:'ready',_loaded:true,tr:{src:src.id,lang}});
+ BOOKS.push(nb);CUR=nb;PART='cover';await Store.saveBook(nb);go('kitob');toast(lang+" tiliga tarjima boshlandi");
+ try{const m=await s.json(`Kitob ma'lumotlarini ${lang} tiliga adabiy tarjima qil. Ismlar o'zgarmaydi. Tuzilishni o'zgartirma.\n${JSON.stringify({title:src.title,subtitle:src.subtitle||'',tagline:src.tagline||'',annotation:src.annotation||'',world:src.world||'',plan:src.plan.map(c=>({title:c.title,summary:c.summary||''})),chars:(src.chars||[]).map(c=>({role:c.role,desc:c.desc}))})}\nFaqat shu tuzilishdagi JSON qaytar.`,{modelTier:'default',cache:false});
+  ['title','subtitle','tagline','annotation','world'].forEach(k=>{if(typeof m[k]==='string'&&m[k])nb[k]=m[k]});
+  if(Array.isArray(m.plan)&&m.plan.length===nb.plan.length)nb.plan=nb.plan.map((c,k)=>({...c,title:String(m.plan[k].title||c.title),summary:String(m.plan[k].summary||c.summary||'')}));
+  if(Array.isArray(m.chars)&&m.chars.length===(nb.chars||[]).length)nb.chars=nb.chars.map((c,k)=>({...c,role:String(m.chars[k].role||c.role),desc:String(m.chars[k].desc||c.desc)}));
+  await Store.saveBook(nb)}catch(e){}
+ renderBook();writeAll(nb)};
+const translateRest=async nb=>{const src=BOOKS.find(x=>x.id===nb.tr.src);if(!src){toast("Asl kitob topilmadi");return false}
+ if(!src._loaded){try{src.ch={...(src.ch||{}),...await Store.chapters(src)}}catch(e){}src._loaded=true}
+ const s=await ai();if(!s){noAI();return false}
+ for(let i=0;i<nb.plan.length;i++){if(nb.chDone[i]||!src.ch[i])continue;
+  const parts=chunks(src.ch[i],900),ctl=new AbortController(),out=[];RUN={type:'ch',i,ctl,text:'',j:0,k:parts.length,tr:true};PART='c'+i;renderBook();
+  try{for(let j=0;j<parts.length;j++){RUN.j=j;renderTools();const pre=out.length?out.join('\n\n')+'\n\n':'';
+    const r=await s(trPrompt(nb.lang,parts[j],gOf(nb.genre).kind),{modelTier:nb.tier,signal:ctl.signal,cache:false,onText:({text})=>{RUN.text=pre+text;streamPaint()}});out.push(noHead(tidy(r.text)))}
+   nb.ch[i]=tidy(out.join('\n\n'));nb.chDone[i]=true;nb.updated=Date.now();await Store.saveCh(nb,i);await Store.saveBook(nb);statAdd(words(nb.ch[i]))}
+  catch(e){RUN=null;if(out.length){nb.ch[i]=tidy(out.join('\n\n'));await Store.saveCh(nb,i)}if(e&&e.code!=='cancelled')toast(errTxt(e));renderBook();return false}
+  RUN=null}
+ renderBook();toast("Tarjima tayyor!");notify(`«${nb.title}» tarjimasi tayyor`);return true};
+
+/* ---------- fonda yozish: ekran o'chmaydi, bildirishnoma, qayta tiklash ---------- */
+const BG={wl:null,on:null};
+const wakeOn=async()=>{try{if(navigator.wakeLock&&!BG.wl){BG.wl=await navigator.wakeLock.request('screen');BG.wl.addEventListener('release',()=>{BG.wl=null})}}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&BG.on)wakeOn()});
+const askNotify=()=>{try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{})}catch(e){}};
+const notify=(t,body='')=>{try{if(!('Notification' in window)||Notification.permission!=='granted'||!document.hidden)return;const o={body,icon:'icon-192.png',tag:'kitob'};
+ if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(t,o)).catch(()=>new Notification(t,o));else new Notification(t,o)}catch(e){}};
+const bgRun=async(b,fn)=>{askNotify();BG.on=b.id;try{localStorage.setItem('kitob-writing',b.id)}catch(e){}wakeOn();const t0=document.title;
+ const tick=setInterval(()=>{const d=b.plan.filter((_,i)=>b.chDone[i]).length;document.title=`(${d}/${b.plan.length}) ${b.title||'Kitob'}`},1500);
+ let ok=false;try{ok=await fn()}finally{clearInterval(tick);document.title=t0;BG.on=null;try{BG.wl&&BG.wl.release()}catch(e){}}
+ if(ok){try{localStorage.removeItem('kitob-writing')}catch(e){}}else notify(`«${b.title}» yozish to'xtadi`,"Saytni ochib, «Davom ettirish» tugmasini bosing.");return ok};
+const resumeCheck=()=>{let id=null;try{id=localStorage.getItem('kitob-writing');localStorage.removeItem('kitob-writing')}catch(e){}
+ const b=id&&BOOKS.find(x=>x.id===id);if(!b||!b.plan.length||b.plan.every((_,i)=>b.chDone[i]))return;
+ setTimeout(()=>ask("Yozish to'xtab qolgan edi",`«${b.title}» ${b.tr?'tarjima qilinayotgan':'yozilayotgan'} edi (${b.plan.filter((_,i)=>b.chDone[i]).length}/${b.plan.length}). Qolganini davom ettiramizmi?`,async()=>{await openBook(b.id);writeAll(b)},'Davom ettirish'),600)};
+
+/* ---------- yozish statistikasi ---------- */
+const SKEY='kitob-stats';let STATS={};try{STATS=JSON.parse(localStorage.getItem(SKEY))||{}}catch(e){}
+const dkey=(d=new Date())=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const statAdd=w=>{if(!(w>0))return;const k=dkey();STATS[k]=(STATS[k]||0)+w;try{localStorage.setItem(SKEY,JSON.stringify(STATS))}catch(e){}};
+const streak=()=>{let n=0;const d=new Date();if(!STATS[dkey(d)])d.setDate(d.getDate()-1);while(STATS[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n};
+const statsHTML=()=>{const V=Object.values(STATS),tot=V.reduce((a,x)=>a+x,0);if(!tot)return'';
+ const days=[...Array(14)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-13+k);return[dkey(d),d]}),mx=Math.max(1,...days.map(([k])=>STATS[k]||0)),sk=streak(),td=dkey();
+ return `<div class="ws"><div class="ws-n"><div><b>${fmt(STATS[td]||0)}</b><span>bugun yozildi</span></div><div><b class="a">${sk}${sk>=3?' 🔥':''}</b><span>kun ketma-ket</span></div><div><b>${fmt(Math.max(...V))}</b><span>eng yaxshi kun</span></div><div><b>${tot>9999?Math.round(tot/1000)+'k':fmt(tot)}</b><span>jami so'z</span></div></div>
+ <div class="ws-c" role="img" aria-label="So'nggi 14 kunda yozilgan so'zlar">${days.map(([k,d])=>`<i style="--h:${Math.max(3,Math.round((STATS[k]||0)/mx*100))}%" class="${k===td?'t':''}${STATS[k]?'':' z'}" title="${d.getDate()}.${d.getMonth()+1}: ${fmt(STATS[k]||0)} so'z"></i>`).join('')}</div></div>`};
+
+
+/* ---------- audiokitob (Gemini ovozi, sinov) ---------- */
+const AUD={busy:{}};
+const pcmWav=(chunks,rate)=>{const len=chunks.reduce((a,c)=>a+c.length,0),buf=new ArrayBuffer(44+len),v=new DataView(buf),w=(o,t)=>[...t].forEach((c,k)=>v.setUint8(o+k,c.charCodeAt(0)));
+ w(0,'RIFF');v.setUint32(4,36+len,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,len,true);
+ const u=new Uint8Array(buf);let o=44;chunks.forEach(c=>{u.set(c,o);o+=c.length});return new Blob([buf],{type:'audio/wav'})};
+const audioCh=async(b,i)=>{const key=b.id+':'+i;if(AUD.busy[key]||!b.ch[i])return;AUD.busy[key]=1;renderPage();
+ // ~700 belgilik bo'laklar (Gemini uzun matnda juda sekin), 2 tadan parallel
+ const parts=[];String(b.ch[i]).split(/\n\s*\n/).flatMap(p=>p.length>800?p.match(/[^.!?…]+[.!?…]+["»”]?\s*|[^.!?…]+$/g)||[p]:[p]).forEach(p=>{const l=parts[parts.length-1];if(l!==undefined&&l.length+p.length<750)parts[parts.length-1]=l+(/[.!?…»”"]\s*$/.test(l)&&p.length<800?' ':'\n\n')+p;else parts.push(p)});
+ const lng=/O'zbek/.test(b.lang)?'Uzbek':b.lang==='Rus'?'Russian':b.lang==='Ingliz'?'English':b.lang,out=new Array(parts.length);let rate=24000,done=0,next=0,fail=null;
+ const one=async k=>{let r,j={};for(let t=0;t<4;t++){try{r=await fetch(PAPI()+'/tts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:(k?'':`${i+1}-${unitName(b)}. ${b.plan[i].title}.\n\n`)+parts[k],style:`Read the following ${lng} text aloud in ${lng}, as a warm, expressive audiobook narrator with natural pronunciation`})});j=await r.json().catch(()=>({}))}catch(e){r={ok:false,status:0}}
+   if(r.ok&&j.audio)break;if(r.status&&r.status!==429&&r.status<500)break;await sleep(30000)}
+  if(!r.ok||!j.audio)throw{code:r.status===429?'tts_limit':'tts_failed'};rate=j.rate||rate;out[k]=Uint8Array.from(atob(j.audio),c=>c.charCodeAt(0));toast(`Audio: ${++done}/${parts.length} bo'lak tayyor…`)};
+ const worker=async()=>{while(next<parts.length&&!fail){const k=next++;try{await one(k)}catch(e){fail=e}}};
+ try{toast(`Audio tayyorlanmoqda: ${parts.length} bo'lak, bir necha daqiqa olishi mumkin…`);await Promise.all([worker(),worker()]);if(fail)throw fail;
+  AUD[key]=URL.createObjectURL(pcmWav(out,rate));toast('Audio tayyor: tinglang yoki yuklab oling')}
+ catch(e){toast(e&&e.code==='tts_limit'?"Bugungi bepul ovoz limiti tugadi. Ertaga qayta urinib ko'ring yoki «🔊 Tinglash»dan foydalaning":"Audio yaratib bo'lmadi. «🔊 Tinglash» tugmasi baribir ishlaydi.")}
+ delete AUD.busy[key];if(CUR===b&&VIEW==='kitob'&&PART==='c'+i)renderPage()};
 /* ---------- export: PDF, EPUB, share ---------- */
 const SITE=/^https?:/.test(location.protocol)?location.origin+location.pathname:'https://oybek2009-chess.github.io/kitob-ustaxonasi/';
 const printBook=b=>{const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
@@ -2190,6 +2509,7 @@ const LCODE=l=>/kirill/.test(l)?'uz-Cyrl':/O'zbek/.test(l)?'uz':/Rus/.test(l)?'r
 const epubBook=b=>{try{const M=b.meta||{},g=gOf(b.genre),lg=LCODE(b.lang),c=b.cover||{},bg=hex(c.bg,g.c),fg=hex(c.fg,g.gi);
  const page=(t,body)=>`<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="${lg}" lang="${lg}"><head><meta charset="utf-8"/><title>${esc(t)}</title><link rel="stylesheet" href="style.css" type="text/css"/></head><body>${body}</body></html>`;
  const ded=M.ded!=='-'&&(M.ded||b.aiDed),cimg=c.img&&/^data:image\/jpeg;base64,/.test(c.img)?Uint8Array.from(atob(c.img.split(',')[1]),ch=>ch.charCodeAt(0)):null;
+ const ILLK=Object.keys(b.ill||{}).filter(k=>b.plan[k]&&/^data:image\/jpeg;base64,/.test(b.ill[k]));
  const F=[{name:'mimetype',data:'application/epub+zip'},
   {name:'META-INF/container.xml',data:'<?xml version="1.0" encoding="utf-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>'},
   {name:'OEBPS/style.css',data:`body{font-family:serif;line-height:1.6;margin:0 4%}h1,h2,h3{font-family:sans-serif;line-height:1.2}h2{margin:2em 0 .3em}p{margin:0 0 .4em;text-indent:1.4em}.sep{text-align:center;text-indent:0;margin:1em 0}.cv{background:${bg};color:${fg};padding:30% 8%;text-align:center}.cv h1{font-size:2.2em;margin:0 0 .3em}.cv p,.ct p,.n{text-indent:0}.n{font-family:sans-serif;font-size:.8em;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-top:3em}.ct{text-align:center;margin-top:30%}.ded{text-align:right;font-style:italic;margin-top:40%;text-indent:0}.small{font-size:.85em;text-indent:0}`},
@@ -2197,15 +2517,17 @@ const epubBook=b=>{try{const M=b.meta||{},g=gOf(b.genre),lg=LCODE(b.lang),c=b.co
   {name:'OEBPS/title.xhtml',data:page(b.title,`<section class="cv" epub:type="titlepage"><h1>${esc(b.title)}</h1>${b.subtitle?`<p><i>${esc(b.subtitle)}</i></p>`:''}<p>${esc(M.author||'')}</p><p class="small">${esc(g.n)}</p></section>${b.annotation?`<p class="small" style="margin-top:2em">${esc(b.annotation)}</p>`:''}<div class="small" style="margin-top:2em">${copyPage(b).replace(/<(br|hr)>/g,'<$1/>')}</div>`)}];
  if(ded)F.push({name:'OEBPS/ded.xhtml',data:page("Bag'ishlov",`<p class="ded">${esc(ded)}</p>`)});
  if(b.epigraph&&b.epigraph.text)F.push({name:'OEBPS/epi.xhtml',data:page('Epigraf',`<p class="ded">${esc(b.epigraph.text)}<br/>— ${esc(b.epigraph.source||'')}</p>`)});
- b.plan.forEach((c,i)=>F.push({name:`OEBPS/c${i}.xhtml`,data:page(c.title,`<p class="n">${i+1}-${esc(unitName(b))}</p><h2>${esc(c.title)}</h2>\n${xBody(b.ch[i])}`)}));
+ b.plan.forEach((c,i)=>F.push({name:`OEBPS/c${i}.xhtml`,data:page(c.title,`<p class="n">${i+1}-${esc(unitName(b))}</p><h2>${esc(c.title)}</h2>\n${ILLK.includes(String(i))?`<p style="text-align:center;text-indent:0"><img src="i${i}.jpg" alt="" style="max-width:100%"/></p>`:''}${xBody(b.ch[i])}`)}));
+ ILLK.forEach(k=>F.push({name:`OEBPS/i${k}.jpg`,data:Uint8Array.from(atob(b.ill[k].split(',')[1]),ch=>ch.charCodeAt(0))}));
  if(M.about)F.push({name:'OEBPS/about.xhtml',data:page('Muallif haqida',`<h2>Muallif haqida</h2><p>${esc(M.about)}</p>`)});
  F.push({name:'OEBPS/nav.xhtml',data:page('Mundarija',`<nav epub:type="toc" id="toc"><h2>Mundarija</h2><ol>${b.plan.map((c,i)=>`<li><a href="c${i}.xhtml">${i+1}. ${esc(c.title)}</a></li>`).join('')}</ol></nav>`)});
  const items=F.filter(f=>f.name.startsWith('OEBPS/')&&f.name.endsWith('.xhtml')).map(f=>f.name.slice(6));
  const order=['cover.xhtml','title.xhtml','ded.xhtml','epi.xhtml','nav.xhtml',...b.plan.map((_,i)=>`c${i}.xhtml`),'about.xhtml'].filter(x=>items.includes(x));
  const mod=new Date().toISOString().replace(/\.\d+Z$/,'Z');
- F.push({name:'OEBPS/content.opf',data:`<?xml version="1.0" encoding="utf-8"?>\n<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bid" xml:lang="${lg}"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bid">urn:kitob:${esc(b.id)}</dc:identifier><dc:title>${esc(b.title)}</dc:title><dc:creator>${esc(M.author||'Muallif')}</dc:creator><dc:language>${lg}</dc:language>${b.annotation?`<dc:description>${esc(b.annotation)}</dc:description>`:''}<dc:subject>${esc(g.n)}</dc:subject><meta property="dcterms:modified">${mod}</meta></metadata><manifest><item id="css" href="style.css" media-type="text/css"/>${cimg?'<item id="cimg" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/>':''}${order.map(x=>`<item id="${x.replace('.xhtml','')}" href="${x}" media-type="application/xhtml+xml"${x==='nav.xhtml'?' properties="nav"':''}/>`).join('')}</manifest><spine>${order.map(x=>`<itemref idref="${x.replace('.xhtml','')}"/>`).join('')}</spine></package>`});
+ F.push({name:'OEBPS/content.opf',data:`<?xml version="1.0" encoding="utf-8"?>\n<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bid" xml:lang="${lg}"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bid">urn:kitob:${esc(b.id)}</dc:identifier><dc:title>${esc(b.title)}</dc:title><dc:creator>${esc(M.author||'Muallif')}</dc:creator><dc:language>${lg}</dc:language>${b.annotation?`<dc:description>${esc(b.annotation)}</dc:description>`:''}<dc:subject>${esc(g.n)}</dc:subject><meta property="dcterms:modified">${mod}</meta></metadata><manifest><item id="css" href="style.css" media-type="text/css"/>${cimg?'<item id="cimg" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/>':''}${ILLK.map(k=>`<item id="i${k}" href="i${k}.jpg" media-type="image/jpeg"/>`).join('')}${order.map(x=>`<item id="${x.replace('.xhtml','')}" href="${x}" media-type="application/xhtml+xml"${x==='nav.xhtml'?' properties="nav"':''}/>`).join('')}</manifest><spine>${order.map(x=>`<itemref idref="${x.replace('.xhtml','')}"/>`).join('')}</spine></package>`});
  const z=mkZip(F);dlFile(slug(b.title)+'.epub',z);toast("EPUB yuklab olinmoqda")}catch(e){toast("EPUB yaratib bo'lmadi")}};
 const shareBook=async b=>{const text=`«${b.title}»${b.meta&&b.meta.author?' — '+b.meta.author:''}\n${(b.tagline||b.annotation||'').slice(0,240)}`;
+ if(b.pub&&FREE_AI)return shareLink(pubLink(b.pub.id),b.title,text);
  try{const f=new File([htmlBook(b)],slug(b.title)+'.html',{type:'text/html'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:b.title,text});return}}catch(e){if(e&&e.name==='AbortError')return}
  window.open('https://t.me/share/url?url='+encodeURIComponent(SITE)+'&text='+encodeURIComponent(text),'_blank','noopener');
@@ -2372,6 +2694,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('ov').classList.re
  let open=null;try{open=sessionStorage.getItem('kitob-open')}catch(e){}
  const ob=open&&BOOKS.find(b=>b.id===open);
  if(ob&&location.hash==='#kitob'){await openBook(ob.id)}else route();
+ resumeCheck();
 })();
 }
 </script>
