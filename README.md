@@ -21,7 +21,7 @@ Kitob ustaxonasi badiiy kitob yaratish uchun bir sahifali veb-ilova. Siz janrni 
   - boblar;
   - orqa muqova.
 - **Kutubxona:** kitoblar javonda turadi. Qidiruv, filtrlar va muqovalar ko'rinishi bor.
-- **Eksport:** PDF (chop etish orqali), EPUB (telefondagi kitob ilovalari uchun), HTML va TXT. Kitobni Telegram orqali ulashish mumkin.
+- **Eksport:** PDF (chop etish orqali), Word (.docx, A5 kitob sahifalari, rasmlar va bet raqamlari bilan), PowerPoint (.pptx, muqova, qahramonlar va har bir bob slaydi bilan kitob taqdimoti), EPUB va FB2 (elektron kitob o'quvchilar uchun), HTML, TXT va Markdown. Kitobni Telegram orqali ulashish mumkin.
 - **Zaxira:** barcha kitoblarni bitta faylga yuklab olib, boshqa qurilmada tiklash mumkin. Kitoblar brauzerning IndexedDB xotirasida saqlanadi.
 - **Ovozli o'qish:** bobni brauzer ovoz chiqarib o'qib beradi (o'zbekcha ovoz Microsoft Edge'da bor).
 - **AI yordamchi:** matndan bo'lakni belgilab, uni qayta yozdirish, kengaytirish, dialog qo'shish, qisqartirish yoki imlosini tuzatish mumkin.
