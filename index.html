@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kitob yozish</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="claude:search" content="AI yordamida kitob yaratish ustaxonasi: kutubxona, 30 ta badiiy janr va har biri uchun batafsil sozlamalar. Siz faqat g'oyani yozasiz, AI reja, boblar, muqova, titul va mualliflik huquqi sahifasini tayyorlaydi. Qora fonda yorqin rangli janr kartalari va kitob muqovalari. AI book generator, novel writer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -526,6 +531,43 @@ footer a{color:var(--ink)}
 
 
 
+
+
+/* export menu */
+.expm{position:relative}
+.expm summary{list-style:none;cursor:pointer;min-height:42px;display:flex;align-items:center;padding:0 16px;border-radius:999px;background:var(--p1);color:var(--ink);font:700 14px var(--fu);border:1px solid var(--line)}
+.expm summary::-webkit-details-marker{display:none}
+.expm[open] summary{background:var(--acc);color:var(--acci);border-color:var(--acc)}
+.expl{position:absolute;right:0;top:calc(100% + 8px);z-index:60;width:260px;display:grid;gap:2px;background:var(--p1);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.expl button{display:grid;justify-items:start;gap:1px;text-align:left;padding:9px 12px;min-height:0;border-radius:12px;background:transparent;color:var(--ink);font:700 14px var(--fu)}
+.expl button small{font:500 12px var(--fu);color:var(--mute)}
+.expl button:hover,.expl button:focus-visible{background:var(--p2)}
+@media(max-width:700px){.expl{right:auto;left:0}}
+/* characters page */
+.page.olam .hint{font:15px/1.6 var(--fu);color:#666;margin:0 0 6px}
+.page.olam h3{margin-top:26px}
+.chc{display:grid;gap:6px;padding:12px;border:1px solid #e2e2e6;border-radius:14px;margin-bottom:10px;background:#fafafa}
+.chr{display:grid;grid-template-columns:1.2fr 1fr auto;gap:6px;align-items:center}
+.chr .x{min-height:40px}
+@media(max-width:600px){.chr{grid-template-columns:1fr auto}.chr input[data-cr]{grid-column:1}}
+/* listening */
+.txt .say{background:rgba(255,196,0,.28);border-radius:6px;box-shadow:0 0 0 6px rgba(255,196,0,.28)}
+/* AI selection bar */
+.selbar{position:fixed;z-index:80;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 16px));background:#111;color:#fff;border-radius:16px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.45);font-family:var(--fu)}
+.selbar[hidden]{display:none}
+.selbar b{font:800 12px var(--fu);padding:0 8px;align-self:center;color:#ffcf3d;letter-spacing:.04em}
+.selbar button{min-height:34px;padding:0 11px;font:600 13px var(--fu);background:#262626;color:#fff;border-radius:10px}
+.selbar button:hover{background:var(--acc);color:var(--acci)}
+.selbar.busy button{opacity:.45;pointer-events:none}
+.aiprev{max-height:46vh;overflow:auto;background:#f6f4ee;color:#1a1a1a;border-radius:12px;padding:12px 16px;font:16px/1.65 Literata,Georgia,serif;margin-top:8px}
+.aiprev p{margin:0 0 .7em}
+/* backup */
+.bkup{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;background:var(--p1);border:1px dashed var(--line);border-radius:20px;padding:14px 18px;margin-bottom:24px}
+.bk-i{font-size:26px;line-height:1;color:var(--acc)}
+.bk-t{flex:1 1 300px;display:grid;gap:2px}
+.bk-t b{font:800 15px var(--fu)}
+.bk-t span{font-size:13.5px;color:var(--mute)}
+.bkup button{min-height:42px;font-size:14px}
 /* ---------- new book x themes ---------- */
 .nhead{position:relative;isolation:isolate}
 .nword{position:absolute;z-index:-1;right:0;top:50%;transform:translateY(-58%);font:900 clamp(90px,15vw,220px)/.8 var(--fd);letter-spacing:-.04em;white-space:nowrap;pointer-events:none;user-select:none;color:transparent;-webkit-text-stroke:1.5px var(--line);max-width:100%;overflow:hidden}
@@ -921,6 +963,7 @@ html[data-th=glitch] .hot:not(.cta)::before{content:"> "}
     <div><h2 class="lt">Mening <em>kutubxonam</em></h2><p class="lead" id="shelfLead">Siz yaratgan kitoblar shu yerda turadi.</p></div>
     <div class="lstats" id="lstats"></div>
    </div>
+   <div class="bkup" id="bkup"><span class="bk-i">⛁</span><div class="bk-t"><b>Zaxira nusxa</b><span id="bkInfo">Kitoblar shu brauzerda saqlanadi. Boshqa qurilmaga o'tkazish yoki yo'qotmaslik uchun zaxira faylini yuklab oling.</span></div><button id="bkSave">Zaxirani yuklab olish</button><button class="ghost" id="bkLoad">Fayldan tiklash</button><button class="ghost" id="pwaBtn" hidden>Ilovani o'rnatish</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
    <div id="featured"></div>
    <div class="lbar" id="lbar">
     <label class="srch"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="text" id="lq" placeholder="Nom, muallif yoki g'oya bo'yicha qidirish" aria-label="Qidirish"></label>
@@ -1273,14 +1316,27 @@ const gOf=id=>G.find(g=>g.id===id)||G[0];
 
 /* ---------- storage ---------- */
 const LKEY='kitob-ustaxona-v2',OLD='kitob-yozish-v1';
-const Store={mode:'local',db:null,uid:null,q:{},
+const IDB={db:null,
+ open(){return new Promise(r=>{try{const q=indexedDB.open('kitob-ustaxona',1);q.onupgradeneeded=()=>q.result.createObjectStore('books',{keyPath:'id'});q.onsuccess=()=>{this.db=q.result;r(true)};q.onerror=()=>r(false);q.onblocked=()=>r(false)}catch(e){r(false)}})},
+ tx(mode,fn){return new Promise((res,rej)=>{const t=this.db.transaction('books',mode),st=t.objectStore('books'),out=fn(st);t.oncomplete=()=>res(out&&out.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})},
+ all(){return this.tx('readonly',st=>st.getAll())},
+ put(rec){return this.tx('readwrite',st=>st.put(rec))},
+ del(id){return this.tx('readwrite',st=>st.delete(id))}};
+const Store={mode:'local',db:null,uid:null,q:{},cache:null,idb:false,
  async init(){
+  try{if(await IDB.open()){this.idb=true;const rows=await IDB.all();this.cache={};rows.forEach(r=>{if(r&&r.id)this.cache[r.id]=r});
+   const old=this.lsget();const ids=Object.keys(old).filter(k=>!this.cache[k]);
+   for(const k of ids){this.cache[k]=old[k];await IDB.put(old[k])}
+   if(ids.length){try{localStorage.removeItem(LKEY)}catch(e){}}
+   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}}catch(e){this.idb=false;this.cache=null}
   try{if(window.claude&&claude.use){
    const r=await Promise.race([(async()=>{const db=await claude.use('db'),u=await claude.use('user');const id=u&&await u.id();return db&&id?{db,id}:null})(),new Promise(r=>setTimeout(()=>r(null),8000))]);
    if(r){this.db=r.db;this.uid=r.id;this.mode='db'}}}catch(e){}
  },
- lget(){try{return JSON.parse(localStorage.getItem(LKEY))||{}}catch(e){return{}}},
+ lsget(){try{return JSON.parse(localStorage.getItem(LKEY))||{}}catch(e){return{}}},
+ lget(){return this.cache||this.lsget()},
  lput(o){try{localStorage.setItem(LKEY,JSON.stringify(o));return true}catch(e){return false}},
+ async lsave(rec){if(this.cache){this.cache[rec.id]=rec;try{await IDB.put(rec);return true}catch(e){return false}}const all=this.lsget();all[rec.id]=rec;return this.lput(all)},
  col(){return this.db.collection('data/users/'+this.uid)},
  chCol(id){return this.db.doc('data/users/'+this.uid+'/'+id).collection('ch')},
  serial(key,fn){const p=(this.q[key]||Promise.resolve()).then(fn,fn);this.q[key]=p.catch(()=>{});return p},
@@ -1292,7 +1348,7 @@ const Store={mode:'local',db:null,uid:null,q:{},
  async saveBook(b){
   if(b._loaded||this.mode!=='db')b.wc=Object.values(b.ch||{}).reduce((a,t)=>a+words(t),0);
   if(this.mode==='db')return this.serial('b'+b.id,()=>this.col().doc(b.id).set(this.meta(b)));
-  const all=this.lget();all[b.id]={...this.meta(b),ch:b.ch||{}};if(!this.lput(all))toast("Brauzer xotirasiga saqlab bo'lmadi");
+  if(!await this.lsave({...this.meta(b),ch:JSON.parse(JSON.stringify(b.ch||{}))}))toast("Brauzer xotirasiga saqlab bo'lmadi");
  },
  async chapters(b){
   if(this.mode==='db'){const s=await this.chCol(b.id).get();const o={};s.docs.forEach(d=>{const v=d.data();if(v)o[v.n]=v.text||''});return o}
@@ -1304,8 +1360,10 @@ const Store={mode:'local',db:null,uid:null,q:{},
  },
  async del(b){
   if(this.mode==='db'){const s=await this.chCol(b.id).get();for(const d of s.docs)await this.chCol(b.id).doc(d.id).delete();await this.col().doc(b.id).delete();return}
-  const all=this.lget();delete all[b.id];this.lput(all);
- }
+  if(this.cache){delete this.cache[b.id];try{await IDB.del(b.id)}catch(e){}return}
+  const all=this.lsget();delete all[b.id];this.lput(all);
+ },
+ async importBook(rec){if(this.mode==='db'){const b={...rec};await this.saveBook(b);for(const k of Object.keys(rec.ch||{}))await this.saveCh(b,+k);return}return this.lsave(rec)}
 };
 
 /* ---------- AI ---------- */
@@ -1468,7 +1526,7 @@ const renderShelf=()=>{
  const has=BOOKS.length,tot=BOOKS.reduce((a,b)=>a+bWords(b),0);
  $('shelfLead').textContent=has?`${Store.mode==='db'?"Kitoblar Claude hisobingizda saqlanadi.":"Kitoblar shu brauzerda saqlanadi."} Kitob qirrasini bosing, u javondan chiqadi.`:"Javon hozircha bo'sh. Birinchi kitobingizni yarating.";
  $('lstats').innerHTML=has?`<div><b>${BOOKS.length}</b><span>kitob</span></div><div><b class="a">${BOOKS.filter(b=>stOf(b)==='tayyor').length}</b><span>tayyor</span></div><div><b>${BOOKS.reduce((a,b)=>a+doneCh(b),0)}</b><span>bob</span></div><div><b>${tot>9999?Math.round(tot/1000)+'k':fmt(tot)}</b><span>so'z</span></div>`:'';
- $('lstats').hidden=!has;$('lbar').hidden=$('gfilter').hidden=!has;
+ bkInfo();$('lstats').hidden=!has;$('lbar').hidden=$('gfilter').hidden=!has;
  // featured
  const fb=BOOKS.slice().sort((a,b)=>(b.updated||0)-(a.updated||0)).find(b=>stOf(b)!=='tayyor')||null;
  if(fb&&has){const{bg,fg}=colsOf(fb),p=progress(fb),n=(fb.plan||[]).length;
@@ -1639,7 +1697,7 @@ Olam: ${b.world||''}
 Qahramonlar:
 ${(b.chars||[]).map(c=>`- ${c.name} (${c.role}): ${c.desc}`).join('\n')}
 
-Butun reja:
+${b.notes?`Faktlar va vaqt chizig'i (bularga qat'iy amal qil, zid yozma):\n${b.notes}\n\n`:''}Butun reja:
 ${b.plan.map((c,j)=>`${j+1}. ${c.title} — ${c.summary}`).join('\n')}
 
 HOZIR YOZILADIGAN: ${i+1}. "${p.title}" — ${p.summary}
@@ -1777,7 +1835,7 @@ const parts=b=>{const m=b.meta||{},P=[['reja','Reja va sozlamalar','x'],['cover'
  P.push(['mundarija','Mundarija']);
  b.plan.forEach((c,i)=>P.push(['c'+i,c.title||`${i+1}-bob`,'ch',i]));
  if(m.about)P.push(['muallif','Muallif haqida']);
- P.push(['orqa','Orqa muqova'],['nashr',"Nashr ma'lumotlari",'x']);return P};
+ P.push(['orqa','Orqa muqova'],['nashr',"Nashr ma'lumotlari",'x']);if(b.plan.length)P.splice(1,0,['olam','Qahramonlar va olam','x']);return P};
 const totalW=b=>b.plan.reduce((a,_,i)=>a+words(b.ch[i]),0);
 const tgtPages=b=>b.pages||Math.max(1,Math.round((b.plan.length||b.n||1)*(b.size||1300)/WPP));
 const roman=n=>{let r='';[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].forEach(([v,l])=>{while(n>=v){r+=l;n-=v}});return r};
@@ -1786,7 +1844,7 @@ const RKEY='kitob-ustaxona-read';let RP={th:'oq',fs:18,focus:false};
 try{Object.assign(RP,JSON.parse(localStorage.getItem(RKEY))||{})}catch(e){}
 const applyRP=()=>{$('rd').className='rd th-'+RP.th+(RP.focus?' focus':'');$('rd').style.setProperty('--fs',RP.fs+'px');try{localStorage.setItem(RKEY,JSON.stringify(RP))}catch(e){}};
 const unitName=b=>gUnit(gOf(b.genre));
-const renderBook=()=>{if(!CUR)return;applyRP();renderSide();renderTools();renderPage();renderNav();updateNav();rprog()};
+const renderBook=()=>{if(!CUR)return;if(SAY.on&&(PART!=='c'+SAY.i||CUR.id!==SAY.id))sayStop(true);selHide();applyRP();renderSide();renderTools();renderPage();renderNav();updateNav();rprog()};
 const navList=b=>parts(b).filter(p=>p[2]!=='x');
 const renderNav=()=>{const b=CUR,el=$('pnav');if(!b||!b.plan.length||(RUN&&RUN.type==='plan')){el.innerHTML='';return}
  const L=navList(b),ix=L.findIndex(p=>p[0]===PART),pv=ix>0?L[ix-1]:null,nx=ix<0?L[0]:L[ix+1];
@@ -1799,7 +1857,7 @@ const renderSide=()=>{
  const b=CUR;if(!b)return;const P=parts(b),done=b.plan.filter((_,i)=>b.chDone[i]).length,{bg,ac}=colsOf(b),tp=tgtPages(b),wp=Math.round(totalW(b)/WPP),pm=pageMap(b);
  const sd=$('rside');sd.style.setProperty('--sb',bg);sd.style.setProperty('--sa',ac);
  let grp='';const G2=(k,t)=>t==='x'?'':t==='ch'?'Matn':['cover','titul','huquq','bagish','epigraf','mundarija'].includes(k)?'Kitob boshi':'Kitob oxiri';
- const IC={reja:'✎',nashr:'⚙',cover:'▣',titul:'T',huquq:'©',bagish:'♡',epigraf:'❝',mundarija:'≡',muallif:'✒',orqa:'▢'};
+ const IC={reja:'✎',olam:'☺',nashr:'⚙',cover:'▣',titul:'T',huquq:'©',bagish:'♡',epigraf:'❝',mundarija:'≡',muallif:'✒',orqa:'▢'};
  sd.innerHTML=`<div class="rsh"><div class="mini">${coverHTML(b,{mini:1,busy:RUN&&RUN.type==='cover'})}</div><div><h4>${esc(b.title||(RUN&&RUN.type==='plan'?'Reja tuzilmoqda…':'Nomsiz kitob'))}</h4>
  <div class="m">${esc(gOf(b.genre).n)}${b.meta&&b.meta.author?' · '+esc(b.meta.author):''}<br>${b.plan.length?`${done}/${b.plan.length} ${unitName(b)} · ${fmt(totalW(b))} so'z`:'reja yo\'q'}</div>
  ${b.plan.length?`<div class="pring" style="--p:${Math.min(100,Math.round(wp/tp*100))}" title="Yozilgan betlar"><b>${wp}<small>/ ${tp} bet</small></b></div>`:''}</div></div>
@@ -1811,9 +1869,11 @@ const renderTools=()=>{const b=CUR;if(!b)return;const n=b.plan.length,d=b.plan.f
  const rs=`<div class="rset" role="group" aria-label="O'qish sozlamalari">${[['oq','Oq'],['qogoz',"Qog'oz"],['tun','Tun']].map(([t,l])=>`<button class="sw sw-${t}${RP.th===t?' on':''}" data-th="${t}" title="${l}" aria-label="${l} fon"></button>`).join('')}<button data-fs="-1" aria-label="Harfni kichraytirish">A−</button><button data-fs="1" aria-label="Harfni kattalashtirish">A+</button><button data-focus class="${RP.focus?'on':''}" title="Yon panelni yashirish">Diqqat</button></div>`;
  $('tools').innerHTML=(RUN?`<div class="tst"><span class="pulse"></span><b>${RUN.type==='plan'?(RUN.phase==='tekshir'?'Muharrir rejani tekshirmoqda…':'Reja tuzilmoqda…'):RUN.type==='cover'?'Muqova chizilmoqda…':`${RUN.i+1}-${unitName(b)}: ${RUN.phase==='muharrir'?'muharrir mantiq va uslubni tekshirmoqda':RUN.phase==='korrektor'?'korrektor imloni tekshirmoqda':RUN.review?'tekshirilmoqda':'yozilmoqda'}`}</b>${RUN.type==='ch'?`<span id="rw">${fmt(words(RUN.text||''))} so'z</span>${RUN.k>1?`<span class="qp">${RUN.j+1}/${RUN.k} bo'lak</span>`:''}`:''}</div><div class="bar"><i style="width:${n?Math.min(100,wp/tp*100):5}%"></i></div><span class="sp"></span>${rs}<button class="hot" id="stop">To'xtatish</button>`
  :`${n?`${d===n?'<span class="done">✓ Kitob tayyor</span>':`<button class="hot" id="all">${d||wp?`Davom ettirish (${n-d} ${unitName(b)})`:'Butun kitobni yozish'}</button>`}<div class="bpg"><span><b>${wp}</b> / ${tp} bet</span><div class="bar"><i style="width:${Math.min(100,wp/tp*100)}%"></i></div></div>`:''}<span class="sp"></span>${rs}
- ${n?`<div class="exp"><button id="dlH">HTML</button><button id="dlT">TXT</button><button id="cp">Nusxa</button></div>`:''}<button class="ghost" id="delB">O'chirish</button>`)+'<span class="rprog"><i id="rprog"></i></span>';
+ ${n?`<details class="expm" id="expm"><summary>Eksport ▾</summary><div class="expl"><button id="dlP"><b>PDF</b><small>chop etish yoki saqlash</small></button><button id="dlE"><b>EPUB</b><small>telefondagi kitob ilovalari</small></button><button id="dlH"><b>HTML</b><small>brauzerda ochiladi</small></button><button id="dlT"><b>TXT</b><small>oddiy matn</small></button><button id="shr"><b>Telegram / ulashish</b><small>kitobni yuborish</small></button>${/O'zbek/.test(b.lang)?`<button id="tlit"><b>${/kirill/.test(b.lang)?"Lotinga o'girish":"Kirillga o'girish"}</b><small>yangi nusxa yaratiladi</small></button>`:''}<button id="cp"><b>Nusxa olish</b><small>butun matn</small></button></div></details>`:''}<button class="ghost" id="delB">O'chirish</button>`)+'<span class="rprog"><i id="rprog"></i></span>';
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
  on('stop',()=>RUN&&RUN.ctl.abort());on('all',()=>writeAll(b));on('dlH',()=>download(b,'html'));on('dlT',()=>download(b,'txt'));on('cp',()=>copyAll(b));
+ on('dlP',()=>printBook(b));on('dlE',()=>epubBook(b));on('shr',()=>shareBook(b));on('tlit',()=>translitBook(b));
+ const em=$('expm');if(em)em.addEventListener('click',e=>{if(e.target.closest('.expl button'))em.open=false});
  on('delB',()=>ask("Kitobni o'chirasizmi?",`"${b.title||'Nomsiz kitob'}" butunlay o'chadi: reja, boblar va muqova. Buni qaytarib bo'lmaydi.`,async()=>{
   RUN&&RUN.ctl.abort();await Store.del(b);BOOKS=BOOKS.filter(x=>x!==b);CUR=null;go('kutubxona');toast("Kitob o'chirildi")},"O'chirish"));
 };
@@ -1855,6 +1915,25 @@ const renderPage=()=>{
   $('startW').onclick=()=>writeAll(b);
   if(!b.plan.length){pg.querySelector('.btns').hidden=true}
   return}
+ if(P==='olam'){pg.classList.add('plan','olam');
+  pg.innerHTML=`<div class="num">${esc(g.n)} · hikoya daftari</div><h2>Qahramonlar va olam</h2>
+  <p class="hint">AI har bir ${unitName(b)}ni yozganda shu sahifaga tayanadi. Ism, yosh, joy yoki muhim faktni shu yerda o'zgartirsangiz, keyingi ${unitName(b)}lar shunga mos yoziladi.</p>
+  <h3>Olam va makon</h3><textarea data-w rows="3" placeholder="Voqealar qayerda va qachon bo'ladi, olam qoidalari">${esc(b.world||'')}</textarea>
+  <h3>Qahramonlar</h3><div id="chl">${(b.chars||[]).map((c,k)=>`<div class="chc"><div class="chr"><input type="text" data-cn="${k}" value="${esc(c.name)}" placeholder="Ism" aria-label="Ism"><input type="text" data-cr="${k}" value="${esc(c.role)}" placeholder="Roli" aria-label="Roli"><button class="x" data-cx="${k}" aria-label="Qahramonni o'chirish">✕</button></div><textarea data-cd="${k}" rows="2" placeholder="Yoshi, tashqi ko'rinishi, xarakteri, maqsadi">${esc(c.desc)}</textarea></div>`).join('')}</div>
+  <div class="btns"><button class="soft" id="addC">+ Qahramon qo'shish</button></div>
+  <h3>Faktlar va vaqt chizig'i</h3><textarea data-nt rows="6" placeholder="Masalan: Aziz 34 yoshda, chap qo'lida chandiq bor. Voqealar 1998 yil kuzida Samarqandda boshlanadi. 3-bobda Dilnoza shaharni tark etadi.">${esc(b.notes||'')}</textarea>
+  <div class="btns"><button class="hot" id="facts" ${RUN?'disabled':''}>✦ Yozilgan matndan faktlarni yig'ish</button></div>`;
+  const sv=()=>{b.updated=Date.now();clearTimeout(sv.t);sv.t=setTimeout(()=>Store.saveBook(b),500)};
+  b.chars=b.chars||[];
+  pg.querySelector('[data-w]').oninput=e=>{b.world=e.target.value;sv()};
+  pg.querySelector('[data-nt]').oninput=e=>{b.notes=e.target.value;sv()};
+  pg.querySelectorAll('[data-cn]').forEach(e=>e.oninput=()=>{b.chars[+e.dataset.cn].name=e.value;sv()});
+  pg.querySelectorAll('[data-cr]').forEach(e=>e.oninput=()=>{b.chars[+e.dataset.cr].role=e.value;sv()});
+  pg.querySelectorAll('[data-cd]').forEach(e=>e.oninput=()=>{b.chars[+e.dataset.cd].desc=e.value;sv()});
+  pg.querySelectorAll('[data-cx]').forEach(e=>e.onclick=()=>{b.chars.splice(+e.dataset.cx,1);Store.saveBook(b);renderPage()});
+  $('addC').onclick=()=>{b.chars.push({name:'',role:'',desc:''});Store.saveBook(b);renderPage();const l=pg.querySelectorAll('[data-cn]');l.length&&l[l.length-1].focus()};
+  $('facts').onclick=()=>collectFacts(b);
+  return}
  if(P==='cover'){pg.classList.add('cvp');pg.innerHTML=coverHTML(b,{busy:RUN&&RUN.type==='cover'})+`<div class="btns" style="justify-content:center"><button id="rc" ${RUN?'disabled':''}>Muqovani qayta chizish</button><button id="cst" ${RUN?'disabled':''}>Uslubni almashtirish</button></div>`;
   $('rc').onclick=()=>redrawCover(b);$('cst').onclick=()=>{const i=COVST.indexOf(M.cst);b.meta.cst=COVST[(i+1)%COVST.length];Store.saveBook(b);renderBook();toast('Uslub: '+b.meta.cst)};return}
  if(P==='titul'){pg.innerHTML=`<div class="titul"><div class="a">${esc(M.author)}</div><div><h1 class="t">${esc(b.title)}</h1>${b.subtitle?`<div class="s">${esc(b.subtitle)}</div>`:''}<div class="orn"></div><div class="g">${esc(g.n)}</div></div><div class="pub">${esc([M.pub,M.city,M.year].filter(Boolean).join(' · '))}</div></div>`;return}
@@ -1889,9 +1968,10 @@ const renderPage=()=>{
   if(RUN&&RUN.type==='ch'&&RUN.i===i){pg.innerHTML=head+`<div class="txt" id="streamTxt">${RUN.text?prose(RUN.text):'<p style="color:#888;text-indent:0">AI o\'ylayapti… birinchi jumlalar tez orada chiqadi.</p>'}<span class="caret"></span></div>`;return}
   const t=b.ch[i];
   pg.innerHTML=head+(t?`<div class="txt" id="txt">${prose(t)}</div>${b.chDone[i]?'':'<div class="wait">Bu qism to\'liq yozilmagan (to\'xtatilgan yoki uzilgan). «Davom ettirish» tugmasi qolganini yozadi.</div>'}${foot}`:`<div class="wait"><b>Reja:</b> ${esc(c.summary)}</div>`)+
-  `<div class="btns" style="font-family:Manrope">${t&&!b.chDone[i]?`<button class="hot" id="cont" ${RUN?'disabled':''}>Davom ettirish</button>`:''}${t?`<button class="soft" id="edit">Tahrirlash</button><button class="soft" id="rv" ${RUN?'disabled':''}>Imlo va mantiqni tekshirish</button>`:''}<button class="${t?'soft':'hot'}" id="wr" ${RUN?'disabled':''}>${t?'Qayta yozish':'Shu qismni yozish'}</button></div>`;
+  `<div class="btns" style="font-family:Manrope">${t&&!b.chDone[i]?`<button class="hot" id="cont" ${RUN?'disabled':''}>Davom ettirish</button>`:''}${t?`<button class="soft" id="say">${SAY.on&&SAY.i===i?"⏹ To'xtatish":'🔊 Tinglash'}</button><button class="soft" id="edit">Tahrirlash</button><button class="soft" id="rv" ${RUN?'disabled':''}>Imlo va mantiqni tekshirish</button>`:''}<button class="${t?'soft':'hot'}" id="wr" ${RUN?'disabled':''}>${t?'Qayta yozish':'Shu qismni yozish'}</button></div>`;
   const ct=$('cont');if(ct)ct.onclick=()=>writeCh(b,i);
   const rv=$('rv');if(rv)rv.onclick=()=>reviewCh(b,i);
+  const sy=$('say');if(sy)sy.onclick=()=>SAY.on?sayStop():sayStart(b,i);
   $('wr').onclick=()=>{if(!t)return writeCh(b,i);ask('Qayta yozish',"Ixtiyoriy: nimani o'zgartirish kerakligini yozing.",()=>writeCh(b,i,($('rwx')||{}).value||'',true),'Qayta yozish',`<textarea id="rwx" rows="3" placeholder="Masalan: dialoglar ko'proq, oxiri keskinroq bo'lsin"></textarea>`)};
   const ed=$('edit');if(ed)ed.onclick=()=>{const x=$('txt');const on=x.isContentEditable;
    if(on){x.contentEditable='false';b.ch[i]=serialize(x);b.chDone[i]=true;b.updated=Date.now();Store.saveCh(b,i);Store.saveBook(b);ed.textContent='Tahrirlash';renderSideOnly();toast('Saqlandi')}
@@ -2019,6 +2099,173 @@ document.addEventListener('click',e=>{if(!$('thpop').hidden&&!e.target.closest('
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTh();const t=e.target;if(e.key.toLowerCase()==='t'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(t.tagName)&&!t.isContentEditable){e.preventDefault();$('thpop').hidden?openTh():closeTh()}});
 loadFont(THEMES.find(x=>x.id===curTh()));thText();
 
+
+
+/* ---------- export: PDF, EPUB, share ---------- */
+const SITE=/^https?:/.test(location.protocol)?location.origin+location.pathname:'https://oybek2009-chess.github.io/kitob-ustaxonasi/';
+const printBook=b=>{const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
+ f.srcdoc=htmlBook(b);document.body.appendChild(f);
+ f.onload=()=>setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast("Chop etib bo'lmadi. HTML faylni yuklab, uni brauzerda chop eting.")}setTimeout(()=>f.remove(),90000)},700);
+ toast("Chop etish oynasida «PDF sifatida saqlash»ni tanlang")};
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+const mkZip=files=>{const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+ for(const f of files){const name=enc.encode(f.name),data=typeof f.data==='string'?enc.encode(f.data):f.data,c=crc32(data);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);h.setUint16(28,0,true);
+  parts.push(new Uint8Array(h.buffer),name,data);
+  const d=new DataView(new ArrayBuffer(46));d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x0800,true);d.setUint16(10,0,true);d.setUint16(12,0,true);d.setUint16(14,0x21,true);d.setUint32(16,c,true);d.setUint32(20,data.length,true);d.setUint32(24,data.length,true);d.setUint16(28,name.length,true);d.setUint32(42,off,true);
+  cd.push(new Uint8Array(d.buffer),name);off+=30+name.length+data.length}
+ const cdSize=cd.reduce((a,x)=>a+x.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdSize,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:'application/epub+zip'})};
+const xBody=t=>String(t||'').split(/\n\s*\n/).map(x=>{x=x.trim();if(!x)return'';
+ if(x.startsWith('## ')){const[h,...r]=x.split('\n');return `<h3>${esc(h.slice(3))}</h3>`+(r.length?`<p>${r.map(esc).join('<br/>')}</p>`:'')}
+ if(/^(\*\s*){3}$|^⁂$/.test(x))return '<p class="sep">* * *</p>';
+ return `<p>${x.split('\n').map(esc).join('<br/>')}</p>`}).join('\n');
+const LCODE=l=>/kirill/.test(l)?'uz-Cyrl':/O'zbek/.test(l)?'uz':/Rus/.test(l)?'ru':'en';
+const epubBook=b=>{try{const M=b.meta||{},g=gOf(b.genre),lg=LCODE(b.lang),c=b.cover||{},bg=hex(c.bg,g.c),fg=hex(c.fg,g.gi);
+ const page=(t,body)=>`<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="${lg}" lang="${lg}"><head><meta charset="utf-8"/><title>${esc(t)}</title><link rel="stylesheet" href="style.css" type="text/css"/></head><body>${body}</body></html>`;
+ const ded=M.ded!=='-'&&(M.ded||b.aiDed);
+ const F=[{name:'mimetype',data:'application/epub+zip'},
+  {name:'META-INF/container.xml',data:'<?xml version="1.0" encoding="utf-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>'},
+  {name:'OEBPS/style.css',data:`body{font-family:serif;line-height:1.6;margin:0 4%}h1,h2,h3{font-family:sans-serif;line-height:1.2}h2{margin:2em 0 .3em}p{margin:0 0 .4em;text-indent:1.4em}.sep{text-align:center;text-indent:0;margin:1em 0}.cv{background:${bg};color:${fg};padding:30% 8%;text-align:center}.cv h1{font-size:2.2em;margin:0 0 .3em}.cv p,.ct p,.n{text-indent:0}.n{font-family:sans-serif;font-size:.8em;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-top:3em}.ct{text-align:center;margin-top:30%}.ded{text-align:right;font-style:italic;margin-top:40%;text-indent:0}.small{font-size:.85em;text-indent:0}`},
+  {name:'OEBPS/title.xhtml',data:page(b.title,`<section class="cv" epub:type="titlepage"><h1>${esc(b.title)}</h1>${b.subtitle?`<p><i>${esc(b.subtitle)}</i></p>`:''}<p>${esc(M.author||'')}</p><p class="small">${esc(g.n)}</p></section>${b.annotation?`<p class="small" style="margin-top:2em">${esc(b.annotation)}</p>`:''}<div class="small" style="margin-top:2em">${copyPage(b).replace(/<(br|hr)>/g,'<$1/>')}</div>`)}];
+ if(ded)F.push({name:'OEBPS/ded.xhtml',data:page("Bag'ishlov",`<p class="ded">${esc(ded)}</p>`)});
+ if(b.epigraph&&b.epigraph.text)F.push({name:'OEBPS/epi.xhtml',data:page('Epigraf',`<p class="ded">${esc(b.epigraph.text)}<br/>— ${esc(b.epigraph.source||'')}</p>`)});
+ b.plan.forEach((c,i)=>F.push({name:`OEBPS/c${i}.xhtml`,data:page(c.title,`<p class="n">${i+1}-${esc(unitName(b))}</p><h2>${esc(c.title)}</h2>\n${xBody(b.ch[i])}`)}));
+ if(M.about)F.push({name:'OEBPS/about.xhtml',data:page('Muallif haqida',`<h2>Muallif haqida</h2><p>${esc(M.about)}</p>`)});
+ F.push({name:'OEBPS/nav.xhtml',data:page('Mundarija',`<nav epub:type="toc" id="toc"><h2>Mundarija</h2><ol>${b.plan.map((c,i)=>`<li><a href="c${i}.xhtml">${i+1}. ${esc(c.title)}</a></li>`).join('')}</ol></nav>`)});
+ const items=F.filter(f=>f.name.startsWith('OEBPS/')&&f.name.endsWith('.xhtml')).map(f=>f.name.slice(6));
+ const order=['title.xhtml','ded.xhtml','epi.xhtml','nav.xhtml',...b.plan.map((_,i)=>`c${i}.xhtml`),'about.xhtml'].filter(x=>items.includes(x));
+ const mod=new Date().toISOString().replace(/\.\d+Z$/,'Z');
+ F.push({name:'OEBPS/content.opf',data:`<?xml version="1.0" encoding="utf-8"?>\n<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bid" xml:lang="${lg}"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bid">urn:kitob:${esc(b.id)}</dc:identifier><dc:title>${esc(b.title)}</dc:title><dc:creator>${esc(M.author||'Muallif')}</dc:creator><dc:language>${lg}</dc:language>${b.annotation?`<dc:description>${esc(b.annotation)}</dc:description>`:''}<dc:subject>${esc(g.n)}</dc:subject><meta property="dcterms:modified">${mod}</meta></metadata><manifest><item id="css" href="style.css" media-type="text/css"/>${order.map(x=>`<item id="${x.replace('.xhtml','')}" href="${x}" media-type="application/xhtml+xml"${x==='nav.xhtml'?' properties="nav"':''}/>`).join('')}</manifest><spine>${order.map(x=>`<itemref idref="${x.replace('.xhtml','')}"/>`).join('')}</spine></package>`});
+ const z=mkZip(F);dlFile(slug(b.title)+'.epub',z);toast("EPUB yuklab olinmoqda")}catch(e){toast("EPUB yaratib bo'lmadi")}};
+const shareBook=async b=>{const text=`«${b.title}»${b.meta&&b.meta.author?' — '+b.meta.author:''}\n${(b.tagline||b.annotation||'').slice(0,240)}`;
+ try{const f=new File([htmlBook(b)],slug(b.title)+'.html',{type:'text/html'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:b.title,text});return}}catch(e){if(e&&e.name==='AbortError')return}
+ window.open('https://t.me/share/url?url='+encodeURIComponent(SITE)+'&text='+encodeURIComponent(text),'_blank','noopener');
+ toast("Kitob faylini yuborish uchun HTML yoki EPUB'ni yuklab, Telegram'ga biriktiring")};
+
+/* ---------- lotin <-> kirill ---------- */
+const AP="['ʻʼ‘’`]";
+const L2C={a:'а',b:'б',d:'д',e:'е',f:'ф',g:'г',h:'ҳ',i:'и',j:'ж',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'қ',r:'р',s:'с',t:'т',u:'у',v:'в',x:'х',y:'й',z:'з',c:'с',w:'в'};
+const toCyr=t=>String(t||'').replace(new RegExp(`(o${AP}|g${AP}|sh|ch|yo(?!${AP})|yu|ya|ye|[a-z]|${AP})`,'gi'),(m,_,i,str)=>{
+ const l=m.toLowerCase();let o;
+ if(/^o./.test(l))o='ў';else if(/^g./.test(l))o='ғ';else if(l==='sh')o='ш';else if(l==='ch')o='ч';else if(l==='yo')o='ё';else if(l==='yu')o='ю';else if(l==='ya')o='я';
+ else if(l==='ye')o=(i===0||!/[a-zʻʼ'‘’]/i.test(str[i-1]))?'е':'йе';
+ else if(l==='e')o=(i===0||!/[a-zʻʼ'‘’]/i.test(str[i-1]))?'э':'е';
+ else if(/^['ʻʼ‘’`]$/.test(l))o=/[a-z]/i.test(str[i-1]||'')&&/[a-z]/i.test(str[i+1]||'')?'ъ':m;
+ else o=L2C[l]||m;
+ if(o===m)return m;
+ const up=m[0]!==m[0].toLowerCase(),allUp=up&&(m.length===1?(/[A-Z]/.test(str[i+1]||'')||/[A-Z]/.test(str[i-1]||'')):m===m.toUpperCase()&&/[A-Z]/.test(m[1]||''));
+ return allUp?o.toUpperCase():up?o[0].toUpperCase()+o.slice(1):o});
+const C2L={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'ts',ч:'ch',ш:'sh',щ:'sh',ъ:"'",ы:'i',ь:'',э:'e',ю:'yu',я:'ya',ў:"o'",қ:'q',ғ:"g'",ҳ:'h'};
+const toLat=t=>String(t||'').replace(/[а-яёўқғҳ]/gi,(m,i,str)=>{const l=m.toLowerCase();let o=C2L[l];if(o===undefined)return m;
+ if(l==='е'&&(i===0||!/[а-яёўқғҳ]/i.test(str[i-1])))o='ye';
+ const up=m!==l;if(!up||!o)return o;
+ const nb=str[i+1]||'',pv=str[i-1]||'',allUp=(nb&&nb!==nb.toLowerCase())||(pv&&pv!==pv.toLowerCase()&&/[а-яёўқғҳ]/i.test(pv));
+ return allUp?o.toUpperCase():o[0].toUpperCase()+o.slice(1)});
+const translitBook=b=>{const cyr=!/kirill/.test(b.lang),f=cyr?toCyr:toLat,to=cyr?"O'zbek (kirill)":"O'zbek (lotin)";
+ ask(cyr?"Kirillga o'girasizmi?":"Lotinga o'girasizmi?",`Kitobning ${cyr?'kirill':'lotin'} alifbosidagi yangi nusxasi yaratiladi. Asl kitob o'zgarmaydi.`,async()=>{
+  const n=JSON.parse(JSON.stringify(Store.meta(b)));n.ch={};Object.keys(b.ch||{}).forEach(k=>n.ch[k]=f(b.ch[k]));
+  ['title','subtitle','tagline','annotation','aiDed','world','notes'].forEach(k=>{if(n[k])n[k]=f(n[k])});
+  if(n.epigraph)n.epigraph={text:f(n.epigraph.text),source:f(n.epigraph.source)};
+  n.chars=(n.chars||[]).map(c=>({name:f(c.name),role:f(c.role),desc:f(c.desc)}));
+  n.plan=(n.plan||[]).map(c=>({title:f(c.title),summary:f(c.summary)}));
+  ['author','ded','about'].forEach(k=>{if(n.meta&&n.meta[k]&&n.meta[k]!=='-')n.meta[k]=f(n.meta[k])});
+  n.id=uid();n.lang=to;n.created=n.updated=Date.now();n._loaded=true;
+  await Store.saveBook(n);if(Store.mode==='db')for(const k of Object.keys(n.ch))await Store.saveCh(n,+k);
+  BOOKS.push(n);toast(cyr?"Kirill nusxa tayyor":"Lotin nusxa tayyor");openBook(n.id)},cyr?"Kirillga o'girish":"Lotinga o'girish")};
+
+/* ---------- listening ---------- */
+const SAY={on:false,i:-1,id:null,q:[],k:0};
+const sayVoice=b=>{const v=speechSynthesis.getVoices(),cy=/kirill/.test(b.lang);
+ return v.find(x=>/^uz/i.test(x.lang))||(/Rus/.test(b.lang)||cy?v.find(x=>/^ru/i.test(x.lang)):/Ingliz/.test(b.lang)?v.find(x=>/^en/i.test(x.lang)):v.find(x=>/^tr/i.test(x.lang)))||null};
+const sayStop=quiet=>{SAY.on=false;try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.txt .say').forEach(x=>x.classList.remove('say'));const sy=$('say');if(sy)sy.textContent='🔊 Tinglash'};
+const sayStart=(b,i)=>{if(!('speechSynthesis' in window))return toast("Brauzeringiz ovozli o'qishni qo'llamaydi");
+ const box=$('txt');if(!box)return;const ps=[...box.children].filter(x=>x.innerText.trim());if(!ps.length)return;
+ speechSynthesis.cancel();const v=sayVoice(b);
+ if(/O'zbek/.test(b.lang)&&!(v&&/^uz/i.test(v.lang)))toast("Brauzerda o'zbekcha ovoz topilmadi. Microsoft Edge'da o'zbekcha ovoz bor.");
+ SAY.q=[];ps.forEach((p,pi)=>{const t=p.innerText.replace(/\s+/g,' ').trim();(t.match(/[^.!?…]+[.!?…]*["»”)]*\s*|.+$/g)||[t]).reduce((a,x)=>{if(a.length&&(a[a.length-1].t+x).length<220)a[a.length-1].t+=x;else a.push({t:x,p:pi});return a},[]).forEach(x=>SAY.q.push({t:x.t.trim(),p:pi}))});
+ const sel=window.getSelection(),an=sel&&sel.anchorNode&&box.contains(sel.anchorNode)?ps.findIndex(p=>p.contains(sel.anchorNode)):-1;
+ Object.assign(SAY,{on:true,i,id:b.id,k:Math.max(0,SAY.q.findIndex(x=>x.p===Math.max(0,an)))});
+ const sy=$('say');if(sy)sy.textContent="⏹ To'xtatish";
+ const next=()=>{if(!SAY.on)return;if(SAY.k>=SAY.q.length){sayStop();return}
+  const it=SAY.q[SAY.k],cur=$('txt');if(!cur)return sayStop();const pl=[...cur.children].filter(x=>x.innerText.trim());
+  pl.forEach((p,j)=>p.classList.toggle('say',j===it.p));const pe=pl[it.p];if(pe&&(SAY.k===0||SAY.q[SAY.k-1].p!==it.p))pe.scrollIntoView({block:'center',behavior:'smooth'});
+  const u=new SpeechSynthesisUtterance(it.t);if(v){u.voice=v;u.lang=v.lang}else u.lang=/kirill|Rus/.test(b.lang)?'ru-RU':/Ingliz/.test(b.lang)?'en-US':'uz-UZ';u.rate=.95;
+  u.onend=()=>{SAY.k++;next()};u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled'){SAY.k++;next()}};speechSynthesis.speak(u)};
+ next()};
+if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}
+
+/* ---------- AI helper on selected text ---------- */
+const SELACT=[['rw','Qayta yoz',"Shu bo'lakni mazmunini saqlagan holda yanada jonli, badiiy va o'qishli qilib qayta yoz."],['ex','Kengaytir',"Shu bo'lakni kengaytir: sahna tasviri, detallar, his-tuyg'ular qo'sh. Hajmi taxminan ikki baravar bo'lsin."],['dl',"Dialog qo'sh","Shu bo'lakka mos, tabiiy dialog qo'sh (o'zbek an'anasiga ko'ra tire bilan). Voqealar mazmunini o'zgartirma."],['sh','Qisqartir',"Shu bo'lakni qisqartir: asosiy mazmun va ohangni saqla, hajmi taxminan yarmi bo'lsin."],['fx','Imlo',"Faqat imlo, grammatika va tinish belgilarini tuzat. Uslub va mazmunni o'zgartirma."],['own',"✎ O'z buyrug'im",'']];
+const selbar=document.createElement('div');selbar.className='selbar';selbar.hidden=true;selbar.setAttribute('role','toolbar');selbar.setAttribute('aria-label','Tanlangan matn uchun AI');
+selbar.innerHTML='<b>✦ AI</b>'+SELACT.map(a=>`<button type="button" data-sa="${a[0]}">${a[1]}</button>`).join('');document.body.appendChild(selbar);
+function selHide(){if(!selbar.classList.contains('busy'))selbar.hidden=true}
+const selInfo=()=>{const box=$('txt'),sel=window.getSelection();if(!box||box.isContentEditable||!sel||sel.isCollapsed||!sel.rangeCount)return null;
+ const r=sel.getRangeAt(0);if(!box.contains(r.commonAncestorContainer)&&r.commonAncestorContainer!==box)return null;
+ const kids=[...box.children],idx=kids.map((k,j)=>sel.containsNode(k,true)?j:-1).filter(j=>j>=0);if(!idx.length||!sel.toString().trim())return null;
+ return{r,a:idx[0],z:idx[idx.length-1]}};
+const selShow=()=>{if(VIEW!=='kitob'||RUN||!/^c\d+$/.test(PART))return selHide();const s=selInfo();if(!s)return selHide();
+ selbar._si=s;selbar.hidden=false;const rc=s.r.getBoundingClientRect(),w=selbar.offsetWidth,h=selbar.offsetHeight;
+ let top=rc.top-h-10;if(top<70)top=rc.bottom+10;selbar.style.top=Math.min(innerHeight-h-8,top)+'px';selbar.style.left=Math.max(8,Math.min(innerWidth-w-8,rc.left+rc.width/2-w/2))+'px'};
+let selT=0;document.addEventListener('selectionchange',()=>{clearTimeout(selT);selT=setTimeout(selShow,260)});
+addEventListener('scroll',()=>{if(!selbar.hidden&&!selbar.classList.contains('busy'))selShow()},{passive:true});
+const blockOf=n=>n.tagName==='H3'?'## '+n.innerText.trim():n.classList&&n.classList.contains('sep')?'***':n.innerText.trim();
+selbar.addEventListener('mousedown',e=>e.preventDefault());
+selbar.addEventListener('click',async e=>{const btn=e.target.closest('[data-sa]');if(!btn)return;const b=CUR,i=+PART.slice(1),si=selInfo()||selbar._si;if(!b||!si)return selHide();
+ const act=SELACT.find(a=>a[0]===btn.dataset.sa);
+ const run=async instr=>{const s=await ai();if(!s)return noAI();
+  const blocks=[...$('txt').children].map(blockOf),old=blocks.slice(si.a,si.z+1).join('\n\n'),prev=blocks.slice(Math.max(0,si.a-3),si.a).join('\n\n').slice(-1200),nxt=blocks.slice(si.z+1,si.z+3).join('\n\n').slice(0,600);
+  selbar.classList.add('busy');selbar.hidden=false;toast('AI ishlamoqda…');
+  try{const r=await s(`Sen tajribali adabiy muharrir va yozuvchisan. "${b.title}" kitobining ${i+1}-${unitName(b)}idagi bo'lak bilan ishlaysan.\n\n${brief(b)}\n${b.notes?`Faktlar: ${b.notes}\n`:''}\nVazifa: ${instr}\n\n${prev?`Oldingi matn (faqat kontekst uchun):\n"""${prev}"""\n\n`:''}ISHLANADIGAN BO'LAK:\n"""${old}"""\n\n${nxt?`Keyingi matn (faqat kontekst uchun):\n"""${nxt}"""\n\n`:''}Faqat yangi bo'lak matnini qaytar: izohsiz, sarlavhasiz, qo'shtirnoqsiz. Xatboshilar orasida bitta bo'sh qator. ${UZ(b)}`,{modelTier:b.tier||'default',cache:false});
+   const t=String(r.text||'').replace(/^\s*"""|"""\s*$/g,'').trim();if(!t)throw{code:'empty'};
+   selbar.classList.remove('busy');selbar.hidden=true;
+   ask('AI taklifi',`Tanlangan ${si.z-si.a+1} ta xatboshi quyidagi matn bilan almashtiriladi.`,async()=>{
+    const cur=CUR&&CUR.id===b.id?[...($('txt')||{children:[]}).children].map(blockOf):null;const base=cur&&cur.length===blocks.length?cur:blocks;
+    base.splice(si.a,si.z-si.a+1,...t.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean));b.ch[i]=base.join('\n\n');b.updated=Date.now();
+    await Store.saveCh(b,i);await Store.saveBook(b);renderBook();toast("Almashtirildi")},'Almashtirish',`<div class="aiprev">${prose(t)}</div>`)}
+  catch(x){selbar.classList.remove('busy');selbar.hidden=true;toast(x&&x.code==='empty'?"AI bo'sh javob qaytardi":errTxt(x))}};
+ if(act[0]==='own'){selbar.hidden=true;ask("O'z buyrug'ingiz","Tanlangan qism bilan AI nima qilsin?",()=>{const v=(($('selx')||{}).value||'').trim();if(v)run(v)},'Bajarish',`<textarea id="selx" rows="3" placeholder="Masalan: buni birinchi shaxs tilidan yoz"></textarea>`);return}
+ run(act[2])});
+
+/* ---------- facts from written text ---------- */
+const collectFacts=async b=>{const s=await ai();if(!s)return noAI();const done=b.plan.map((c,i)=>b.ch[i]?`${i+1}. ${c.title}\n${String(b.ch[i]).slice(0,Math.max(1500,Math.floor(60000/b.plan.length)))}`:'').filter(Boolean);
+ if(!done.length)return toast("Hali yozilgan matn yo'q");const btn=$('facts');if(btn){btn.disabled=true;btn.textContent='AI o\'qiyapti…'}
+ try{const r=await s(`Quyidagi badiiy kitob matnini o'qib, davomiylik uchun muhim faktlar ro'yxatini tuz: qahramonlarning ismi, yoshi, tashqi ko'rinishi, qarindoshlik va munosabatlari, joylar, sanalar va voqealar ketma-ketligi (qaysi ${unitName(b)}da nima bo'ldi). Har bir fakt alohida qatorda, "- " bilan boshlansin. Faqat matnda aniq aytilgan narsalarni yoz, o'zingdan qo'shma. 40 qatordan oshmasin.\n\nKitob: ${b.title}\n\n${done.join('\n\n')}`,{modelTier:'quick',cache:false});
+  const t=String(r.text||'').trim();if(!t)throw{code:'empty'};
+  b.notes=(b.notes?b.notes.trim()+'\n\n':'')+t;b.updated=Date.now();await Store.saveBook(b);if(PART==='olam')renderPage();toast("Faktlar qo'shildi")}
+ catch(e){toast(e&&e.code==='empty'?"AI bo'sh javob qaytardi":errTxt(e))}
+ finally{const x=$('facts');if(x){x.disabled=false;x.textContent="✦ Yozilgan matndan faktlarni yig'ish"}}};
+
+/* ---------- install as app ---------- */
+let DEFI=null;const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFI=e;$('pwaBtn').hidden=false});
+addEventListener('appinstalled',()=>{DEFI=null;$('pwaBtn').hidden=true;toast("Ilova o'rnatildi")});
+if(isIOS&&!standalone&&location.protocol==='https:')$('pwaBtn').hidden=false;
+$('pwaBtn').onclick=async()=>{if(DEFI){DEFI.prompt();try{await DEFI.userChoice}catch(e){}DEFI=null;$('pwaBtn').hidden=true;return}
+ toast(isIOS?"Safari'da «Ulashish» tugmasini, so'ng «Bosh ekranga qo'shish»ni bosing":"Brauzer menyusidan «Ilovani o'rnatish»ni tanlang")};
+/* ---------- backup ---------- */
+const dlFile=(name,data,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)};
+const today=()=>new Date().toISOString().slice(0,10);
+const bkInfo=()=>{let t;try{t=+localStorage.getItem('kitob-ustaxona-bk')||0}catch(e){t=0}
+ $('bkInfo').textContent=BOOKS.length?(t?`Oxirgi zaxira: ${new Date(t).toLocaleDateString('uz-UZ')}. `:"Hali zaxira olinmagan. ")+"Kitoblar faqat shu brauzerda saqlanadi: boshqa qurilmaga o'tkazish yoki yo'qotmaslik uchun zaxira faylini yuklab oling.":"Boshqa qurilmada zaxira olgan bo'lsangiz, uni shu yerdan tiklang.";
+ $('bkSave').disabled=!BOOKS.length};
+$('bkSave').onclick=async()=>{if(!BOOKS.length)return;const books=[];
+ for(const b of BOOKS){if(!b._loaded){try{b.ch={...(b.ch||{}),...await Store.chapters(b)}}catch(e){}b._loaded=true}const{_art,_loaded,...m}=b;books.push(JSON.parse(JSON.stringify(m)))}
+ dlFile(`kitoblar-zaxira-${today()}.json`,JSON.stringify({app:'kitob-ustaxonasi',v:1,date:new Date().toISOString(),books}),'application/json');
+ try{localStorage.setItem('kitob-ustaxona-bk',Date.now())}catch(e){}bkInfo();toast(`${books.length} ta kitob zaxiraga yozildi`)};
+$('bkLoad').onclick=()=>$('bkFile').click();
+$('bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ let d;try{d=JSON.parse(await f.text())}catch(x){return toast("Fayl o'qilmadi: bu zaxira fayli emas")}
+ const list=Array.isArray(d)?d:d&&Array.isArray(d.books)?d.books:null;if(!list)return toast("Fayl ichida kitoblar topilmadi");
+ let add=0,upd=0,skip=0;
+ for(const r of list){if(!r||!r.id||!r.genre||!Array.isArray(r.plan)){skip++;continue}
+  const ex=BOOKS.find(x=>x.id===r.id);if(ex&&(ex.updated||0)>=(r.updated||0)){skip++;continue}
+  const rec={...r,ch:r.ch||{},chDone:r.chDone||{},cp:r.cp||{},meta:r.meta||{},set:r.set||{}};await Store.importBook(rec);
+  const nb={...rec,_loaded:true};if(ex){BOOKS[BOOKS.indexOf(ex)]=nb;upd++}else{BOOKS.push(nb);add++}}
+ renderShelf();updateNav&&updateNav();toast(`Tiklandi: ${add} ta yangi, ${upd} ta yangilangan${skip?`, ${skip} tasi o'tkazib yuborildi`:''}`)};
 /* ---------- AI settings UI ---------- */
 let aiPick='claude';
 const aiDot=()=>{const c=aiCfg();$('aidot').className=c||(window.claude&&claude.use)?'on':'';$('aib').title=c?'AI: '+PROV[c.prov].n+' ulangan':'AI sozlamalari'};
