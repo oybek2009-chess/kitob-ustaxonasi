@@ -4,34 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kitob yozish</title>
-<meta name="claude:search" content="AI yordamida kitob yaratish ustaxonasi: kutubxona, 15 ta badiiy janr va har biri uchun batafsil sozlamalar. Siz faqat g'oyani yozasiz, AI reja, boblar, muqova, titul va mualliflik huquqi sahifasini tayyorlaydi. Qora fonda yorqin rangli janr kartalari va kitob muqovalari. AI book generator, novel writer.">
+<meta name="claude:search" content="AI yordamida kitob yaratish ustaxonasi: kutubxona, 30 ta badiiy janr va har biri uchun batafsil sozlamalar. Siz faqat g'oyani yozasiz, AI reja, boblar, muqova, titul va mualliflik huquqi sahifasini tayyorlaydi. Qora fonda yorqin rangli janr kartalari va kitob muqovalari. AI book generator, novel writer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b0b0c;--p1:#161618;--p2:#202024;--ink:#f6f3ec;--mute:#a7a39b;--line:#2e2e33;--acc:#ff3d2e;--paper:#ffffff;--pink:#1b1b1e}
+:root{--fd:Fraunces,serif;--fu:Manrope,system-ui,sans-serif;--acci:#fff;color-scheme:dark;--bg:#0b0b0c;--p1:#161618;--p2:#202024;--ink:#f6f3ec;--mute:#a7a39b;--line:#2e2e33;--acc:#ff3d2e;--paper:#ffffff;--pink:#1b1b1e}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fu);overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 20px;background:var(--p2);font-weight:700}
 button:hover{filter:brightness(1.15)}
 button:disabled{opacity:.4;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.hot{background:var(--acc);color:#fff}
+.hot{background:var(--acc);color:var(--acci)}
 .ghost{background:transparent;border:2px solid var(--line)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 [hidden]{display:none!important}
 /* header */
 .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-header{position:sticky;top:0;z-index:30;background:#0b0b0cf0;backdrop-filter:blur(12px)}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px)}
 .hrow{display:flex;align-items:center;gap:10px;height:68px}
 .logo{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;color:var(--ink)}
 .mark{display:flex;align-items:flex-end;gap:3px;height:30px}
 .mark i{display:block;width:8px;border-radius:2px 2px 1px 1px;background:var(--ink);transition:height .25s}
 .mark i:nth-child(1){height:22px;background:var(--acc)}.mark i:nth-child(2){height:30px}.mark i:nth-child(3){height:18px;transform:rotate(14deg);transform-origin:bottom left;background:#ffd23f}
 .logo:hover .mark i:nth-child(1){height:30px}.logo:hover .mark i:nth-child(2){height:20px}
-.wm{font:900 23px/1 Fraunces,serif;letter-spacing:-.02em}
+.wm{font:900 23px/1 var(--fd);letter-spacing:-.02em}
 .wm em{color:var(--acc);font-weight:400}
 nav{display:flex;gap:2px;position:relative;background:var(--p1);border-radius:999px;padding:4px}
 nav a{position:relative;z-index:1;display:flex;align-items:center;gap:8px;color:var(--mute);text-decoration:none;font-weight:700;font-size:15px;padding:0 16px;height:42px;border-radius:999px;white-space:nowrap;transition:color .2s}
@@ -39,15 +39,15 @@ nav a.on{color:var(--bg)}
 nav a:hover:not(.on){color:var(--ink)}
 nav .ink{position:absolute;z-index:0;top:4px;height:42px;border-radius:999px;background:var(--ink);transition:left .3s cubic-bezier(.3,1.4,.5,1),width .3s cubic-bezier(.3,1.4,.5,1);opacity:0}
 .cnt{font-size:12px;font-weight:800;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--p2);color:var(--ink);display:inline-grid;place-items:center}
-nav a.on .cnt{background:var(--acc);color:#fff}
+nav a.on .cnt{background:var(--acc);color:var(--acci)}
 #navBookT{max-width:150px;overflow:hidden;text-overflow:ellipsis}
 .ring{width:22px;height:22px;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p,0)*1%),var(--p2) 0);display:inline-block;-webkit-mask:radial-gradient(circle,#0000 6px,#000 7px);mask:radial-gradient(circle,#0000 6px,#000 7px)}
-.cta{background:var(--acc);color:#fff;height:46px;padding:0 20px;white-space:nowrap}
+.cta{background:var(--acc);color:var(--acci);height:46px;padding:0 20px;white-space:nowrap}
 .mbtn{display:flex;align-items:center;gap:8px;height:46px;background:var(--ink);color:var(--bg)}
 .ticker{height:30px;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
 #tick{display:flex;width:max-content;animation:tk 60s linear infinite;height:100%;align-items:center}
 .ticker:hover #tick{animation-play-state:paused}
-#tick a{display:flex;align-items:center;gap:8px;padding:0 18px;font:700 13px/1 Manrope,sans-serif;color:var(--mute);text-decoration:none;white-space:nowrap;height:100%}
+#tick a{display:flex;align-items:center;gap:8px;padding:0 18px;font:700 13px/1 var(--fu);color:var(--mute);text-decoration:none;white-space:nowrap;height:100%}
 #tick a:hover{color:var(--ink)}
 #tick i{width:9px;height:9px;border-radius:50%;background:var(--c)}
 @keyframes tk{to{transform:translateX(-50%)}}
@@ -56,22 +56,22 @@ nav a.on .cnt{background:var(--acc);color:#fff}
 @keyframes mIn{from{opacity:0;transform:translateY(-14px)}}
 .mg{padding-top:18px;padding-bottom:30px;min-height:100%;display:flex;flex-direction:column}
 .mtop{display:flex;justify-content:space-between;align-items:center;height:50px;margin-bottom:18px}
-.mt{font:800 13px Manrope;color:var(--mute);letter-spacing:.06em}
-.mclose{width:52px;height:52px;padding:0;display:grid;place-items:center;background:var(--acc);color:#fff}
+.mt{font:800 13px var(--fu);color:var(--mute);letter-spacing:.06em}
+.mclose{width:52px;height:52px;padding:0;display:grid;place-items:center;background:var(--acc);color:var(--acci)}
 .mclose .ic{width:22px;height:22px}
 .mgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:28px;flex:1}
-.mcol h4{font:800 13px Manrope;color:var(--mute);margin:0 0 12px;letter-spacing:.04em}
-.mlink{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font:900 clamp(34px,5vw,64px)/1.05 Fraunces,serif;letter-spacing:-.03em;transition:color .2s,padding .2s}
+.mcol h4{font:800 13px var(--fu);color:var(--mute);margin:0 0 12px;letter-spacing:.04em}
+.mlink{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font:900 clamp(34px,5vw,64px)/1.05 var(--fd);letter-spacing:-.03em;transition:color .2s,padding .2s}
 .mlink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:.08em}
 .mlink .ic{width:40px;height:40px;stroke-width:1.6;opacity:0;transform:translateX(-12px);transition:.2s}
 .mlink:hover,.mlink.on{color:var(--acc);padding-left:14px}
 .mlink:hover .ic,.mlink.on .ic{opacity:1;transform:none}
 .mstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
 .mstats div{background:var(--p1);border-radius:16px;padding:14px 16px}
-.mstats b{display:block;font:900 34px/1 Fraunces,serif}
+.mstats b{display:block;font:900 34px/1 var(--fd)}
 .mstats span{font-size:13px;color:var(--mute)}
 .mcont{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:center;background:var(--p1);border-radius:18px;padding:14px;text-align:left;font-weight:400;min-height:0;width:100%}
-.mcont b{font:700 19px/1.2 Fraunces,serif;display:block;margin-bottom:4px}
+.mcont b{font:700 19px/1.2 var(--fd);display:block;margin-bottom:4px}
 .mcont .bar{width:100%;margin:10px 0 6px}
 .mcont .go2{display:inline-flex;align-items:center;gap:6px;color:var(--acc);font-weight:800;font-size:14px}
 .mrec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -90,7 +90,7 @@ nav a.on .cnt{background:var(--acc);color:#fff}
 .steps b{color:var(--ink)}
 .mfoot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:30px;padding-top:20px}
 .keys{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute)}
-kbd{font:800 12px Manrope;background:var(--p2);color:var(--ink);border-radius:6px;padding:3px 7px;margin-right:6px;border-bottom:2px solid #000}
+kbd{font:800 12px var(--fu);background:var(--p2);color:var(--ink);border-radius:6px;padding:3px 7px;margin-right:6px;border-bottom:2px solid #000}
 body.lock{overflow:hidden}
 @media(max-width:1100px){nav a .cnt{display:none}nav a{padding:0 12px}}
 @media(max-width:980px){nav{display:none}.mgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mbig{grid-column:1/-1}}
@@ -98,7 +98,7 @@ body.lock{overflow:hidden}
 @media(max-width:400px){.cta{display:none}}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding:56px 0 40px}
-.hero h1{font:900 clamp(44px,7vw,92px)/.95 Fraunces,serif;letter-spacing:-.035em;margin:0 0 24px}
+.hero h1{font:900 clamp(44px,7vw,92px)/.95 var(--fd);letter-spacing:-.035em;margin:0 0 24px}
 .hero h1 em{color:var(--acc);font-weight:400}
 .hero p{font-size:19px;color:var(--mute);max-width:520px;margin:0 0 28px}
 .hero .row{display:flex;gap:12px;flex-wrap:wrap}
@@ -111,26 +111,26 @@ body.lock{overflow:hidden}
 .tiny{font-size:13px;color:var(--mute)}
 /* shelf */
 .sec{padding:40px 0 64px}.wrap.sec{padding:40px 20px 64px}
-.sec h2{font:700 clamp(30px,4vw,44px)/1.05 Fraunces,serif;margin:0 0 8px;letter-spacing:-.02em}
+.sec h2{font:700 clamp(30px,4vw,44px)/1.05 var(--fd);margin:0 0 8px;letter-spacing:-.02em}
 .sec .lead{color:var(--mute);margin:0 0 28px}
 /* library */
 .lib{padding:56px 0 80px;background:linear-gradient(var(--bg),var(--bg) 0) ,var(--bg);border-top:1px solid var(--line);position:relative}
 .lhead{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
-.lt{font:900 clamp(40px,6vw,76px)/.95 Fraunces,serif;letter-spacing:-.035em;margin:0 0 10px}
+.lt{font:900 clamp(40px,6vw,76px)/.95 var(--fd);letter-spacing:-.035em;margin:0 0 10px}
 .lt em{font-weight:400;color:var(--acc)}
 .lhead .lead{margin:0}
 .lstats{display:flex;gap:0;background:var(--p1);border-radius:20px;overflow:hidden}
 .lstats div{padding:14px 22px;border-right:1px solid var(--line);min-width:110px}
 .lstats div:last-child{border:0}
-.lstats b{display:block;font:900 34px/1 Fraunces,serif}
+.lstats b{display:block;font:900 34px/1 var(--fd)}
 .lstats b.a{color:var(--acc)}
 .lstats span{font-size:13px;color:var(--mute)}
 /* featured */
 .feat{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:center;background:var(--fb);color:var(--ff);border-radius:28px;padding:28px;margin-bottom:28px;position:relative;overflow:hidden}
-.feat::before{content:attr(data-l);position:absolute;right:-20px;bottom:-90px;font:900 340px/1 Fraunces,serif;opacity:.12;pointer-events:none}
+.feat::before{content:attr(data-l);position:absolute;right:-20px;bottom:-90px;font:900 340px/1 var(--fd);opacity:.12;pointer-events:none}
 .feat .cv{box-shadow:0 24px 50px -20px #000a;transform:rotate(-3deg)}
-.feat .k{font:800 13px Manrope;letter-spacing:.06em;opacity:.75}
-.feat h3{font:900 clamp(30px,4vw,52px)/1 Fraunces,serif;margin:8px 0 12px;letter-spacing:-.02em}
+.feat .k{font:800 13px var(--fu);letter-spacing:.06em;opacity:.75}
+.feat h3{font:900 clamp(30px,4vw,52px)/1 var(--fd);margin:8px 0 12px;letter-spacing:-.02em}
 .feat p{margin:0 0 18px;max-width:620px;opacity:.85;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .feat .pb{height:10px;border-radius:9px;background:#0003;max-width:420px;overflow:hidden}
 .feat .pb i{display:block;height:100%;background:var(--ff)}
@@ -161,19 +161,19 @@ body.lock{overflow:hidden}
 .spn{position:relative;flex:none;width:var(--w);height:var(--h);background:var(--sb);color:var(--sf);border-radius:3px 3px 1px 1px;padding:12px 0 14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:0;font-weight:400;box-shadow:inset 3px 0 0 #ffffff22,inset -4px 0 0 #00000033,0 -2px 0 #0002;transition:transform .25s cubic-bezier(.3,1.5,.5,1);transform-origin:bottom}
 .spn:hover,.spn:focus-visible{transform:translateY(-18px) rotate(-1.5deg);filter:none;z-index:2}
 .spn .gl{width:26px;height:26px;border-radius:50%;background:var(--sa);color:var(--sb);display:grid;place-items:center;font:900 13px/1 Fraunces;flex:none}
-.spn .st{writing-mode:vertical-rl;transform:rotate(180deg);font:800 15px/1.1 Fraunces,serif;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-height:calc(100% - 80px);flex:1;text-align:start;padding:8px 0}
-.spn .sa{writing-mode:vertical-rl;transform:rotate(180deg);font:700 10px Manrope;opacity:.75;white-space:nowrap;overflow:hidden;max-height:70px}
+.spn .st{writing-mode:vertical-rl;transform:rotate(180deg);font:800 15px/1.1 var(--fd);letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-height:calc(100% - 80px);flex:1;text-align:start;padding:8px 0}
+.spn .sa{writing-mode:vertical-rl;transform:rotate(180deg);font:700 10px var(--fu);opacity:.75;white-space:nowrap;overflow:hidden;max-height:70px}
 .spn .bands{position:absolute;left:0;right:0;top:46px;height:6px;border-top:2px solid var(--sa);border-bottom:2px solid var(--sa);opacity:.7}
 .spn .pr{position:absolute;left:4px;right:4px;bottom:4px;height:4px;border-radius:4px;background:#0004;overflow:hidden}
 .spn .pr i{display:block;height:100%;background:var(--sa)}
-.spn .tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(6px);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;width:220px;text-align:left;font:13px/1.4 Manrope;opacity:0;pointer-events:none;transition:.2s;z-index:5}
-.spn .tip b{display:block;font:700 15px/1.2 Fraunces,serif;margin-bottom:2px}
+.spn .tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(6px);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;width:220px;text-align:left;font:13px/1.4 var(--fu);opacity:0;pointer-events:none;transition:.2s;z-index:5}
+.spn .tip b{display:block;font:700 15px/1.2 var(--fd);margin-bottom:2px}
 .spn:hover .tip,.spn:focus-visible .tip{opacity:1;transform:translateX(-50%)}
 .spn.lean{transform:rotate(6deg);transform-origin:bottom left;margin-left:8px}
 .spn.lean:hover{transform:translateY(-18px) rotate(3deg)}
 .spn.add{background:transparent;border:2px dashed #ffffff40;color:var(--mute);box-shadow:none;justify-content:center;gap:10px}
-.spn.add b{font:300 34px/1 Manrope}
-.spn.add .st{flex:none;font:700 13px Manrope}
+.spn.add b{font:300 34px/1 var(--fu)}
+.spn.add .st{flex:none;font:700 13px var(--fu)}
 .spn.add:hover{border-color:var(--acc);color:var(--ink)}
 .bookend{flex:none;width:46px;height:120px;background:var(--acc);border-radius:6px 6px 0 0;margin-left:auto;clip-path:polygon(0 0,100% 30%,100% 100%,0 100%)}
 /* cover grid */
@@ -181,15 +181,15 @@ body.lock{overflow:hidden}
 .bk{position:relative;background:none;padding:0;border-radius:0;text-align:left;min-height:0;font-weight:400}
 .bk .cv{box-shadow:0 18px 40px -18px #000;transition:transform .25s}
 .bk:hover .cv{transform:translateY(-8px) rotate(-1deg)}
-.bk h3{font:700 18px/1.2 Fraunces,serif;margin:8px 0 4px}
+.bk h3{font:700 18px/1.2 var(--fd);margin:8px 0 4px}
 .bk .m{font-size:13px;color:var(--mute)}
 .bk .pb{height:4px;background:var(--p2);border-radius:4px;margin-top:8px;overflow:hidden}
 .bk .pb i{display:block;height:100%;background:var(--c)}
-.badge{display:inline-block;margin-top:14px;font:800 11px Manrope;padding:5px 10px;border-radius:999px;background:var(--p2);color:var(--ink)}
-.badge.t{background:#3ddc84;color:#06240f}.badge.y{background:var(--acc);color:#fff}
+.badge{display:inline-block;margin-top:14px;font:800 11px var(--fu);padding:5px 10px;border-radius:999px;background:var(--p2);color:var(--ink)}
+.badge.t{background:#3ddc84;color:#06240f}.badge.y{background:var(--acc);color:var(--acci)}
 /* empty */
 .lempty{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;background:var(--p1);border-radius:28px;padding:36px}
-.lempty h3{font:900 clamp(28px,4vw,44px)/1.05 Fraunces,serif;margin:0 0 12px}
+.lempty h3{font:900 clamp(28px,4vw,44px)/1.05 var(--fd);margin:0 0 12px}
 .lempty p{color:var(--mute);margin:0 0 20px}
 .lempty .srow{min-height:220px;background:none}
 .ghost-sp{flex:none;width:44px;border:2px dashed #ffffff30;border-radius:3px}
@@ -199,9 +199,9 @@ body.lock{overflow:hidden}
 .cv{position:relative;aspect-ratio:2/3;overflow:hidden;background:var(--bg2,#222);color:var(--fg,#fff);container-type:inline-size;border-radius:3px 8px 8px 3px}
 .cv::after{content:"";position:absolute;inset:0 auto 0 0;width:4%;background:linear-gradient(90deg,#0005,#0000)}
 .cv img,.cv svg.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cv .cT{position:absolute;left:8%;right:8%;top:9%;font:900 11cqw/1 Fraunces,serif;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
-.cv .cS{display:block;font:italic 400 4.6cqw/1.2 Fraunces,serif;margin-top:4cqw;letter-spacing:0}
-.cv .cA{position:absolute;left:8%;right:8%;bottom:7%;font:800 4.4cqw/1.2 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.cv .cT{position:absolute;left:8%;right:8%;top:9%;font:900 11cqw/1 var(--fd);letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+.cv .cS{display:block;font:italic 400 4.6cqw/1.2 var(--fd);margin-top:4cqw;letter-spacing:0}
+.cv .cA{position:absolute;left:8%;right:8%;bottom:7%;font:800 4.4cqw/1.2 var(--fu);letter-spacing:.06em;text-transform:uppercase}
 .cv .cA b{display:block;width:12cqw;height:1.2cqw;background:var(--ac,#ff3d2e);margin-bottom:3cqw}
 .cv.s-minimal img,.cv.s-minimal svg.art{opacity:.45}
 .cv.s-minimal .cT{top:auto;bottom:22%;font-size:13cqw}
@@ -217,27 +217,27 @@ body.lock{overflow:hidden}
 /* create */
 .nw{padding-top:34px}
 .nhead{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:26px}
-.kick{display:inline-block;font:800 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
-.nt{font:900 clamp(44px,7vw,96px)/.92 Fraunces,serif;letter-spacing:-.04em;margin:0 0 14px}
+.kick{display:inline-block;font:800 12px var(--fu);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+.nt{font:900 clamp(44px,7vw,96px)/.92 var(--fd);letter-spacing:-.04em;margin:0 0 14px}
 .nt em{font-style:italic;font-weight:400;color:var(--acc)}
 .nhead .lead{max-width:540px;margin:0}
 .nsteps{list-style:none;margin:0;padding:6px;display:flex;gap:4px;background:var(--p1);border-radius:999px;flex-wrap:wrap}
-.nsteps li{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:999px;font:700 14px Manrope,sans-serif;color:var(--mute);transition:background .3s,color .3s}
+.nsteps li{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:999px;font:700 14px var(--fu);color:var(--mute);transition:background .3s,color .3s}
 .nsteps i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--p2);font-size:12px}
 .nsteps li.ok{color:var(--ink)}.nsteps li.ok i{background:#3ddc84;color:#06240f}
-.nsteps li.now{background:var(--ink);color:var(--bg)}.nsteps li.now i{background:var(--acc);color:#fff}
+.nsteps li.now{background:var(--ink);color:var(--bg)}.nsteps li.now i{background:var(--acc);color:var(--acci)}
 .kinds{display:inline-flex;margin-bottom:18px;flex-wrap:wrap}
 .kinds small{opacity:.6;margin-left:4px}
 .genres{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
 .gc{position:relative;overflow:hidden;text-align:left;border-radius:20px;padding:16px 18px 16px;min-height:262px;background:var(--g);color:var(--gi,#111);display:flex;flex-direction:column;font-weight:400;border:0;isolation:isolate;transition:transform .35s cubic-bezier(.2,.9,.3,1.3),opacity .3s,box-shadow .3s}
 .gc::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,color-mix(in srgb,var(--gi) 7%,transparent) 22px 23px);z-index:-1}
 .gc .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.gc .no{font:800 12px Manrope,sans-serif;letter-spacing:.1em;opacity:.75}
-.gc .kd{font:800 11px Manrope,sans-serif;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--gi) 14%,transparent);letter-spacing:.04em}
-.gc .L{position:absolute;right:-12px;bottom:50px;font:900 170px/1 Fraunces,serif;opacity:.16;transition:transform .5s;z-index:-1;pointer-events:none}
-.gc b{font:900 23px/1.05 Fraunces,serif;display:block;margin:auto 0 8px;letter-spacing:-.01em}
+.gc .no{font:800 12px var(--fu);letter-spacing:.1em;opacity:.75}
+.gc .kd{font:800 11px var(--fu);padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--gi) 14%,transparent);letter-spacing:.04em}
+.gc .L{position:absolute;right:-12px;bottom:50px;font:900 170px/1 var(--fd);opacity:.16;transition:transform .5s;z-index:-1;pointer-events:none}
+.gc b{font:900 23px/1.05 var(--fd);display:block;margin:auto 0 8px;letter-spacing:-.01em}
 .gc .d{font-size:13.5px;line-height:1.4;opacity:.85}
-.gc .op{margin-top:12px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--gi) 25%,transparent);font:700 12px Manrope,sans-serif;display:flex;justify-content:space-between;opacity:.85}
+.gc .op{margin-top:12px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--gi) 25%,transparent);font:700 12px var(--fu);display:flex;justify-content:space-between;opacity:.85}
 .gc:hover{transform:translateY(-6px) rotate(-1.2deg);box-shadow:0 22px 40px -22px var(--g)}
 .gc:hover .L{transform:scale(1.15) rotate(8deg)}
 .genres.has .gc:not(.on){opacity:.42}
@@ -246,9 +246,9 @@ body.lock{overflow:hidden}
 .gc.on .no::after{content:" · tanlandi"}
 .form{margin-top:40px;border-radius:28px;background:var(--p1);overflow:clip;scroll-margin-top:110px}
 .fhead{position:relative;overflow:hidden;isolation:isolate;background:var(--g);color:var(--gi);padding:30px;display:flex;gap:20px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
-.fhead .L{position:absolute;right:3%;top:-70px;font:900 300px/1 Fraunces,serif;opacity:.15;z-index:-1;pointer-events:none}
-.fhead small{font:800 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-.fhead h3{font:900 clamp(36px,5.5vw,68px)/.95 Fraunces,serif;margin:6px 0 10px;letter-spacing:-.03em}
+.fhead .L{position:absolute;right:3%;top:-70px;font:900 300px/1 var(--fd);opacity:.15;z-index:-1;pointer-events:none}
+.fhead small{font:800 12px var(--fu);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.fhead h3{font:900 clamp(36px,5.5vw,68px)/.95 var(--fd);margin:6px 0 10px;letter-spacing:-.03em}
 .fhead p{margin:0;opacity:.85;max-width:560px}
 .fhead button{background:var(--gi);color:var(--g);min-height:42px;font-size:14px}
 .fwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px}
@@ -257,37 +257,38 @@ body.lock{overflow:hidden}
 .fprev .in{position:sticky;top:120px}
 .fprev .cv{box-shadow:0 30px 60px -24px #000;transform:rotate(-2deg);transition:transform .4s}
 .fprev .cv:hover{transform:rotate(0) scale(1.02)}
-.pvk{font:800 11px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.pvk{font:800 11px var(--fu);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
 .pvm{margin-top:24px;display:grid;gap:14px}
-.pvm .big{font:900 32px/1 Fraunces,serif}
-.pvm .big small{font:600 13px/1.4 Manrope,sans-serif;color:var(--mute);display:block;margin-top:6px}
+.pvm .big{font:900 32px/1 var(--fd)}
+.pvm .big small{font:600 13px/1.4 var(--fu);color:var(--mute);display:block;margin-top:6px}
 .meter{height:6px;background:var(--p2);border-radius:9px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--g);transition:width .3s}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font:700 11.5px Manrope,sans-serif;padding:4px 9px;border-radius:999px;background:var(--p2);color:var(--ink)}
+.tags span{font:700 11.5px var(--fu);padding:4px 9px;border-radius:999px;background:var(--p2);color:var(--ink)}
 .blk{display:grid;gap:16px;min-width:0}
-.bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font:700 24px/1.2 Fraunces,serif;margin:0}
-.bh i{font:800 13px Manrope,sans-serif;font-style:normal;color:var(--g);letter-spacing:.08em;padding:3px 8px;border:1.5px solid var(--g);border-radius:999px}
-.bh small{font:400 14px Manrope,sans-serif;color:var(--mute)}
+.bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font:700 24px/1.2 var(--fd);margin:0}
+.bh i{font:800 13px var(--fu);font-style:normal;color:var(--g);letter-spacing:.08em;padding:3px 8px;border:1.5px solid var(--g);border-radius:999px}
+.bh small{font:400 14px var(--fu);color:var(--mute)}
 .bh label{cursor:text}
 textarea,input[type=text],input[type=number],select{width:100%;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;min-height:48px}
 textarea{resize:vertical;line-height:1.5}
 .ta{position:relative}
 .prompt textarea{min-height:170px;font:400 21px/1.5 Literata,Georgia,serif;border:2px solid var(--g);padding:18px 20px 38px;border-radius:16px;box-shadow:8px 8px 0 var(--g);transition:box-shadow .15s,transform .15s}
+.prompt textarea.need{border-color:#ff8a7f;box-shadow:8px 8px 0 #ff8a7f}
 .prompt textarea:focus{outline:none;box-shadow:3px 3px 0 var(--g);transform:translate(4px,4px)}
-.prc{position:absolute;right:16px;bottom:12px;font:700 12px Manrope,sans-serif;color:var(--mute);pointer-events:none}
+.prc{position:absolute;right:16px;bottom:12px;font:700 12px var(--fu);color:var(--mute);pointer-events:none}
 .chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
 .chips button{min-height:36px;font-size:14px;font-weight:700;padding:0 14px;background:var(--p2)}
 .hint{font-size:13.5px;color:var(--mute)}
 .cgs{display:grid;gap:18px}
-.cg .cl{display:block;font:700 13px Manrope,sans-serif;color:var(--mute);margin-bottom:8px}
+.cg .cl{display:block;font:700 13px var(--fu);color:var(--mute);margin-bottom:8px}
 .cgo{display:flex;flex-wrap:wrap;gap:6px}
-.cgo button{min-height:36px;padding:0 13px;font:600 13.5px Manrope,sans-serif;background:var(--p2);color:var(--ink);border-radius:999px;border:1.5px solid transparent;transition:background .15s,border-color .15s}
+.cgo button{min-height:36px;padding:0 13px;font:600 13.5px var(--fu);background:var(--p2);color:var(--ink);border-radius:999px;border:1.5px solid transparent;transition:background .15s,border-color .15s}
 .cgo button:hover{border-color:var(--g)}
 .cgo button.on{background:var(--g);color:var(--gi);font-weight:800}
 .cgo button.ai.on{background:transparent;border:1.5px dashed var(--mute);color:var(--mute);font-weight:700}
 .rng{align-content:start}
-.rng .rv{font:900 40px/1 Fraunces,serif;color:var(--ink)}
+.rng .rv{font:900 40px/1 var(--fd);color:var(--ink)}
 input[type=range]{accent-color:var(--g);width:100%;min-height:28px}
 fieldset{border:0;padding:0;margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
@@ -296,17 +297,17 @@ fieldset{border:0;padding:0;margin:0}
 .chk{display:flex!important;align-items:center;gap:10px;color:var(--ink)!important}
 .chk input{width:22px;height:22px;accent-color:var(--acc)}
 details{border-top:1px solid var(--line);padding-top:22px}
-summary{cursor:pointer;font:700 22px/1.2 Fraunces,serif;list-style:none;display:flex;justify-content:space-between}
+summary{cursor:pointer;font:700 22px/1.2 var(--fd);list-style:none;display:flex;justify-content:space-between}
 summary::after{content:"+";color:var(--g,var(--acc));font-size:28px;line-height:.8}
 details[open] summary::after{content:"–"}
 details>.grid,details>.cgs{margin-top:18px}
-.go{position:sticky;bottom:0;z-index:6;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 30px;background:var(--ink);color:var(--bg)}
+.go{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:20px 30px;background:var(--p2);border-top:1px solid var(--line)}
 .go button{min-height:58px;font-size:18px;padding:0 34px}
 .msg{color:var(--mute);font-size:14px}
-.go .msg{color:#45433f;flex:1;min-width:220px}
-.msg.err{color:#ff8a7f}.go .msg.err{color:#c0170b;font-weight:700}
+.go .msg{color:var(--mute);flex:1;min-width:220px}
+.msg.err{color:#ff8a7f}.go .msg.err{color:#ff8a7f;font-weight:700}
 @media(max-width:900px){.fwrap{grid-template-columns:minmax(0,1fr)}.fprev{border-left:0;border-bottom:1px solid var(--line);order:-1;padding:20px}.fprev .in{position:static;display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center}.fprev .pvk{grid-column:1/-1;margin:0}.pvm{margin-top:0}.pvm .big{font-size:24px}.pvm .tags{display:none}}
-@media(max-width:600px){.go .msg:not(.err){display:none}.go button{width:100%}.nsteps li{padding-right:10px;font-size:13px}}
+@media(max-width:600px){.go .msg{font-size:13px}.go button{width:100%}.nsteps li{padding-right:10px;font-size:13px}}
 /* reader */
 .rd{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100dvh - 100px)}
 .rd.focus{grid-template-columns:minmax(0,1fr)}.rd.focus .rside{display:none}
@@ -314,12 +315,12 @@ details>.grid,details>.cgs{margin-top:18px}
 .rsh{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:end;padding:4px 6px 20px}
 .rsh .mini{width:96px;transform:rotate(-3deg);box-shadow:0 18px 30px -14px #000;transition:transform .3s}
 .rsh .mini:hover{transform:rotate(0) scale(1.04)}
-.rsh h4{font:900 19px/1.1 Fraunces,serif;margin:0 0 4px;overflow-wrap:anywhere}
+.rsh h4{font:900 19px/1.1 var(--fd);margin:0 0 4px;overflow-wrap:anywhere}
 .rsh .m{font-size:12.5px;color:var(--mute);margin:0}
 .pring{--p:0;position:relative;width:74px;height:74px;border-radius:50%;background:conic-gradient(var(--sa) calc(var(--p)*1%),#ffffff1c 0);display:grid;place-items:center;margin-top:12px}
 .pring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--p1)}
-.pring b{position:relative;font:900 19px/1 Fraunces,serif;text-align:center}
-.pring b small{display:block;font:700 9.5px Manrope,sans-serif;color:var(--mute);margin-top:3px}
+.pring b{position:relative;font:900 19px/1 var(--fd);text-align:center}
+.pring b small{display:block;font:700 9.5px var(--fu);color:var(--mute);margin-top:3px}
 .parts{list-style:none;margin:0;padding:0}
 .parts button{width:100%;text-align:left;border-radius:10px;background:transparent;font-weight:600;font-size:14.5px;padding:7px 10px;min-height:40px;display:flex;gap:10px;align-items:center;color:var(--ink)}
 .parts button:hover{background:#ffffff0d}
@@ -327,19 +328,19 @@ details>.grid,details>.cgs{margin-top:18px}
 .parts button>span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .parts .k{font-size:11.5px;color:var(--mute);margin-left:auto;font-weight:700;flex:none}
 .parts button.on .k{color:#666}
-.parts .pn{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 11px Manrope,sans-serif;background:var(--p2);color:var(--mute)}
-.parts .pn.ok{background:var(--sa);color:#111}.parts .pn.w{background:var(--acc);color:#fff;animation:bl 1s infinite}
+.parts .pn{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 11px var(--fu);background:var(--p2);color:var(--mute)}
+.parts .pn.ok{background:var(--sa);color:#111}.parts .pn.w{background:var(--acc);color:var(--acci);animation:bl 1s infinite}
 .parts button.on .pn{box-shadow:0 0 0 2px var(--bg)}
 .parts .ic2{flex:none;width:24px;text-align:center;color:var(--mute);font-size:13px}
 @keyframes bl{50%{opacity:.35}}
-.parts .grp{font:800 10.5px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:16px 10px 6px}
+.parts .grp{font:800 10.5px var(--fu);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:16px 10px 6px}
 .rmain{display:flex;flex-direction:column;min-width:0}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--line);position:sticky;top:100px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);z-index:5}
 .tools .sp{flex:1}
 .tools button{min-height:40px;padding:0 15px;font-size:14px}
 .tools .done{color:#3ddc84;font-weight:800}
-.bpg{display:grid;gap:5px;font:600 12.5px Manrope,sans-serif;color:var(--mute)}
-.bpg b{color:var(--ink);font:900 17px Fraunces,serif}
+.bpg{display:grid;gap:5px;font:600 12.5px var(--fu);color:var(--mute)}
+.bpg b{color:var(--ink);font:900 17px var(--fd)}
 .bar{height:6px;background:var(--p2);border-radius:9px;overflow:hidden;width:160px}
 .bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
 .tst{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
@@ -360,8 +361,8 @@ details>.grid,details>.cgs{margin-top:18px}
 .pnav button{display:grid;gap:4px;text-align:left;background:var(--p1);border-radius:16px;padding:16px 18px;min-height:76px;color:var(--ink);font-weight:400;border:1px solid var(--line);transition:transform .2s,border-color .2s}
 .pnav button:hover{transform:translateY(-3px);border-color:var(--gc,var(--acc))}
 .pnav .nx{text-align:right;grid-column:2}
-.pnav small{font:800 11px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.pnav b{font:700 17px/1.25 Fraunces,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pnav small{font:800 11px var(--fu);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pnav b{font:700 17px/1.25 var(--fd);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .page.rdp{--gk:color-mix(in srgb,var(--gc,#ff3d2e) 70%,#000);background-image:linear-gradient(90deg,#00000012,transparent 5%);transition:background-color .3s,color .3s}
 .page.prose,.page.poetry{font-size:var(--fs,18px)}
 .th-qogoz .page.rdp{background-color:#f3e9d2;color:#2a2016}
@@ -370,74 +371,74 @@ details>.grid,details>.cgs{margin-top:18px}
 .th-tun .page.rdp .soft{background:#2a2a2f!important;color:#eee!important}
 .th-tun .titul .s,.th-tun .titul .g,.th-tun .titul .pub,.th-tun .epi cite{color:#9a958b}
 .th-tun .toc li button{border-color:#2c2c31}
-.rh{display:flex;justify-content:space-between;gap:20px;font:700 10.5px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.5;margin:-28px 0 46px;padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.rh{display:flex;justify-content:space-between;gap:20px;font:700 10.5px var(--fu);letter-spacing:.16em;text-transform:uppercase;opacity:.5;margin:-28px 0 46px;padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent)}
 .rh span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chop{text-align:center;margin-bottom:46px}
-.chop .cn{display:block;font:900 clamp(84px,13vw,150px)/.9 Fraunces,serif;color:transparent;-webkit-text-stroke:2px var(--gk);letter-spacing:-.02em}
+.chop .cn{display:block;font:900 clamp(84px,13vw,150px)/.9 var(--fd);color:transparent;-webkit-text-stroke:2px var(--gk);letter-spacing:-.02em}
 .page .chop .num{color:var(--gk);margin:14px 0 8px}
 .chop h2{margin:0 auto;max-width:540px}
 .corn{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gk);margin-top:22px;font-size:14px}
 .corn i{width:64px;height:1px;background:currentColor}
-.pf{margin-top:50px;text-align:center;font:700 11.5px Manrope,sans-serif;letter-spacing:.14em;opacity:.5}
-.toc li button em{font:600 13px Manrope,sans-serif;font-style:normal;opacity:.6;padding-top:4px}
+.pf{margin-top:50px;text-align:center;font:700 11.5px var(--fu);letter-spacing:.14em;opacity:.5}
+.toc li button em{font:600 13px var(--fu);font-style:normal;opacity:.6;padding-top:4px}
 .toc .ld{flex:1;border-bottom:1.5px dotted currentColor;opacity:.25;margin-bottom:8px;min-width:20px}
 .page{width:100%;max-width:760px;background:var(--paper);color:#16161a;padding:64px clamp(22px,8vw,84px) 80px;box-shadow:0 30px 80px -30px #000;font:18px/1.75 Literata,Georgia,serif;border-radius:2px}
 .page.cvp{padding:0;background:none;box-shadow:none;max-width:480px}
-.page h2{font:900 clamp(30px,4vw,44px)/1.05 Fraunces,serif;letter-spacing:-.02em;margin:0 0 32px}
-.page .num{font:800 13px Manrope,sans-serif;color:var(--acc);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.page h2{font:900 clamp(30px,4vw,44px)/1.05 var(--fd);letter-spacing:-.02em;margin:0 0 32px}
+.page .num{font:800 13px var(--fu);color:var(--acc);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
 .page p{margin:0 0 .9em}
 .page.prose .txt p{text-indent:1.6em;margin:0 0 .35em}
 .page.prose .txt p:first-child{text-indent:0}
-.page.prose .txt p:first-child::first-letter{font:900 3.4em/.8 Fraunces,serif;float:left;margin:.08em .1em 0 0;color:var(--gk,var(--acc))}
-.page h3{font:700 22px/1.3 Fraunces,serif;margin:1.4em 0 .6em}
+.page.prose .txt p:first-child::first-letter{font:900 3.4em/.8 var(--fd);float:left;margin:.08em .1em 0 0;color:var(--gk,var(--acc))}
+.page h3{font:700 22px/1.3 var(--fd);margin:1.4em 0 .6em}
 .page .sep{text-align:center;text-indent:0!important;letter-spacing:.5em;margin:1.2em 0}
 .page.poetry .txt p{text-indent:0;margin:0 0 1.2em}
 .txt[contenteditable=true]{outline:2px dashed #ccc;outline-offset:12px}
 .stream{white-space:pre-wrap}
 .caret{display:inline-block;width:.5em;height:1em;background:var(--acc);vertical-align:-2px;animation:bl .8s infinite}
 .titul{text-align:center;min-height:900px;display:flex;flex-direction:column;justify-content:space-between}
-.titul .a{font:700 18px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase}
-.titul .t{font:900 clamp(38px,6vw,62px)/1 Fraunces,serif;letter-spacing:-.03em;margin:0}
-.titul .s{font:italic 22px Fraunces,serif;margin-top:16px;color:#555}
-.titul .g{font:600 14px Manrope,sans-serif;color:#666;margin-top:20px}
-.titul .pub{font:600 15px Manrope,sans-serif;color:#444}
+.titul .a{font:700 18px var(--fu);letter-spacing:.12em;text-transform:uppercase}
+.titul .t{font:900 clamp(38px,6vw,62px)/1 var(--fd);letter-spacing:-.03em;margin:0}
+.titul .s{font:italic 22px var(--fd);margin-top:16px;color:#555}
+.titul .g{font:600 14px var(--fu);color:#666;margin-top:20px}
+.titul .pub{font:600 15px var(--fu);color:#444}
 .titul .orn{width:56px;height:4px;background:var(--acc);margin:22px auto}
-.copy{font:13.5px/1.6 Manrope,sans-serif;color:#333}
+.copy{font:13.5px/1.6 var(--fu);color:#333}
 .copy .cl{font-weight:800;color:#111}
 .copy hr{border:0;border-top:1px solid #ddd;margin:18px 0}
-.ded{min-height:600px;display:flex;align-items:center;justify-content:flex-end;font:italic 20px/1.6 Fraunces,serif;text-align:right}
+.ded{min-height:600px;display:flex;align-items:center;justify-content:flex-end;font:italic 20px/1.6 var(--fd);text-align:right}
 .epi{min-height:600px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right}
-.epi q{font:italic 21px/1.6 Fraunces,serif;max-width:420px;quotes:none}
-.epi cite{font:600 14px Manrope,sans-serif;margin-top:10px;color:#666;font-style:normal}
+.epi q{font:italic 21px/1.6 var(--fd);max-width:420px;quotes:none}
+.epi cite{font:600 14px var(--fu);margin-top:10px;color:#666;font-style:normal}
 .toc ol{list-style:none;padding:0;margin:0}
 .toc li button{all:unset;cursor:pointer;display:flex;gap:14px;width:100%;padding:12px 0;border-bottom:1px solid #e4e4e4;font:18px/1.4 Literata,serif}
-.toc li span{font:800 14px Manrope,sans-serif;color:var(--gk,var(--acc));width:28px;flex:none;padding-top:3px}
-.back{background:var(--bg2);color:var(--fg);min-height:820px;font-family:Manrope,sans-serif}
-.back .tg{font:900 30px/1.15 Fraunces,serif;margin:0 0 28px}
+.toc li span{font:800 14px var(--fu);color:var(--gk,var(--acc));width:28px;flex:none;padding-top:3px}
+.back{background:var(--bg2);color:var(--fg);min-height:820px;font-family:var(--fu)}
+.back .tg{font:900 30px/1.15 var(--fd);margin:0 0 28px}
 .back .an{font:17px/1.7 Literata,serif;opacity:.9}
 .back .meta{margin-top:40px;font-size:13px;opacity:.75}
 .plan .ch{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:8px 12px;align-items:start;padding:14px 0;border-bottom:1px solid #e4e4e4}
-.plan .ch .n{font:800 15px Manrope,sans-serif;color:var(--acc);padding-top:12px}
-.plan input,.plan textarea,.page .ed input,.page .ed textarea,.page .ed select{background:#f4f4f6;border:2px solid #e2e2e6;color:#16161a;font-family:Manrope,sans-serif;font-size:15px}
+.plan .ch .n{font:800 15px var(--fu);color:var(--acc);padding-top:12px}
+.plan input,.plan textarea,.page .ed input,.page .ed textarea,.page .ed select{background:#f4f4f6;border:2px solid #e2e2e6;color:#16161a;font-family:var(--fu);font-size:15px}
 .plan textarea{min-height:70px}
 .plan .x{background:#eee;color:#a00;min-height:40px;padding:0 12px}
 .page .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.page .btns button{font-family:Manrope,sans-serif;font-size:15px;background:#16161a;color:#fff}
+.page .btns button{font-family:var(--fu);font-size:15px;background:#16161a;color:#fff}
 .page .btns .hot{background:var(--acc)}
 .page .soft{background:#efeff2!important;color:#16161a!important}
 .chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:0 0 28px}
-.chars div{background:#f4f4f6;border-radius:12px;padding:12px 14px;font:14px/1.45 Manrope,sans-serif}
+.chars div{background:#f4f4f6;border-radius:12px;padding:12px 14px;font:14px/1.45 var(--fu)}
 .chars b{display:block;font-size:15px}
 .chars i{color:var(--acc);font-style:normal;font-weight:700;font-size:12px}
-.wait{border:2px dashed #ddd;border-radius:14px;padding:22px;font:15px/1.5 Manrope,sans-serif;color:#555;margin-top:10px}
-.ed{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));font-family:Manrope,sans-serif}
+.wait{border:2px dashed #ddd;border-radius:14px;padding:22px;font:15px/1.5 var(--fu);color:#555;margin-top:10px}
+.ed{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));font-family:var(--fu)}
 .ed label{display:grid;gap:4px;font-size:13px;font-weight:700;color:#555}
 .ed .wide{grid-column:1/-1}
 /* dialog + toast */
 .ov{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
 .ov.show{display:flex}
 .dlg{background:var(--p1);border-radius:18px;padding:26px;max-width:460px;width:100%}
-.dlg h3{margin:0 0 8px;font:700 22px Fraunces,serif}.dlg p{color:var(--mute);margin:0 0 16px}
+.dlg h3{margin:0 0 8px;font:700 22px var(--fd)}.dlg p{color:var(--mute);margin:0 0 16px}
 .dlg .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;z-index:60;max-width:calc(100vw - 32px);display:none}
 #toast.show{display:block}
@@ -451,60 +452,60 @@ footer a{color:var(--ink)}
 /* legal */
 .legal{padding-top:34px}
 .lhero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;margin-bottom:34px}
-.lhero h2{font:900 clamp(46px,8vw,110px)/.9 Fraunces,serif;letter-spacing:-.04em;margin:0 0 18px}
+.lhero h2{font:900 clamp(46px,8vw,110px)/.9 var(--fd);letter-spacing:-.04em;margin:0 0 18px}
 .lhero h2 em{font-style:italic;font-weight:400;color:var(--acc)}
 .lhero .lead{max-width:560px;margin:0 0 18px}
 .lmeta{display:flex;flex-wrap:wrap;gap:8px}
-.lmeta span{font:700 12.5px Manrope,sans-serif;padding:6px 12px;border-radius:999px;background:var(--p1);color:var(--mute)}
+.lmeta span{font:700 12.5px var(--fu);padding:6px 12px;border-radius:999px;background:var(--p1);color:var(--mute)}
 .lmeta b{color:var(--ink)}
 .stamp{width:clamp(150px,20vw,230px);height:auto;color:var(--acc);overflow:visible}
 .stamp .ring{animation:spin 26s linear infinite;transform-origin:100px 100px}
-.stamp text{fill:currentColor;font:800 13.5px Manrope,sans-serif;letter-spacing:.18em}
-.stamp .c{font:900 92px Fraunces,serif;letter-spacing:0;fill:var(--ink)}
+.stamp text{fill:currentColor;font:800 13.5px var(--fu);letter-spacing:.18em}
+.stamp .c{font:900 92px var(--fd);letter-spacing:0;fill:var(--ink)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:48px}
 .q{position:relative;overflow:hidden;border-radius:22px;padding:22px 22px 24px;background:var(--qc);color:var(--qi)}
-.q i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--qi);color:var(--qc);font:900 22px Manrope,sans-serif;font-style:normal;margin-bottom:34px}
-.q b{display:block;font:900 26px/1.05 Fraunces,serif;margin-bottom:8px}
+.q i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--qi);color:var(--qc);font:900 22px var(--fu);font-style:normal;margin-bottom:34px}
+.q b{display:block;font:900 26px/1.05 var(--fd);margin-bottom:8px}
 .q span{font-size:14px;opacity:.85;line-height:1.45}
-.q::after{content:attr(data-n);position:absolute;right:14px;top:-6px;font:900 110px/1 Fraunces,serif;opacity:.14}
+.q::after{content:attr(data-n);position:absolute;right:14px;top:-6px;font:900 110px/1 var(--fd);opacity:.14}
 .ldoc{display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px;align-items:start}
 .ltoc{position:sticky;top:120px;display:grid;gap:4px;background:none;border-radius:0;padding:0}
-.ltoc .k{font:800 11px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 8px 12px}
+.ltoc .k{font:800 11px var(--fu);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 8px 12px}
 .ltoc button{display:flex;gap:10px;align-items:center;text-align:left;background:transparent;color:var(--mute);font-weight:700;font-size:14.5px;min-height:42px;padding:0 12px;border-radius:12px}
-.ltoc button span{font:900 15px Fraunces,serif;color:var(--acc);width:26px}
+.ltoc button span{font:900 15px var(--fd);color:var(--acc);width:26px}
 .ltoc button:hover{color:var(--ink);background:var(--p1)}
 .ltoc button.on{background:var(--ink);color:var(--bg)}
-.art{position:relative;background:var(--p1);border-radius:26px;padding:34px 34px 32px 120px;margin-bottom:16px;scroll-margin-top:120px;border:1px solid var(--line)}
-.art .sn{position:absolute;left:30px;top:24px;font:900 62px/1 Fraunces,serif;color:transparent;-webkit-text-stroke:1.5px var(--acc)}
-.art h3{font:900 clamp(24px,3vw,32px)/1.1 Fraunces,serif;margin:0 0 12px;letter-spacing:-.01em}
-.art p{color:var(--mute);margin:0 0 14px;max-width:680px}
-.art p b{color:var(--ink)}
+.lart{position:relative;background:var(--p1);border-radius:26px;padding:34px 34px 32px 120px;margin-bottom:16px;scroll-margin-top:120px;border:1px solid var(--line)}
+.lart .sn{position:absolute;left:30px;top:24px;font:900 62px/1 var(--fd);color:transparent;-webkit-text-stroke:1.5px var(--acc)}
+.lart h3{font:900 clamp(24px,3vw,32px)/1.1 var(--fd);margin:0 0 12px;letter-spacing:-.01em}
+.lart p{color:var(--mute);margin:0 0 14px;max-width:680px}
+.lart p b{color:var(--ink)}
 .lst{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}
 .lst li{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:14px;padding:12px 14px;font-size:15px}
-.lst li::before{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:900 13px Manrope,sans-serif;margin-top:1px}
+.lst li::before{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:900 13px var(--fu);margin-top:1px}
 .lst.ok li::before{content:"✓";background:#3ddc84;color:#06240f}
-.lst.no li::before{content:"✕";background:var(--acc);color:#fff}
+.lst.no li::before{content:"✕";background:var(--acc);color:var(--acci)}
 .lst.st{counter-reset:s}.lst.st li::before{counter-increment:s;content:counter(s);background:#ffd23f;color:#111}
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
-.cols2 h4{font:800 12px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.cols2 h4{font:800 12px var(--fu);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
 .lic{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.lic span{font:700 13px Manrope,sans-serif;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line)}
+.lic span{font:700 13px var(--fu);padding:7px 12px;border-radius:999px;border:1.5px solid var(--line)}
 .lic span:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:8px}
 .ccard{position:relative;display:grid;border-radius:20px;padding:20px 20px 18px;background:var(--cc);color:var(--ci);min-height:150px;align-content:end;transition:transform .25s}
 .clink{display:grid;gap:6px;min-width:0;color:inherit;text-decoration:none}.clink::after{content:"";position:absolute;inset:0;border-radius:20px}.clink:focus-visible{outline:none}.ccard:has(.clink:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 .ccard:hover{transform:translateY(-4px) rotate(-.6deg)}
-.ccard small{font:800 11.5px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
-.ccard b{font:800 17px/1.2 Manrope,sans-serif;overflow-wrap:anywhere}
-.ccard .go2{position:absolute;top:16px;left:20px;font:900 26px Fraunces,serif}
+.ccard small{font:800 11.5px var(--fu);letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.ccard b{font:800 17px/1.2 var(--fu);overflow-wrap:anywhere}
+.ccard .go2{position:absolute;top:16px;left:20px;font:900 26px var(--fd)}
 .ccard .cpy{z-index:1;position:absolute;top:12px;right:12px;min-height:34px;padding:0 12px;font-size:12.5px;background:color-mix(in srgb,var(--ci) 14%,transparent);color:var(--ci);border-radius:999px}
 .seal{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between;margin-top:30px;padding:26px 30px;border-radius:26px;border:2px dashed var(--line)}
 .seal p{margin:0;color:var(--mute);font-size:14px;max-width:560px}
-.seal strong{display:block;font:900 24px/1.1 Fraunces,serif;color:var(--ink);margin-bottom:4px}
-.sig{font:italic 400 34px Fraunces,serif;color:var(--acc);transform:rotate(-4deg)}
+.seal strong{display:block;font:900 24px/1.1 var(--fd);color:var(--ink);margin-bottom:4px}
+.sig{font:italic 400 34px var(--fd);color:var(--acc);transform:rotate(-4deg)}
 @media(max-width:900px){.ldoc{grid-template-columns:minmax(0,1fr)}.ltoc{position:sticky;top:100px;z-index:4;display:flex;overflow-x:auto;background:var(--bg);padding:8px 0;margin:0 -4px}.ltoc .k{display:none}.ltoc button{flex:none}.qs{grid-template-columns:minmax(0,1fr)}.q i{margin-bottom:18px}}
-@media(max-width:600px){.lhero{grid-template-columns:minmax(0,1fr)}.stamp{width:130px;order:-1}.art{padding:84px 20px 22px}.art .sn{left:20px;top:18px;font-size:50px}.cols2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.lhero{grid-template-columns:minmax(0,1fr)}.stamp{width:130px;order:-1}.lart{padding:84px 20px 22px}.lart .sn{left:20px;top:18px;font-size:50px}.cols2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){
  .hero{grid-template-columns:minmax(0,1fr);padding-top:32px}.fan{height:340px}
  .rd{grid-template-columns:minmax(0,1fr)}
@@ -521,7 +522,68 @@ footer a{color:var(--ink)}
  .titul{min-height:600px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- themes ---------- */
+.thb{width:46px;height:46px;padding:0;display:grid;place-items:center;background:var(--p1);color:var(--ink)}
+.thpop{position:fixed;top:76px;right:max(16px,calc((100vw - 1240px)/2 + 20px));z-index:45;width:min(600px,calc(100vw - 32px));max-height:calc(100dvh - 100px);overflow:auto;background:var(--p1);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 30px 80px -20px #000c}
+.thpop h4{margin:0 0 4px;font:700 22px/1.2 var(--fd)}
+.thpop p{margin:0 0 16px;color:var(--mute);font-size:13.5px}
+.thg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.thc{display:grid;gap:6px;align-content:start;text-align:left;padding:8px 8px 12px;border-radius:16px;background:var(--p2);min-height:0;font-weight:400;border:2px solid transparent;color:var(--ink)}
+.thc:hover{border-color:var(--line);filter:none}
+.thc.on{border-color:var(--acc)}
+.thc .pv{position:relative;height:92px;border-radius:10px;background:var(--b);overflow:hidden;display:flex;align-items:flex-end;padding:9px;color:var(--i);margin-bottom:4px}
+.thc .pv b{font:var(--w,900) 32px/1 var(--f);letter-spacing:-.02em}
+.thc .pv i{position:absolute;right:9px;top:9px;width:20px;height:20px;border-radius:50%;background:var(--a)}
+.thc .pv u{position:absolute;left:9px;top:12px;width:42%;height:5px;background:var(--a)}
+.thc .pv u+u{top:22px;width:26%;opacity:.5}
+.thc strong{font-size:14px;padding:0 4px}
+.thc small{font-size:12px;color:var(--mute);line-height:1.35;padding:0 4px}
+.thc.on strong::after{content:" ✓";color:var(--acc)}
+@media(max-width:600px){.thg{grid-template-columns:repeat(2,minmax(0,1fr))}.thpop{top:70px}}
+html[data-th] :is(h1,h2,.nt,.lt,.lhero h2,.mlink span,.fhead h3):not(.page *){transition:none}
+/* square themes */
+html:is([data-th=qizil],[data-th=noir],[data-th=glitch]) *:not(.pring):not(.pulse):not(.sw):not(.pn):not(.ring):not(.dot):not(.nsteps i):not(.q i):not(.thc .pv i){border-radius:0!important}
+/* olov */
+html[data-th=olov]{--bg:#0d0704;--p1:#1a100a;--p2:#28180e;--ink:#f8efe5;--mute:#bba796;--line:#3a2617;--acc:#ff6a1a;--acci:#fff;--fd:"Inter Tight",Manrope,sans-serif}
+html[data-th=olov] body{background:radial-gradient(1000px 560px at 80% -10%,#ff6a1a47,transparent 62%),radial-gradient(700px 520px at -10% 45%,#ff6a1a1c,transparent 60%),var(--bg);background-attachment:fixed}
+html[data-th=olov] :is(h1,.nt,.lt,.lhero h2,.mlink span,.fhead h3):not(.page *){font-weight:300!important;text-transform:uppercase;letter-spacing:-.05em}
+html[data-th=olov] :is(.lstats div,.q,.thc.on){box-shadow:0 20px 50px -30px #ff6a1a}
+/* qizil */
+html[data-th=qizil]{--bg:#060606;--p1:#101010;--p2:#1b1b1b;--ink:#f3f3f3;--mute:#9a9a9a;--line:#2a2a2a;--acc:#e3172b;--acci:#fff;--fd:Oswald,"Arial Narrow",sans-serif;--fu:Inter,Manrope,sans-serif}
+html[data-th=qizil] body{background:linear-gradient(180deg,#2b0306 0,#060606 560px);background-attachment:fixed}
+html[data-th=qizil] :is(h1,h2,h3,.nt,.lt,.wm,.mlink span,.lhero h2,.fhead h3,.gc b):not(.page *){text-transform:uppercase;font-weight:700!important;letter-spacing:0}
+html[data-th=qizil] :is(h1,.nt,.lt,.lhero h2,.wm) em{font-style:normal;color:var(--acc)}
+html[data-th=qizil] header{border-bottom:2px solid var(--acc)}
+/* bordo */
+html[data-th=bordo]{--bg:#110608;--p1:#1d0c10;--p2:#2a1419;--ink:#efdcc8;--mute:#ad928a;--line:#3d2128;--acc:#c0485a;--acci:#fff;--fd:"Playfair Display",Georgia,serif;--fu:Manrope,sans-serif}
+html[data-th=bordo] body{background:radial-gradient(900px 600px at 50% -10%,#5a101f66,transparent 65%),var(--bg);background-attachment:fixed}
+html[data-th=bordo] :is(h1,.nt,.lt,.lhero h2,.fhead h3):not(.page *){font-weight:400!important;letter-spacing:-.01em}
+html[data-th=bordo] :is(h1,.nt,.lt,.lhero h2,.wm) em{font-family:"Great Vibes",cursive;font-style:normal;font-weight:400;color:var(--acc);letter-spacing:0;text-transform:none}
+html[data-th=bordo] :is(.gc,.lstats div,.lart,.q,.feat){border:1px solid #efdcc81f}
+/* noir */
+html[data-th=noir]{color-scheme:light;--bg:#ecebe7;--p1:#f8f7f4;--p2:#dddbd5;--ink:#111;--mute:#5b5954;--line:#c9c6bf;--acc:#111;--acci:#fff;--fd:"Archivo Black",Impact,sans-serif;--fu:Inter,Manrope,sans-serif}
+html[data-th=noir] :is(h1,h2,h3,.nt,.lt,.lhero h2,.mlink span,.fhead h3,.gc b):not(.page *){text-transform:uppercase;font-weight:400!important;letter-spacing:-.02em}
+html[data-th=noir] :is(h1,.nt,.lt,.lhero h2,.wm) em{font-style:normal;color:var(--ink);-webkit-text-stroke:0}
+html[data-th=noir] .srow{background:radial-gradient(120% 90% at 50% 100%,#0000000d,#0000 70%)}
+html[data-th=noir] .srow::after{background:linear-gradient(#3a3a3a,#111)}
+html[data-th=noir] :is(.spn.add,.ghost-sp){border-color:#00000040}
+html[data-th=noir] .parts button:hover{background:#0000000d}
+html[data-th=noir] .pring{background:conic-gradient(var(--sa) calc(var(--p)*1%),#0000001c 0)}
+html[data-th=noir] .rset .sw{border-color:#00000030}
+html[data-th=noir] .rside{background:linear-gradient(180deg,color-mix(in srgb,var(--sb) 30%,var(--p1)) 0,var(--p1) 320px)}
+html[data-th=noir] :is(.hero,.lhead,.nhead,.lhero){border-bottom:3px solid #111;padding-bottom:24px}
+html[data-th=noir] footer{background:#111;color:#bbb}html[data-th=noir] footer :is(a,b){color:#fff}
+/* glitch */
+html[data-th=glitch]{--bg:#030503;--p1:#0a100a;--p2:#122012;--ink:#e8f6e8;--mute:#7fa57f;--line:#1e3b1e;--acc:#39ff14;--acci:#021002;--fd:"Space Mono",ui-monospace,monospace;--fu:"Space Mono",ui-monospace,monospace}
+html[data-th=glitch] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;background:repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 3px)}
+html[data-th=glitch] :is(h1,h2,h3,.nt,.lt,.lhero h2,.mlink span,.fhead h3,.gc b):not(.page *){text-transform:uppercase;font-weight:700!important;letter-spacing:-.03em}
+html[data-th=glitch] :is(h1,.nt,.lt,.lhero h2):not(.page *){text-shadow:3px 0 #39ff1477,-3px 0 #ff00ff44}
+html[data-th=glitch] :is(h1,.nt,.lt,.lhero h2,.wm) em{font-style:normal;color:var(--acc);background:none}
+html[data-th=glitch] :is(.gc,.lstats div,.lart,.q,.feat,.thc,.form,.lempty){outline:1px solid #39ff1433;outline-offset:-1px}
+html[data-th=glitch] .hot:not(.cta)::before{content:"> "}
 </style>
+<script>try{var t=localStorage.getItem("kitob-ustaxona-th");if(t&&t!=="asl")document.documentElement.dataset.th=t}catch(e){}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -531,6 +593,7 @@ footer a{color:var(--ink)}
  <symbol id="i-law" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5"/></symbol>
  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h12M3 17h18"/></symbol>
  <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+ <symbol id="i-pal" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.9-.7-1.3-.7-2.1 0-.9.7-1.5 1.6-1.5H17a4 4 0 0 0 4-4C21 7.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </svg>
 <header id="hdr">
@@ -540,17 +603,19 @@ footer a{color:var(--ink)}
   </a>
   <nav id="nav">
    <a href="#kutubxona" data-v="kutubxona"><svg class="ic"><use href="#i-lib"/></svg>Kutubxona<span class="cnt" id="cntBooks">0</span></a>
-   <a href="#yangi" data-v="yangi"><svg class="ic"><use href="#i-new"/></svg>Janrlar<span class="cnt">15</span></a>
+   <a href="#yangi" data-v="yangi"><svg class="ic"><use href="#i-new"/></svg>Janrlar<span class="cnt" id="cntG">30</span></a>
    <a href="#kitob" data-v="kitob" id="navBook" hidden><svg class="ic"><use href="#i-book"/></svg><span id="navBookT">Ochiq kitob</span><span class="ring" id="navRing"></span></a>
    <a href="#huquqlar" data-v="huquqlar"><svg class="ic"><use href="#i-law"/></svg>Huquqlar</a>
    <span class="ink" id="navInk"></span>
   </nav>
   <button class="cta" id="ctaNew">+ Yangi kitob</button>
+  <button class="thb" id="thb" aria-expanded="false" aria-controls="thpop" title="Mavzu (T)" aria-label="Mavzuni tanlash"><svg class="ic"><use href="#i-pal"/></svg></button>
   <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mega"><svg class="ic"><use href="#i-menu"/></svg><span>Menyu</span></button>
  </div>
  <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
 </header>
 
+<div class="thpop" id="thpop" role="dialog" aria-label="Mavzu tanlash" hidden><h4>Sayt mavzusi</h4><p>Ranglar, shriftlar va bezaklar butun saytda almashadi. Tanlovingiz eslab qolinadi.</p><div class="thg" id="thg"></div></div>
 <div class="mega" id="mega" role="dialog" aria-modal="true" aria-label="Menyu" hidden>
  <div class="wrap mg">
   <div class="mtop"><span class="mt">Menyu</span><button class="mclose" id="mclose" aria-label="Yopish"><svg class="ic"><use href="#i-x"/></svg></button></div>
@@ -572,11 +637,11 @@ footer a{color:var(--ink)}
     <h4>Janr bo'yicha boshlash</h4>
     <div class="gchips" id="mGenres"></div>
     <h4 style="margin-top:26px">Qanday ishlaydi</h4>
-    <ol class="steps"><li><b>Janr</b>15 yo'nalishdan birini tanlang</li><li><b>G'oya</b>Bir-ikki gap yozing</li><li><b>Reja</b>AI nom, qahramon va boblarni tuzadi</li><li><b>Kitob</b>Boblar, muqova va huquq sahifasi tayyor</li></ol>
+    <ol class="steps"><li><b>Janr</b>30 yo'nalishdan birini tanlang</li><li><b>G'oya</b>Bir-ikki gap yozing</li><li><b>Reja</b>AI nom, qahramon va boblarni tuzadi</li><li><b>Kitob</b>Boblar, muqova va huquq sahifasi tayyor</li></ol>
    </section>
   </div>
   <div class="mfoot">
-   <div class="keys"><span><kbd>N</kbd>Yangi kitob</span><span><kbd>K</kbd>Kutubxona</span><span><kbd>M</kbd>Menyu</span><span><kbd>Esc</kbd>Yopish</span></div>
+   <div class="keys"><span><kbd>T</kbd>Mavzu</span><span><kbd>N</kbd>Yangi kitob</span><span><kbd>K</kbd>Kutubxona</span><span><kbd>M</kbd>Menyu</span><span><kbd>Esc</kbd>Yopish</span></div>
    <div class="fc" id="mContacts"></div>
   </div>
  </div>
@@ -615,7 +680,7 @@ footer a{color:var(--ink)}
 <main id="v-yangi" class="view" hidden>
  <div class="wrap sec nw">
   <div class="nhead">
-   <div><span class="kick">Yangi kitob · 15 janr</span><h2 class="nt">Qaysi janrda <em>yozamiz?</em></h2>
+   <div><span class="kick">Yangi kitob · 30 janr</span><h2 class="nt">Qaysi janrda <em>yozamiz?</em></h2>
     <p class="lead">Har bir janrning o'z batafsil sozlamalari bor. Bo'sh qoldirilgan joylarni AI o'zi hal qiladi.</p></div>
    <ol class="nsteps" id="nsteps"><li class="now"><i>1</i>Janr</li><li><i>2</i>G'oya</li><li><i>3</i>Sozlamalar</li><li><i>4</i>Reja</li></ol>
   </div>
@@ -655,20 +720,20 @@ footer a{color:var(--ink)}
    <nav class="ltoc" id="ltoc" aria-label="Bo'limlar"><div class="k">Mundarija</div>
     <button data-to="lg1"><span>§1</span>Sayt va dizayn</button><button data-to="lg2"><span>§2</span>Sizning kitoblaringiz</button><button data-to="lg3"><span>§3</span>Sun'iy intellekt</button><button data-to="lg4"><span>§4</span>Taqiqlanadi</button><button data-to="lg5"><span>§5</span>Aloqa</button></nav>
    <div>
-    <article class="art" id="lg1"><span class="sn">§1</span><h3>Sayt va dizayn</h3>
+    <article class="lart" id="lg1"><span class="sn">§1</span><h3>Sayt va dizayn</h3>
      <p>© <span class="yr"></span> Kitob ustaxonasi. <b>Barcha huquqlar himoyalangan.</b> Sayt dizayni, interfeys matnlari, janrlar tuzilmasi va dastur kodi muallifning intellektual mulki hisoblanadi.</p>
      <ul class="lst no"><li>Saytni yoki uning dizaynini ruxsatsiz nusxalash</li><li>Saytni sotish yoki o'z nomidan tarqatish</li></ul></article>
-    <article class="art" id="lg2"><span class="sn">§2</span><h3>Siz yaratgan kitoblar</h3>
+    <article class="lart" id="lg2"><span class="sn">§2</span><h3>Siz yaratgan kitoblar</h3>
      <p>Sayt orqali yaratilgan kitob matni, nomi va muqovasi <b>uni yaratgan foydalanuvchiga tegishli</b>. Har bir kitobning mualliflik huquqi sahifasini o'zingiz to'ldirasiz: muallif, nashriyot, ISBN va litsenziya turi.</p>
      <p style="margin-bottom:8px">Kitobingiz uchun tanlash mumkin bo'lgan litsenziyalar:</p>
      <div class="lic" id="licList"></div></article>
-    <article class="art" id="lg3"><span class="sn">§3</span><h3>Sun'iy intellekt haqida</h3>
+    <article class="lart" id="lg3"><span class="sn">§3</span><h3>Sun'iy intellekt haqida</h3>
      <p>Matnlar va muqovalar sun'iy intellekt yordamida yaratiladi. <b>Nashr qilingan kitob uchun javobgarlik muallifga yuklanadi.</b> Kitobni nashr qilish yoki sotishdan oldin:</p>
      <ul class="lst st"><li>Kitobni boshdan oxirigacha o'qib chiqing</li><li>Xato va noaniqliklarni tahrir qiling</li><li>Boshqa asarlarga o'xshash emasligini tekshiring</li></ul></article>
-    <article class="art" id="lg4"><span class="sn">§4</span><h3>Nimalar mumkin, nimalar mumkin emas</h3>
+    <article class="lart" id="lg4"><span class="sn">§4</span><h3>Nimalar mumkin, nimalar mumkin emas</h3>
      <div class="cols2"><div><h4>Mumkin</h4><ul class="lst ok"><li>O'z kitobingizni nashr qilish va sotish</li><li>Matnni istalgancha tahrirlash</li><li>Kitobga istalgan litsenziyani tanlash</li></ul></div>
      <div><h4>Taqiqlanadi</h4><ul class="lst no"><li>Boshqa mualliflarning asarlarini o'z nomingizdan chiqarish</li><li>Haqiqiy shaxslar haqida yolg'on ma'lumot tarqatish</li><li>Qonunga zid mazmun yaratish</li></ul></div></div></article>
-    <article class="art" id="lg5"><span class="sn">§5</span><h3>Aloqa</h3>
+    <article class="lart" id="lg5"><span class="sn">§5</span><h3>Aloqa</h3>
      <p>Hamkorlik, taklif yoki huquqlar bo'yicha savollar uchun:</p>
      <div class="contacts" id="contacts"></div></article>
     <div class="seal"><div><strong>Kitob ustaxonasi</strong><p>Saytdan foydalanish orqali siz ushbu shartlarga rozilik bildirasiz. © <span class="yr"></span>. Barcha huquqlar himoyalangan.</p></div><span class="sig" aria-hidden="true">Kitob ustaxonasi</span></div>
@@ -706,76 +771,214 @@ const G=[
 {id:'drama',n:'Drama roman',L:'D',c:'#ff3d2e',gi:'#fff',d:"Ijtimoiy-psixologik roman: taqdir, tanlov va inson qalbi.",ch:10,kind:'prose',x:[
  S('mojaro',"Mojaro manbai",["Oila ichidagi ziddiyat","Muhabbat va burch","Ijtimoiy adolatsizlik","Ichki kurash, vijdon","Avlodlar to'qnashuvi","Muhojirlik va vatan sog'inchi"]),
  S('makon',"Asosiy makon",["Qishloq","Katta shahar","Mahalla","Chet el","Qishloq va shahar orasida"]),
+ S('vaqt',"Davr",["Hozirgi zamon","1990-yillar","Sovet davri","XX asr boshi","Bir necha avlod davomida"]),
+ S('qahr',"Markazdagi qahramonlar",["Ayol","Erkak","Ota-ona va farzand","Ikki opa-singil / aka-uka","Butun bir oila"]),
  S('psix',"Psixologik chuqurlik",["O'rtacha","Chuqur","Juda chuqur, ong oqimi uslubida"]),
+ S('kulm',"Kulminatsiya",["Ochiq to'qnashuv","Jim, ichki burilish","Fojiali voqea","Kutilmagan tan olish"]),
  S('ramz',"Ramziylik",["Kam, realistik","O'rtacha","Kuchli, timsollarga boy"])]},
 {id:'detektiv',n:'Detektiv',L:'?',c:'#ffd23f',gi:'#111',d:"Jinoyat, izlar, gumonlanuvchilar va so'nggi sahifadagi fosh.",ch:12,kind:'prose',x:[
  S('tur',"Detektiv turi",['Klassik "kim qildi?"',"Noir (qorong'i, achchiq)","Politsiya tergovi","Qulay detektiv (kichik shaharcha)","Sud va huquq detektivi"]),
  S('tergovchi',"Tergovchi",["Professional tergovchi","Xususiy detektiv","Havaskor (o'qituvchi, shifokor...)","Jurnalist","Advokat"]),
+ S('sherik',"Tergovchining sherigi",["Yo'q, yolg'iz","Doimiy yordamchi","Raqib tergovchi","Kutilmagan ittifoqchi"]),
  S('jinoyat',"Jinoyat",["Qotillik","O'g'irlik","Odam yo'qolishi","Firibgarlik","Shantaj","Bir nechta bog'liq jinoyat"]),
+ S('davr',"Joy va davr",["Hozirgi Toshkent","Eski shahar mahallalari","1970-yillar","Kichik viloyat shahri","Poyezd yoki kemada, yopiq makon"]),
+ S('gumon',"Gumonlanuvchilar soni",["3 ta","4–5 ta","6 va undan ko'p"]),
  S('izlar',"Ishoralar",["Adolatli o'yin: o'quvchi o'zi topa oladi","Yashirin, oxirida ochiladi","Chalg'ituvchi izlar ko'p"]),
  S('final',"Final burilishi",["Mantiqiy va aniq","Kuchli","Butunlay kutilmagan"])]},
 {id:'fantastika',n:'Ilmiy fantastika',L:'∞',c:'#2f6bff',gi:'#fff',d:"Kelajak, kosmos, texnologiya va insoniyat chegaralari.",ch:12,kind:'prose',x:[
- S('kichik',"Yo'nalish",["Kosmik opera","Kiberpank","Postapokalipsis","Vaqt sayohati","Yaqin kelajak","Distopiya","Utopiya","Birinchi aloqa (o'zga sayyoraliklar)"]),
+ S('kichik',"Yo'nalish",["Kosmik opera","Kiberpank","Postapokalipsis","Vaqt sayohati","Yaqin kelajak","Utopiya","Birinchi aloqa (o'zga sayyoraliklar)"]),
  S('ilm',"Ilmiylik darajasi",["Qattiq: aniq fan asosida","Yumshoq: jamiyat va inson markazda","Fantaziyaga yaqin"]),
  S('tex',"Markaziy g'oya",["Sun'iy intellekt","Genetika","Kosmos zabti","Virtual olamlar","Ekologik halokat","Ong va xotira"]),
- S('davr',"Davr",["2050-yillar","XXII asr","Uzoq kelajak","Muqobil hozirgi zamon"])]},
+ S('davr',"Davr",["2050-yillar","XXII asr","Uzoq kelajak","Muqobil hozirgi zamon"]),
+ S('qahr',"Qahramon",["Olim","Kosmonavt yoki uchuvchi","Oddiy odam","Sun'iy intellekt","Isyonchi"]),
+ S('olamq',"Olam qurilishi",["Batafsil: siyosat, iqtisod, texnologiya","O'rtacha","Minimal, qahramonga e'tibor"]),
+ S('ton',"Kayfiyat",["Optimistik","Ogohlantiruvchi","Qorong'i","Hayratlanarli"])]},
 {id:'fentezi',n:'Fentezi',L:'✦',c:'#8a2be2',gi:'#fff',d:"Sehr, afsonaviy mavjudotlar va to'qima olamlar.",ch:14,kind:'prose',x:[
  S('olam',"Olam",["Sharq afsonalari asosida (Turon, devlar, parilar)","O'rta asr ritsarlari uslubida","Butunlay yangi olam","Bizning zamon + yashirin sehr"]),
  S('sehr',"Sehr tizimi",["Qat'iy qoidali, narxi bor","Sirli va yumshoq","Kam, deyarli yo'q"]),
  S('mav',"Mavjudotlar",["Devlar va parilar","Ajdarlar","Jinlar va arvohlar","Yangi to'qilgan mavjudotlar","Gapiradigan hayvonlar"]),
+ S('qahr',"Qahramon",["Tanlangan yosh qahramon","Oddiy hunarmand","Sehrgar shogirdi","Surgun qilingan shahzoda","Antiqahramon"]),
+ S('dushman',"Dushman",["Qorong'i hukmdor","Qadimiy la'nat","Xiyonatkor ittifoqchi","Tabiat kuchlari"]),
+ S('artefakt',"Sehrli buyum",["Qilich","Kitob yoki qo'lyozma","Uzuk yoki tumor","Yo'q"]),
  S('kolam',"Ko'lam",["Shaxsiy sarguzasht","Qirollik taqdiri","Butun olam taqdiri"])]},
 {id:'tarixiy',n:'Tarixiy roman',L:'T',c:'#c58b2b',gi:'#111',d:"O'tmish davrlari, saroylar, karvon yo'llari va inson taqdiri.",ch:14,kind:'prose',x:[
  S('davr',"Davr",["Qadimgi So'g'd","Buyuk Ipak yo'li","Amir Temur davri","Temuriylar renessansi","Xonliklar davri","Jadidlar davri (XX asr boshi)","Ikkinchi jahon urushi yillari"]),
+ S('qahr',"Qahramon kim",["Saroy a'yoni","Hunarmand","Savdogar","Olim yoki shoir","Askar","Oddiy dehqon"]),
+ S('chiziq',"Asosiy chiziq",["Siyosiy fitna","Muhabbat","Urush","Ilm-fan va ijod","Oilaviy taqdir"]),
  S('shaxs',"Tarixiy shaxslar",["Faqat to'qima qahramonlar","Tarixiy shaxslar fonda ko'rinadi","Tarixiy shaxs asosiy qahramonlardan biri"]),
  S('aniq',"Tarixiy aniqlik",["Qat'iy, ma'lum faktlarga sodiq","Tarix asosida erkin badiiy talqin"]),
- S('turmush',"Turmush tafsilotlari",["Kam","O'rtacha","Boy: kiyim, taom, hunar, urf-odatlar"])]},
+ S('turmush',"Turmush tafsilotlari",["Kam","O'rtacha","Boy: kiyim, taom, hunar, urf-odatlar"]),
+ S('til',"Til uslubi",["Zamonaviy, tushunarli","Davr ruhida, eskicha so'zlar bilan"])]},
 {id:'sarguzasht',n:'Sarguzasht',L:'→',c:'#00b37e',gi:'#fff',d:"Yo'l, xavf, kashfiyot va jasorat sinovi.",ch:12,kind:'prose',x:[
  S('muhit',"Muhit",["Tog'lar","Cho'l","Dengiz va orollar","Changalzor","Katta shahar","Yer osti g'orlari"]),
  S('maqsad',"Maqsad",["Xazina izlash","Kimnidir qutqarish","Qochish","Ilmiy kashfiyot","Musobaqa"]),
+ S('davr',"Davr",["Hozirgi zamon","XIX asr","O'rta asrlar","Kelajak"]),
+ S('jamoa',"Qahramonlar",["Yolg'iz qahramon","Ikki do'st","Turli-tuman jamoa"]),
+ S('tosiq',"Asosiy to'siqlar",["Tabiat","Raqib jamoa","Vaqt cheklovi","Jumboqlar va tuzoqlar"]),
  S('xavf',"Xavf darajasi",["O'rtacha","Yuqori","Hayot-mamot"]),
- S('jamoa',"Qahramonlar",["Yolg'iz qahramon","Ikki do'st","Turli-tuman jamoa"])]},
+ S('hazil',"Hazil",["Kam","O'rtacha","Ko'p, yengil ohang"])]},
 {id:'sevgi',n:'Sevgi romani',L:'♥',c:'#ff5fa2',gi:'#111',d:"Muhabbat, to'siqlar va yuraklarning uchrashuvi.",ch:12,kind:'prose',x:[
  S('trop',"Hikoya andozasi",["Raqibdan sevgiliga","Ikkinchi imkoniyat","Taqiqlangan muhabbat","Uzoq masofadagi sevgi","Sovchilik va kelishilgan nikoh","Birinchi muhabbat"]),
- S('ehtiros',"Ehtiros darajasi",["Pokiza, iffatli","Romantik","Ehtirosli (ochiq sahnalarsiz)"]),
  S('tosiq',"Asosiy to'siq",["Oila qarshiligi","Ijtimoiy tafovut","Masofa","Sir","O'tmish yaralari"]),
- S('nigoh',"Kimning nigohida",["Qiz","Yigit","Ikkalasi navbatma-navbat"])]},
+ S('makon',"Makon",["Katta shahar","Qishloq","Universitet","Ish joyi","Sayohat"]),
+ S('davr',"Davr",["Hozirgi zamon","1960–80-yillar","Tarixiy","Kelajak"]),
+ S('nigoh',"Kimning nigohida",["Qiz","Yigit","Ikkalasi navbatma-navbat"]),
+ S('ehtiros',"Ehtiros darajasi",["Pokiza, iffatli","Romantik","Ehtirosli (ochiq sahnalarsiz)"]),
+ S('juft',"Juftlik taqdiri",["Albatta birga","Ochiq","Achchiq ayriliq"])]},
 {id:'dahshat',n:'Dahshat',L:'☾',c:'#1fd1b0',gi:'#081a17',d:"Qorong'i hovlilar, xalq afsonalari va ichdagi vahima.",ch:10,kind:'prose',x:[
  S('tur',"Dahshat turi",["Mistik, g'ayritabiiy","Psixologik","Xalq afsonalari (alvasti, jinlar, ajina)","Gotik","Kosmik dahshat"]),
+ S('manba',"Dahshat manbai",["Arvoh","La'nat","Yovuz mavjudot","Inson ongining o'zi","Noma'lum"]),
+ S('maskan',"Maskan",["Eski hovli","Tog' qishlog'i","Tashlandiq bino","Shahar kvartirasi","Qabriston yonidagi uy"]),
+ S('qahr',"Qahramon",["Yolg'iz ayol","Yosh oila","Bir guruh do'stlar","Shubhali skeptik","Bola"]),
  S('qorquv',"Qo'rquv usuli",["Asta o'suvchi vahima","Keskin qo'rqituvchi lahzalar","Aralash"]),
  S('qon',"Qonlilik",["Minimal, faqat ishora","O'rtacha"]),
- S('maskan',"Maskan",["Eski hovli","Tog' qishlog'i","Tashlandiq bino","Shahar kvartirasi","Qabriston yonidagi uy"])]},
+ S('final',"Final",["Yovuzlik yengiladi","Yovuzlik qaytadi","Noaniq, sirli"])]},
 {id:'triller',n:'Triller',L:'!',c:'#e8ff3a',gi:'#111',d:"Vaqt bilan poyga, xavf va har bobda yangi burilish.",ch:14,kind:'prose',x:[
  S('tur',"Triller turi",["Psixologik","Siyosiy","Josuslik","Texno-triller","Ta'qib va qochish"]),
- S('vaqt',"Vaqt bosimi",["Bir kecha","Bir necha kun","Bir hafta","Soat sanog'i bilan"]),
+ S('qahr',"Qahramon",["Oddiy odam","Maxsus agent","Jurnalist","Shifokor","Hakker"]),
  S('dushman',"Antagonist",["Ko'rinmas, noma'lum","Boshidan ma'lum","Eng yaqin odam"]),
- S('burilish',"Burilishlar",["Bir nechta katta","Deyarli har bobda"])]},
+ S('makon',"Makon",["Bitta shahar","Bir necha mamlakat","Yopiq bino","Raqamli dunyo"]),
+ S('vaqt',"Vaqt bosimi",["Bir kecha","Bir necha kun","Bir hafta","Soat sanog'i bilan"]),
+ S('burilish',"Burilishlar",["Bir nechta katta","Deyarli har bobda"]),
+ S('zorlik',"Zo'ravonlik",["Minimal","O'rtacha"])]},
 {id:'ertak',n:'Bolalar ertagi',L:'☆',c:'#ff9f1c',gi:'#111',d:"Mehribon qahramonlar, sehr va kichkintoylar uchun saboq.",ch:6,kind:'prose',x:[
  S('yosh',"Yosh",["3–5 yosh","6–8 yosh","9–11 yosh"]),
  S('qahramon',"Qahramonlar",["Hayvonlar","Bolalar","Sehrli mavjudotlar","Jonlangan buyumlar"]),
+ S('makon',"Makon",["O'rmon","Qishloq","Sehrli shahar","Dengiz osti","Osmon va yulduzlar"]),
  S('saboq',"Saboq",["Do'stlik","Halollik","Mehnatsevarlik","Jasorat","Kattalarga hurmat","Tabiatni asrash","Qanoat"]),
  S('uslub',"Uslub",["Xalq ertagi ohangida (bor ekan, yo'q ekan...)","Zamonaviy ertak","She'riy, qofiyali"]),
+ S('sehr',"Sehr",["Ko'p","Biroz","Yo'q, real olam"]),
+ S('murakkab',"Til murakkabligi",["Juda sodda jumlalar","O'rtacha","Boyroq lug'at"]),
  S('takror',"Ritmik takrorlar",["Ha, takrorlanuvchi iboralar bilan","Yo'q"])]},
 {id:'hikoyalar',n:'Hikoyalar to\'plami',L:'§',c:'#f2f2f2',gi:'#111',d:"Bir kitobda bir nechta mustaqil yoki bog'liq hikoya.",ch:8,kind:'stories',x:[
  S('bog',"Hikoyalar aloqasi",["Butunlay mustaqil","Umumiy mavzu","Umumiy qahramonlar","Bir makon (mahalla, shahar)"]),
+ S('mavzu',"Umumiy mavzu",["Inson va jamiyat","Muhabbat","Bolalik","Yo'qotish","Kichik odamlar taqdiri"]),
  S('shakl',"Shakl",["Klassik hikoya","Novella","Mini-hikoyalar","Aralash"]),
- S('xil',"Uslub",["Hammasi bir uslubda","Har biri boshqa uslubda"])]},
+ S('davr',"Davr",["Hozirgi","Turli davrlar","Sovet davri"]),
+ S('xil',"Uslub",["Hammasi bir uslubda","Har biri boshqa uslubda"]),
+ S('final',"Hikoya yakunlari",["Kutilmagan burilish bilan","Ochiq","Turlicha"])]},
 {id:'sheriyat',n:'She\'riy to\'plam',L:'❝',c:'#00c2ff',gi:'#111',d:"Bo'limlarga ajratilgan she'rlar, g'azallar va ruboiylar.",ch:5,kind:'poetry',x:[
  S('shakl',"She'r shakli",["Erkin she'r","Barmoq vaznida","Aruz ruhida","G'azal shaklida","Ruboiy va to'rtliklar","Aralash"]),
  S('qofiya',"Qofiya",["Qat'iy","Erkin","Qofiyasiz"]),
  S('mavzu',"Asosiy mavzu",["Muhabbat","Vatan","Tabiat","Falsafiy","Ona","Ijtimoiy"]),
- S('soni',"Har bo'limda she'rlar",["3 ta","5 ta","7 ta"])]},
+ S('ohang',"Kayfiyat",["Lirik, mayin","Falsafiy, o'ychan","Ehtirosli","G'amgin","Quvnoq"]),
+ S('obraz',"Obrazlar",["Tabiat timsollari","Shahar manzaralari","Mumtoz timsollar (gul, bulbul, sham)","Zamonaviy obrazlar"]),
+ S('soni',"Har bo'limda she'rlar",["3 ta","5 ta","7 ta","10 ta"])]},
 {id:'satira',n:'Satira va yumor',L:'☺',c:'#b6ff3a',gi:'#111',d:"Kulgi orqali hayot haqiqatlari.",ch:10,kind:'prose',x:[
  S('yonalish',"Yo'nalish",["Ijtimoiy satira","Maishiy yumor","Absurd","Janrlar ustidan parodiya","Latifa ruhida"]),
- S('otkir',"O'tkirlik",["Yumshoq, kulgili","O'rtacha","Achchiq"]),
- S('nishon',"Kulgi nishoni",["Byurokratiya","To'ylar va urf-odatlar","Texnologiya va ijtimoiy tarmoqlar","Ta'lim","Oilaviy hayot"])]},
+ S('nishon',"Kulgi nishoni",["Byurokratiya","To'ylar va urf-odatlar","Texnologiya va ijtimoiy tarmoqlar","Ta'lim","Oilaviy hayot"]),
+ S('qahr',"Bosh qahramon",["Ayyor","Sodda, omadsiz","Mag'rur amaldor","Qo'shnilar"]),
+ S('shakl',"Shakl",["Bitta uzun syujet","Bog'liq epizodlar"]),
+ S('davr',"Davr",["Hozirgi","Sovet davri","Kelajak (absurd)"]),
+ S('otkir',"O'tkirlik",["Yumshoq, kulgili","O'rtacha","Achchiq"])]},
 {id:'memuar',n:'Qissa va memuar',L:'M',c:'#d9c7a7',gi:'#111',d:"Bir hayot hikoyasi: xotiralar, kundalik va maktublar.",ch:10,kind:'prose',x:[
  S('tur',"Turi",["To'qima qahramonning hayot qissasi","Avtobiografik roman (mening g'oyamga ko'ra)","Xotiralar"]),
  S('qamrov',"Qamrov",["Bolalik","Butun umr","Bitta hal qiluvchi yil"]),
- S('shakl',"Shakl",["An'anaviy hikoya","Kundalik sahifalari","Maktublar"])]},
+ S('davr',"Davr",["Urush yillari","Sovet davri","1990-yillar","Mustaqillik yillari","Hozirgi"]),
+ S('makon',"Makon",["Qishloq","Shahar","Ko'chish va muhojirlik"]),
+ S('shakl',"Shakl",["An'anaviy hikoya","Kundalik sahifalari","Maktublar"]),
+ S('ohang',"Ohang",["Nostalgik","Achchiq-haqqoniy","Iliq va kulgili"])]},
 {id:'rivoyat',n:'Masal va rivoyatlar',L:'∴',c:'#6f4bff',gi:'#fff',d:"Sharqona hikmatli rivoyatlar, masallar va afsonalar.",ch:10,kind:'stories',x:[
  S('shakl',"Shakl",["Masal","Rivoyat","Hikmatli hikoya","Afsona"]),
  S('qahramon',"Qahramonlar",["Podsho va donishmand","Hayvonlar","Oddiy odamlar","Darveshlar va sayyohlar"]),
- S('xulosa',"Hikmat",["Oxirida aniq aytiladi","Yashirin, o'quvchi o'zi topadi"])]}
+ S('mavzu',"Asosiy fazilat",["Sabr","Adolat","Saxovat","Ilm","Kamtarlik","Aralash"]),
+ S('davr',"Davr ruhi",["Qadimiy Sharq","O'rta asrlar","Zamonsiz"]),
+ S('uzunlik',"Har birining uzunligi",["Qisqa (1–2 sahifa)","O'rta","Uzun"]),
+ S('xulosa',"Hikmat",["Oxirida aniq aytiladi","Yashirin, o'quvchi o'zi topadi"])]},
+{id:'oilaviy',n:'Oilaviy saga',L:'Ω',c:'#e07a5f',gi:'#111',d:"Bir oilaning bir necha avlod bo'ylab taqdiri.",ch:16,kind:'prose',x:[
+ S('avlod',"Avlodlar soni",["2 avlod","3 avlod","4 va undan ko'p"]),
+ S('davr',"Qamrab olingan davr",["XX asr boshidan hozirgacha","Urushdan keyingi yillar","So'nggi 50 yil"]),
+ S('markaz',"Saganing markazi",["Ona yoki buvi","Ota yoki bobo","Ota-bobolar uyi, hovli","Oilaviy hunar yoki biznes"]),
+ S('mojaro',"Asosiy mojaro",["Meros","Oilaviy sir","Ajralish va qayta birlashish","Ko'chish","Raqobat"]),
+ S('tuzilma',"Tuzilma",["Xronologik","Avlodlar navbatma-navbat","Hozir va o'tmish parallel"]),
+ S('ohang',"Ohang",["Iliq","Dramatik","Nostalgik"])]},
+{id:'psixologik',n:'Psixologik roman',L:'Ψ',c:'#7b2cbf',gi:'#fff',d:"Inson ongining ichkarisi: xotira, qo'rquv va tanlov.",ch:12,kind:'prose',x:[
+ S('markaz',"Markaziy holat",["Ruhiy jarohat","Aybdorlik hissi","Shaxsiyat inqirozi","Obsesiya","Yolg'izlik"]),
+ S('ishonch',"Hikoyachi",["Ishonchli","Ishonchsiz hikoyachi"]),
+ S('tuzilma',"Shakl",["An'anaviy","Ong oqimi","Kundalik","Xotira parchalari"]),
+ S('makon',"Makon",["Shahar kvartirasi","Shifoxona","Kichik shaharcha","Bitta uy"]),
+ S('terapiya',"Psixolog bilan seanslar",["Ha","Yo'q"]),
+ S('yechim',"Yechim",["Tuzalish","Qabul qilish","Halokat","Noaniq"])]},
+{id:'urush',n:'Urush romani',L:'⚔',c:'#6b705c',gi:'#fff',d:"Frontda va ortda: jasorat, yo'qotish va insoniylik.",ch:14,kind:'prose',x:[
+ S('urush',"Urush",["Ikkinchi jahon urushi","Afg'on urushi","Qadimiy janglar","To'qima urush"]),
+ S('nigoh',"Kimning nigohida",["Askar","Shifokor yoki hamshira","Front ortidagi ayol","Bola","Dushman askari"]),
+ S('asos',"Asosiy voqea",["Jang","Asirlik","Qamal","Uyga qaytish"]),
+ S('realizm',"Haqqoniylik",["Yumshoq","Haqqoniy","Qattiq, lekin ortiqcha tafsilotlarsiz"]),
+ S('ruh',"Asar ruhi",["Qahramonlik","Urushga qarshi","Insoniylik"]),
+ S('front',"Front ortidagi hayot",["Kam","Teng","Asosiy"])]},
+{id:'yoshlar',n:'O\'smirlar romani',L:'Y',c:'#ff70a6',gi:'#111',d:"Maktab, do'stlik, birinchi tuyg'ular va o'zini topish.",ch:12,kind:'prose',x:[
+ S('yosh',"Qahramonlar yoshi",["12–14","15–17","18–20"]),
+ S('mavzu',"Asosiy mavzu",["Do'stlik","Birinchi muhabbat","Oiladagi muammolar","Kim bo'lish","Bulling","Iste'dod"]),
+ S('makon',"Makon",["Maktab","Yozgi lager","Mahalla","Ijtimoiy tarmoqlar"]),
+ S('janr',"Ohang",["Realistik","Sirli","Fantastik unsurlar bilan","Komediya"]),
+ S('nigoh',"Kimning nigohida",["Qiz","Yigit","Ikkalasi"]),
+ S('kattalar',"Kattalar o'rni",["Kam ko'rinadi","Muhim yordamchi","To'siq"])]},
+{id:'sehrli',n:'Sehrli realizm',L:'❀',c:'#2ec4b6',gi:'#08201d',d:"Oddiy hayot ichida tabiiy qabul qilingan mo'jizalar.",ch:12,kind:'prose',x:[
+ S('mojiza',"Mo'jiza",["Gapiradigan narsalar","Uchadigan odamlar","Tinimsiz yomg'ir","Vaqtning to'xtashi","Arvohlar bilan yashash"]),
+ S('makon',"Makon",["Chekka qishloq","Eski shahar","Bitta hovli","Oila uyi"]),
+ S('ramz',"Ramz",["O'tmish xotirasi","Ijtimoiy hayot","Muhabbat","O'lim va hayot"]),
+ S('davr',"Davr",["Zamonsiz","XX asr","Hozirgi"]),
+ S('ohang',"Ohang",["Lirik","Kinoyali","Qayg'uli-go'zal"])]},
+{id:'distopiya',n:'Distopiya',L:'▲',c:'#d00000',gi:'#fff',d:"Qattiq tuzum, nazorat va unga qarshi isyon.",ch:14,kind:'prose',x:[
+ S('tuzum',"Tuzum",["Raqamli nazorat","Diktatura","Korporatsiyalar hukmi","Ekologik halokatdan keyin","Xotiralar o'chirilgan jamiyat"]),
+ S('qahr',"Qahramon",["Tuzum xizmatchisi","Isyonchi","Oddiy fuqaro","Bola"]),
+ S('qarshilik',"Qarshilik",["Yashirin harakat","Yolg'iz isyon","Qochish"]),
+ S('davr',"Davr",["Yaqin kelajak","Uzoq kelajak","Muqobil o'tmish"]),
+ S('ramz',"Allegoriya",["Ochiq","Yashirin"]),
+ S('yakun',"Yakun",["Tuzum yiqiladi","Qahramon yutqazadi","Achchiq g'alaba"])]},
+{id:'kriminal',n:'Kriminal roman',L:'$',c:'#4a4e69',gi:'#fff',d:"Jinoyat olami: jinoyatchilar ichkaridan.",ch:12,kind:'prose',x:[
+ S('olam',"Jinoyat olami",["Ko'cha guruhi","Firibgarlar","Katta o'g'irlik jamoasi","Korrupsiya","Kontrabanda"]),
+ S('nigoh',"Kimning nigohida",["Jinoyatchi","Politsiyachi","Ikkala tomon"]),
+ S('davr',"Davr",["1990-yillar","2000-yillar","Hozirgi"]),
+ S('axloq',"Axloq",["Aniq yaxshi va yomon","Kulrang qahramonlar"]),
+ S('zorlik',"Zo'ravonlik",["Faqat ishora","O'rtacha"]),
+ S('final',"Final",["Jazo","Qochish","Xiyonat"])]},
+{id:'biografik',n:'Badiiy biografiya',L:'B',c:'#bc6c25',gi:'#fff',d:"To'qima yoki tarixiy shaxs hayotining badiiy talqini.",ch:12,kind:'prose',x:[
+ S('shaxs',"Shaxs",["To'qima shaxs","Tarixiy shaxs (erkin badiiy talqin)"]),
+ S('soha',"Soha",["Olim","San'atkor","Sportchi","Tadbirkor","Sarkarda","Shoir"]),
+ S('qamrov',"Qamrov",["Butun umr","Shuhrat yo'li","Bitta burilish yili"]),
+ S('tuzilma',"Tuzilma",["Xronologik","Keksalikdagi esdaliklar","Turli odamlar nigohida"]),
+ S('ohang',"Ohang",["Ilhomlantiruvchi","Haqqoniy","Dramatik"])]},
+{id:'sport',n:'Sport romani',L:'◎',c:'#06d6a0',gi:'#04281e',d:"G'alaba, mag'lubiyat va o'zini yengish.",ch:12,kind:'prose',x:[
+ S('sport',"Sport turi",["Futbol","Kurash","Boks","Shaxmat","Yengil atletika","Gimnastika"]),
+ S('qahr',"Qahramon",["Yosh iste'dod","Faxriy sportchi","Murabbiy","Jamoa"]),
+ S('maqsad',"Maqsad",["Chempionat","Olimpiada","Katta sportga qaytish","Birinchi g'alaba"]),
+ S('tosiq',"To'siq",["Jarohat","Kambag'allik","Kuchli raqib","O'ziga ishonmaslik"]),
+ S('final',"Final",["G'alaba","Mag'lubiyat, lekin ma'naviy g'alaba","Ochiq"])]},
+{id:'pyesa',n:'Pyesa',L:'Π',c:'#9d0208',gi:'#fff',d:"Sahna uchun asar: pardalar, ko'rinishlar va dialoglar.",ch:4,kind:'play',x:[
+ S('tur',"Turi",["Drama","Komediya","Tragediya","Tragikomediya"]),
+ S('soni',"Personajlar soni",["3–5 ta","6–8 ta","9 va undan ko'p"]),
+ S('sahna',"Sahna",["Bitta xona","Bir necha joy","Minimalist, dekoratsiyasiz"]),
+ S('davr',"Davr",["Hozirgi","Tarixiy","Zamonsiz"]),
+ S('remarka',"Remarkalar",["Kam","Batafsil"])]},
+{id:'doston',n:'Doston',L:'⚘',c:'#ffb703',gi:'#111',d:"Xalq dostonlari ruhidagi qahramonlik va ishq eposi.",ch:6,kind:'poetry',x:[
+ S('tur',"Doston turi",["Qahramonlik dostoni","Ishqiy doston","Tarixiy doston","Ertak-doston"]),
+ S('vazn',"Vazn",["Barmoq (7–8 bo'g'in)","Barmoq (11 bo'g'in)","Erkin"]),
+ S('aralash',"Shakl",["Faqat she'r","She'r va nasr aralash (baxshi uslubida)"]),
+ S('qahr',"Qahramon",["Botir","Oshiq va ma'shuqa","Xalq himoyachisi","Donishmand"]),
+ S('sehr',"Afsonaviy unsurlar",["Ko'p (devlar, parilar)","Biroz","Yo'q"])]},
+{id:'sayohat',n:'Sayohatnoma',L:'✈',c:'#48cae4',gi:'#03222b',d:"Yo'l hikoyasi: shaharlar, odamlar va ichki o'zgarish.",ch:10,kind:'prose',x:[
+ S('yonalish',"Yo'nalish",["O'zbekiston bo'ylab","Ipak yo'li shaharlari","Yevropa","Osiyo","Butun dunyo"]),
+ S('transport',"Qanday sayohat",["Piyoda","Avtomobil","Poyezd","Velosiped","Kema"]),
+ S('qahr',"Sayyohlar",["Yolg'iz sayyoh","Juftlik","Do'stlar","Ota va farzand"]),
+ S('urg',"Urg'u",["Madaniyat va taom","Odamlar","Tabiat","Ichki o'zgarish"]),
+ S('ohang',"Ohang",["Quvnoq","O'ychan","Sarguzashtli"])]},
+{id:'bsarguzasht',n:'Bolalar sarguzashti',L:'⚑',c:'#ffbe0b',gi:'#111',d:"8–12 yoshlilar uchun do'stlar, sir va katta sarguzasht.",ch:10,kind:'prose',x:[
+ S('yosh',"O'quvchi yoshi",["8–10","10–12"]),
+ S('jamoa',"Qahramonlar",["Ikki do'st","Uch-to'rt do'st","Aka-uka yoki opa-singil","Bola va hayvon"]),
+ S('sir',"Sarguzasht",["Xazina xaritasi","Yo'qolgan uy hayvoni","Maktab siri","Sehrli eshik"]),
+ S('saboq',"Saboq",["Do'stlik","Jasorat","Halollik","Mas'uliyat"]),
+ S('hazil',"Hazil",["Kam","Ko'p"])]},
+{id:'mifologiya',n:'Afsonalar talqini',L:'☉',c:'#9b5de5',gi:'#fff',d:"Qadimiy afsona va miflarning yangi badiiy talqini.",ch:12,kind:'prose',x:[
+ S('manba',"Manba",["Turkiy afsonalar","Zardushtiylik miflari","Sharq afsonalari","Yunon miflari","Aralash"]),
+ S('talqin',"Talqin",["Asl ruhida","Zamonaviy davrga ko'chirilgan","Yovuz qahramon nigohidan"]),
+ S('qahr',"Qahramon",["Xudo yoki ruh","Afsonaviy qahramon","Oddiy odam"]),
+ S('ohang',"Ohang",["Epik","Lirik","Qorong'i"])]},
+{id:'falsafiy',n:'Falsafiy roman',L:'Φ',c:'#adb5bd',gi:'#111',d:"Hayot mazmuni, erkinlik va vaqt haqida o'ylatadigan roman.",ch:10,kind:'prose',x:[
+ S('savol',"Asosiy savol",["Hayot mazmuni","Erkinlik va tanlov","Vaqt va o'lim","Yaxshilik va yomonlik","Ishonch"]),
+ S('shakl',"Shakl",["Syujetli roman","Dialoglar","Masal-roman","Kundalik"]),
+ S('qahr',"Qahramon",["Faylasuf","Oddiy odam","Bola","Keksa odam"]),
+ S('yechim',"Yechim",["Javob topiladi","Savol ochiq qoladi"])]}
 ];
 const COMMON=[
  S('auditoriya',"Auditoriya",["Bolalar (6–9)","O'smirlar (10–15)","Yoshlar (16–25)","Kattalar","Barcha uchun"]),
@@ -784,15 +987,31 @@ const COMMON=[
  S('surat',"Sur'at",["Sekin, chuqur","Muvozanatli","Tez, dinamik"]),
  S('uslub',"Yozuv uslubi",["Klassik o'zbek nasri","Zamonaviy, sodda","Boy tasviriy","Qisqa jumlalar, minimalist","Dialoglarga boy"]),
  S('yakun',"Yakun",["Baxtli","Fojiali","Ochiq","Kutilmagan burilish","Achchiq-shirin"])];
-const TXT=[['joy',"Joy va davr","Masalan: 1990-yillar, Farg'ona"],['qahramon',"Bosh qahramon","Ismi, yoshi, xarakteri"],['goya',"Asosiy g'oya / mavzu","Kitob nima haqida o'ylatadi?"],['albatta',"Albatta bo'lsin","Sahna, timsol, ibora..."],['taqiq',"Bo'lmasin","Nimalardan qochish kerak"]];
+const ADV=[
+ S('tuzilma',"Syujet tuzilmasi",["Uch pardali klassik","Qahramon yo'li","Parallel chiziqlar","Halqa kompozitsiya","Teskari xronologiya"]),
+ S('vaqtt',"Vaqt tartibi",["Xronologik","Esdaliklar bilan (flashback)","Ikki davr parallel"]),
+ S('prolog',"Prolog va epilog",["Ikkalasi ham","Faqat prolog","Faqat epilog","Yo'q"]),
+ S('boboxir',"Bob yakunlari",["Har bob intriga bilan tugasin","Tinch, mantiqiy","Aralash"]),
+ S('arxetip',"Bosh qahramon arxetipi",["Qahramon","Oddiy odam","Isyonchi","Donishmand","Izlovchi","Antiqahramon"]),
+ S('rivoj',"Qahramon o'zgarishi",["Ijobiy o'sish","Fojiaviy qulash","Deyarli o'zgarmaydi","Butunlay yangi odamga aylanadi"]),
+ S('antag',"Antagonist",["Aniq yovuz shaxs","Jamiyat yoki tuzum","Tabiat yoki taqdir","Qahramonning o'zi","Bir nechta"]),
+ S('ikkinchi',"Qo'shimcha syujet chiziqlari",["Yo'q","1 ta","2–3 ta"]),
+ S('romantika',"Romantik chiziq",["Yo'q","Yon chiziq","Asosiy chiziqlardan biri"]),
+ S('dialog',"Dialog ulushi",["Kam","O'rtacha","Ko'p"]),
+ S('tasvir',"Tasvir zichligi",["Lo'nda","O'rtacha","Boy, batafsil"]),
+ S('hazila',"Hazil darajasi",["Yo'q","Yengil","Ko'p"]),
+ S('lugat',"Til boyligi",["Adabiy til","Maqol va iboralar bilan","Sheva unsurlari bilan","Zamonaviy so'zlashuv tili"]),
+ S('shafqat',"Shafqatsiz sahnalar",["Umuman yo'q","Faqat ishora","O'rtacha"])];
+const TXT=[['joy',"Joy va davr","Masalan: 1990-yillar, Farg'ona"],['qahramon',"Bosh qahramon","Ismi, yoshi, xarakteri"],['goya',"Asosiy g'oya / mavzu","Kitob nima haqida o'ylatadi?"],['albatta',"Albatta bo'lsin","Sahna, timsol, ibora..."],['taqiq',"Bo'lmasin","Nimalardan qochish kerak"],['antagonist',"Antagonist","Ismi, maqsadi, xarakteri"],['yordamchi',"Ikkinchi darajali qahramonlar","Ismlar va rollar"],['sahna',"Kalit sahnalar","Albatta bo'lishi kerak bo'lgan sahnalar"],['final',"Final g'oyasi","Oxiri qanday bo'lishini bilsangiz"],['nom',"Kitob nomi","Bo'sh qolsa AI o'ylab topadi"]];
 const LANG=["O'zbek (lotin)","O'zbek (kirill)","Rus","Ingliz"];
 const SIZE={"Qisqa (~700 so'z)":700,"O'rtacha (~1300 so'z)":1300,"Uzun (~2200 so'z)":2200};
 const VOL={"Qissa (~60 bet)":60,"Qisqa roman (~120 bet)":120,"To'liq kitob (~200 bet)":200,"Katta roman (~300 bet)":300};
 const WPP=250,PART_W=1500,VDEF="To'liq kitob (~200 bet)";
+const QA={"Ikki bosqich: muharrir + korrektor (tavsiya)":2,"Faqat korrektor (imlo)":1,"O'chirilgan (tezroq)":0},QDEF="Ikki bosqich: muharrir + korrektor (tavsiya)";
 const TIER={"Tez":"quick","Muvozanat":"default","Eng kuchli":"complex"};
 const LIC=["Barcha huquqlar himoyalangan","CC BY 4.0 — manba ko'rsatilsa erkin foydalanish","CC BY-NC 4.0 — notijorat foydalanish","CC BY-NC-ND 4.0 — notijorat, o'zgartirishsiz","Jamoat mulki (CC0)"];
 const COVST=["illyustrativ","minimal","geometrik","retro","sirli"];
-const IDEAS={drama:"Qishloqdan shaharga ko'chib kelgan ona va qizning bir-birini qayta kashf etishi",detektiv:"Toshkentdagi eski kutubxonada noyob qo'lyozma yo'qoladi, kutubxonachi tergovni o'zi boshlaydi",fantastika:"2070-yil, Orol dengizi qayta tiklangan, ammo uning tubida sirli signal topiladi",fentezi:"Devlar bilan bitim tuzgan qishloq va bu bitimni buzgan yosh temirchi",tarixiy:"Samarqand rasadxonasida ishlagan yosh shogird va uning ustoziga sodiqligi",sarguzasht:"Pomir tog'larida yo'qolgan ekspeditsiyani izlagan uch do'st",sevgi:"Ikki raqib restoran egalarining farzandlari bir-birini sevib qoladi",dahshat:"Bobosidan qolgan eski hovlida har kecha kimdir qozon qaynatadi",triller:"Bank xodimi bir kechada o'z nomidan ochilgan maxfiy hisobni topadi",ertak:"Uyquchi kichkina tulki va uning yulduzlarni sanashni o'rgangan kuni",hikoyalar:"Bir mahalla, bir ko'cha, sakkiz xonadon, sakkiz taqdir",sheriyat:"Ona yurt, bolalik va ulg'ayish haqida she'rlar",satira:"Ma'lumotnoma olish uchun 40 ta idoraga borgan odam",memuar:"Urushdan keyingi yillarda ulg'aygan yetim bolaning hayot yo'li",rivoyat:"Sabr, qanoat va so'zning qadri haqidagi rivoyatlar"};
+const IDEAS={drama:"Qishloqdan shaharga ko'chib kelgan ona va qizning bir-birini qayta kashf etishi",detektiv:"Toshkentdagi eski kutubxonada noyob qo'lyozma yo'qoladi, kutubxonachi tergovni o'zi boshlaydi",fantastika:"2070-yil, Orol dengizi qayta tiklangan, ammo uning tubida sirli signal topiladi",fentezi:"Devlar bilan bitim tuzgan qishloq va bu bitimni buzgan yosh temirchi",tarixiy:"Samarqand rasadxonasida ishlagan yosh shogird va uning ustoziga sodiqligi",sarguzasht:"Pomir tog'larida yo'qolgan ekspeditsiyani izlagan uch do'st",sevgi:"Ikki raqib restoran egalarining farzandlari bir-birini sevib qoladi",dahshat:"Bobosidan qolgan eski hovlida har kecha kimdir qozon qaynatadi",triller:"Bank xodimi bir kechada o'z nomidan ochilgan maxfiy hisobni topadi",ertak:"Uyquchi kichkina tulki va uning yulduzlarni sanashni o'rgangan kuni",hikoyalar:"Bir mahalla, bir ko'cha, sakkiz xonadon, sakkiz taqdir",sheriyat:"Ona yurt, bolalik va ulg'ayish haqida she'rlar",satira:"Ma'lumotnoma olish uchun 40 ta idoraga borgan odam",memuar:"Urushdan keyingi yillarda ulg'aygan yetim bolaning hayot yo'li",rivoyat:"Sabr, qanoat va so'zning qadri haqidagi rivoyatlar",oilaviy:"Farg'onadagi bir hovli va unda yuz yil yashagan to'rt avlod",psixologik:"Har kecha bir xil tushni ko'radigan rassom va uning unutilgan bolaligi",urush:"1942-yil, frontga ketgan otasini kutayotgan o'n yoshli bola",yoshlar:"Yangi maktabga kelgan qiz va uning shaxmat to'garagidagi do'stlari",sehrli:"Bir qishloqda yomg'ir uch yil to'xtamaydi, faqat bir oila buning sababini biladi",distopiya:"Xotiralarni sotish mumkin bo'lgan shaharda o'z bolaligini qaytarib olmoqchi bo'lgan ayol",kriminal:"1990-yillar Toshkent: bozordagi kichik o'g'ri katta o'yinga aralashib qoladi",biografik:"Qishloqdan chiqib dunyo chempioni bo'lgan kurashchining hayoti",sport:"Jarohatdan keyin ringga qaytgan bokschi va uning qiz murabbiyi",pyesa:"Bir oila to'y oldidan bir xonada yig'iladi va eski sir ochiladi",doston:"Tog' ortidagi dev bilan olishgan yosh cho'pon va uning sevgisi",sayohat:"Velosipedda Samarqanddan Istanbulgacha yo'lga chiqqan ikki do'st",bsarguzasht:"Buvisining sandig'idan topilgan xarita va uch do'stning yozgi sarguzashti",mifologiya:"To'maris afsonasining malika nigohidan yangi talqini",falsafiy:"Vaqtni to'xtatish qobiliyatini olgan soatsoz va uning tanlovi"};
 const gOf=id=>G.find(g=>g.id===id)||G[0];
 
 /* ---------- storage ---------- */
@@ -833,8 +1052,17 @@ const Store={mode:'local',db:null,uid:null,q:{},
 };
 
 /* ---------- AI ---------- */
-let AIp=null;
-const ai=()=>window.__ai?Promise.resolve(window.__ai):(AIp||(AIp=(async()=>{try{return window.claude&&claude.use?await claude.use('sample'):null}catch(e){return null}})()));
+let AIs=null;
+const ART_URL='https://claude.ai/artifact/DpSUYYYRnVoeSycuVqg681';
+const ai=async()=>{
+ if(window.__ai)return window.__ai;if(AIs)return AIs;
+ const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+ for(let t=0;inFrame&&t<40&&!(window.claude&&claude.use);t++)await new Promise(r=>setTimeout(r,250));
+ if(!(window.claude&&claude.use))return null;
+ try{AIs=await claude.use('sample')}catch(e){AIs=null}
+ return AIs};
+const NOAI="AI bu oynada ulanmadi. Kitob ustaxonasi AI bilan faqat Claude ichida ishlaydi.";
+const noAI=()=>toast(NOAI);
 const errTxt=e=>({not_granted:"AI'dan foydalanishga ruxsat berilmadi.",sampling_disabled:"Bu hisobda AI mavjud emas.",rate_limited:"Limitga yetdingiz. Birozdan so'ng qayta urinib ko'ring.",refused:"AI bu so'rovni bajarmadi. G'oyani o'zgartirib ko'ring.",invalid_json:"AI javobini o'qib bo'lmadi. Qayta urinib ko'ring.",session_expired:"Qayta tizimga kiring.",prompt_too_large:"So'rov juda katta.",cancelled:"To'xtatildi."}[e&&e.code]||"Xatolik yuz berdi. Qayta urinib ko'ring.");
 
 /* ---------- state ---------- */
@@ -969,14 +1197,16 @@ $('heroShelf').onclick=()=>$('shelfSec').scrollIntoView({behavior:'smooth'});
 
 /* ---------- create form ---------- */
 $('genres').innerHTML='';
-const KN={prose:'Roman',stories:"To'plam",poetry:"She'riyat"};
-const gUnit=g=>g.kind==='poetry'?"bo'lim":g.kind==='stories'?'hikoya':'bob';
+const GOMSG="Bosing: AI avval nom, qahramonlar, boblar rejasi va muqovani yaratadi, keyin boblarni yozdirasiz.";
+const KN={prose:'Roman',stories:"To'plam",poetry:"She'riyat",play:'Pyesa'};
+const UNIT={poetry:"bo'lim",stories:'hikoya',play:'parda',prose:'bob'};
+const gUnit=g=>UNIT[g.kind]||'bob';
 const num2=g=>String(G.indexOf(g)+1).padStart(2,'0');
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 let KF='';
 const renderGenres=()=>{
  $('kinds').innerHTML=[['','Hammasi'],...Object.entries(KN)].map(([k,v])=>`<button data-k="${k}" class="${KF===k?'on':''}">${v}<small>${k?G.filter(g=>g.kind===k).length:G.length}</small></button>`).join('');
- $('genres').innerHTML=G.filter(g=>!KF||g.kind===KF).map(g=>`<button class="gc${SEL&&SEL.id===g.id?' on':''}" data-g="${g.id}" style="--g:${g.c};--gi:${g.gi}"><span class="top"><span class="no">${num2(g)}</span><span class="kd">${KN[g.kind]}</span></span><span class="L">${esc(g.L)}</span><b>${esc(g.n)}</b><span class="d">${esc(g.d)}</span><span class="op"><span>${g.x.length+COMMON.length} sozlama</span><span>${g.ch} ${gUnit(g)}</span></span></button>`).join('');
+ $('genres').innerHTML=G.filter(g=>!KF||g.kind===KF).map(g=>`<button class="gc${SEL&&SEL.id===g.id?' on':''}" data-g="${g.id}" style="--g:${g.c};--gi:${g.gi}"><span class="top"><span class="no">${num2(g)}</span><span class="kd">${KN[g.kind]}</span></span><span class="L">${esc(g.L)}</span><b>${esc(g.n)}</b><span class="d">${esc(g.d)}</span><span class="op"><span>${g.x.length+COMMON.length+ADV.length+TXT.length} sozlama</span><span>${g.ch} ${gUnit(g)}</span></span></button>`).join('');
  $('genres').classList.toggle('has',!!SEL);
 };
 renderGenres();
@@ -989,8 +1219,9 @@ const upd=()=>{const g=SEL;if(!g||!$('pr'))return updSteps([!!g,0,0,0]);
  const idea=val('pr'),au=val('m_author'),cst=val('m_cst').toLowerCase()||'illyustrativ',wd=idea.split(/\s+/).filter(Boolean);
  const t=wd.length?wd.slice(0,5).join(' ').replace(/[.,;:!?]+$/,'')+(wd.length>5?'…':''):g.n;
  $('prc').textContent=idea.length+' / 1500';
+ if(idea&&$('pr').classList.contains('need')){$('pr').classList.remove('need');$('goMsg').className='msg';$('goMsg').textContent=GOMSG}
  $('pv').innerHTML=coverHTML({id:'pv-'+g.id,genre:g.id,title:t,meta:{author:au||'Muallif',cst},cover:{}},{mini:1});
- const n=+val('nCh')||g.ch,pgs=VOL[val('vol')]||200,w=pgs*WPP,ks=[...g.x.map(s=>'x_'+s.k),...COMMON.map(s=>'c_'+s.k),...TXT.map(([k])=>'t_'+k)],ch=ks.filter(id=>val(id));
+ const n=+val('nCh')||g.ch,pgs=VOL[val('vol')]||200,w=pgs*WPP,ks=[...g.x.map(s=>'x_'+s.k),...COMMON.map(s=>'c_'+s.k),...ADV.map(s=>'a_'+s.k),...TXT.map(([k])=>'t_'+k)],ch=ks.filter(id=>val(id));
  $('nChV').textContent=n;
  $('pvm').innerHTML=`<div class="big">≈ ${pgs} bet<small>~${fmt(w)} so'z · ${n} ${gUnit(g)} × ~${fmt(Math.round(w/n/50)*50)} so'z · ${esc(val('lang'))}</small></div>
  <div><div class="pvk" style="margin:0 0 8px">Siz belgilagan: ${ch.length} / ${ks.length}</div><div class="meter"><i style="width:${Math.round(ch.length/ks.length*100)}%"></i></div></div>
@@ -1005,16 +1236,21 @@ const selectGenre=id=>{
   <section class="blk prompt"><h3 class="bh"><i>01</i><label for="pr">G'oyangizni yozing</label></h3>
    <div class="ta"><textarea id="pr" maxlength="1500" placeholder="Masalan: ${esc(IDEAS[g.id])}"></textarea><span class="prc" id="prc">0 / 1500</span></div>
    <div class="chips"><button type="button" id="ideaBtn">Namuna g'oyani qo'yish</button><span class="hint">Bir-ikki gap yetadi. G'oya qancha aniq bo'lsa, kitob shuncha sizniki bo'ladi.</span></div></section>
-  <section class="blk"><h3 class="bh"><i>02</i>${esc(g.n)} sozlamalari <small>tanlamasangiz, AI o'zi hal qiladi</small></h3>
+  <section class="blk" id="secG"><h3 class="bh"><i>02</i>${esc(g.n)} sozlamalari <small>${g.x.length} ta · tanlamasangiz, AI o'zi hal qiladi</small></h3>
+   <div class="chips"><button type="button" data-rnd="secG">Tasodifiy tanlash</button><button type="button" data-clr="secG">Hammasini AI'ga qoldirish</button></div>
    <div class="cgs">${g.x.map(s=>chipg('x_'+s.k,s.l,s.o)).join('')}</div></section>
-  <section class="blk"><h3 class="bh"><i>03</i>Hikoya va uslub</h3>
-   <div class="cgs">${COMMON.map(s=>chipg('c_'+s.k,s.l,s.o)).join('')}</div>
-   <div class="grid">${TXT.map(([k,l,ph])=>inp('t_'+k,l,ph)).join('')}</div></section>
-  <section class="blk"><h3 class="bh"><i>04</i>Hajm va sifat</h3>
+  <section class="blk" id="secC"><h3 class="bh"><i>03</i>Hikoya va uslub</h3>
+   <div class="chips"><button type="button" data-rnd="secC">Tasodifiy tanlash</button><button type="button" data-clr="secC">Hammasini AI'ga qoldirish</button></div>
+   <div class="cgs">${COMMON.map(s=>chipg('c_'+s.k,s.l,s.o)).join('')}</div></section>
+  <section class="blk" id="secA"><h3 class="bh"><i>04</i>Syujet va qahramonlar <small>${ADV.length+TXT.length} ta kengaytirilgan sozlama</small></h3>
+   <div class="chips"><button type="button" data-rnd="secA">Tasodifiy tanlash</button><button type="button" data-clr="secA">Hammasini AI'ga qoldirish</button></div>
+   <div class="grid">${TXT.map(([k,l,ph])=>inp('t_'+k,l,ph,'',k==='sahna'||k==='yordamchi'?'wide':'')).join('')}</div>
+   <details class="adv"><summary>Tuzilma, qahramon va til sozlamalari</summary><div class="cgs">${ADV.map(s=>chipg('a_'+s.k,s.l,s.o)).join('')}</div></details></section>
+  <section class="blk"><h3 class="bh"><i>05</i>Hajm va sifat</h3>
    <div class="grid">
-    <label class="rng">${g.kind==='poetry'?"Bo'limlar soni":g.kind==='stories'?"Hikoyalar soni":"Boblar soni"}<span class="rv" id="nChV">${g.ch}</span><input type="range" id="nCh" min="3" max="30" value="${g.ch}"></label>
+    <label class="rng">${{poetry:"Bo'limlar soni",stories:"Hikoyalar soni",play:"Pardalar soni"}[g.kind]||"Boblar soni"}<span class="rv" id="nChV">${g.ch}</span><input type="range" id="nCh" min="3" max="30" value="${g.ch}"></label>
     ${sel('lang',"Kitob tili",LANG,false,LANG[0])}</div>
-   <div class="cgs">${chipg('vol',"Kitob hajmi",Object.keys(VOL),VDEF,false)}${chipg('tier',"AI sifati",Object.keys(TIER),"Muvozanat",false)}</div></section>
+   <div class="cgs">${chipg('vol',"Kitob hajmi",Object.keys(VOL),VDEF,false)}${chipg('tier',"AI sifati",Object.keys(TIER),"Muvozanat",false)}${chipg('qa',"Sifat nazorati: har bir bo'lakni qayta ko'rib chiqish",Object.keys(QA),QDEF,false)}</div></section>
   <details><summary>Muqova va nashr ma'lumotlari</summary>
    <div class="cgs">${chipg('m_cst',"Muqova uslubi",COVST.map(cap),"Illyustrativ",false)}</div>
    <div class="grid">
@@ -1035,21 +1271,24 @@ const selectGenre=id=>{
    </div></details>
  </div>
  <aside class="fprev" aria-label="Jonli ko'rinish"><div class="in"><div class="pvk">Jonli ko'rinish</div><div id="pv"></div><div class="pvm" id="pvm"></div></div></aside></div>
- <div class="go"><span class="msg" id="goMsg">Avval kitob rejasi tuziladi: nom, annotatsiya, qahramonlar, boblar va muqova. Keyin boblarni yozdirasiz.</span><button class="hot" id="planBtn">Reja tuzish →</button></div>`;
+ <div class="go"><span class="msg" id="goMsg">${GOMSG}</span><button class="hot" id="planBtn">✦ Kitobni yaratish →</button></div>`;
  $('ideaBtn').onclick=()=>{$('pr').value=IDEAS[g.id];$('pr').focus();upd()};
  $('chgG').onclick=()=>$('genres').scrollIntoView({behavior:'smooth',block:'center'});
  $('planBtn').onclick=createBook;
  upd();f.scrollIntoView({behavior:'smooth'});
 };
 $('form').addEventListener('input',upd);$('form').addEventListener('change',upd);
-$('form').addEventListener('click',e=>{const b=e.target.closest('.cgo button');if(!b)return;const w=b.parentElement;$(w.dataset.for).value=b.dataset.v;w.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));upd()});
+$('form').addEventListener('click',e=>{const r=e.target.closest('[data-rnd],[data-clr]');
+ if(r){const sec=$(r.dataset.rnd||r.dataset.clr);sec.querySelectorAll('.cgo').forEach(w=>{const bs=[...w.querySelectorAll('button')],real=bs.filter(x=>x.dataset.v),pick=r.dataset.rnd?real[Math.floor(Math.random()*real.length)]:bs.find(x=>!x.dataset.v)||bs[0];
+  $(w.dataset.for).value=pick.dataset.v;bs.forEach(x=>x.classList.toggle('on',x===pick))});if(r.dataset.rnd){const d=sec.querySelector('details');if(d)d.open=true}upd();return}
+ const b=e.target.closest('.cgo button');if(!b)return;const w=b.parentElement;$(w.dataset.for).value=b.dataset.v;w.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));upd()});
 $('genres').onclick=e=>{const c=e.target.closest('.gc');if(c)selectGenre(c.dataset.g)};
 const val=id=>{const e=$(id);return e?String(e.value).trim():''};
 const createBook=async()=>{
  const g=SEL,idea=val('pr');
- if(!idea){$('goMsg').textContent="G'oyangizni yozing: bir-ikki gap ham yetadi.";$('goMsg').className='msg err';$('pr').focus();return}
- const set={};g.x.forEach(s=>{const v=val('x_'+s.k);if(v)set[s.l]=v});COMMON.forEach(s=>{const v=val('c_'+s.k);if(v)set[s.l]=v});TXT.forEach(([k,l])=>{const v=val('t_'+k);if(v)set[l]=v});
- const b={id:uid(),genre:g.id,idea,set,n:Math.min(30,Math.max(3,+val('nCh')||g.ch)),pages:VOL[val('vol')]||200,lang:val('lang')||LANG[0],tier:TIER[val('tier')]||'default',
+ if(!idea){$('goMsg').textContent="Avval g'oyangizni yozing: bir-ikki gap ham yetadi.";$('goMsg').className='msg err';$('pr').classList.add('need');$('pr').scrollIntoView({behavior:'smooth',block:'center'});$('pr').focus({preventScroll:true});return}
+ const set={};g.x.forEach(s=>{const v=val('x_'+s.k);if(v)set[s.l]=v});COMMON.forEach(s=>{const v=val('c_'+s.k);if(v)set[s.l]=v});ADV.forEach(s=>{const v=val('a_'+s.k);if(v)set[s.l]=v});TXT.forEach(([k,l])=>{const v=val('t_'+k);if(v)set[l]=v});
+ const b={id:uid(),genre:g.id,idea,set,n:Math.min(30,Math.max(3,+val('nCh')||g.ch)),pages:VOL[val('vol')]||200,lang:val('lang')||LANG[0],tier:TIER[val('tier')]||'default',qa:QA[val('qa')]??2,
   meta:{author:val('m_author'),cst:val('m_cst').toLowerCase()||'illyustrativ',pub:val('m_pub'),city:val('m_city'),year:val('m_year')||String(YEAR),ed:val('m_ed'),isbn:val('m_isbn'),udk:val('m_udk'),contact:val('m_contact'),lic:val('m_lic')||LIC[0],ded:val('m_ded'),about:val('m_about'),epi:$('m_epi').checked,ai:$('m_ai').checked,fic:$('m_fic').checked},
   title:'',plan:[],chDone:{},ch:{},cp:{},created:Date.now(),updated:Date.now(),status:'plan',_loaded:true};
  b.size=Math.round(b.pages*WPP/b.n);BOOKS.push(b);CUR=b;PART='reja';await Store.saveBook(b);go('kitob');makePlan(b);
@@ -1059,9 +1298,9 @@ const createBook=async()=>{
 const brief=b=>{const g=gOf(b.genre);
  return `Janr: ${g.n} (${g.d})
 Muallif g'oyasi: ${b.idea}
-${Object.entries(b.set).map(([k,v])=>`${k}: ${v}`).join('\n')||"Qo'shimcha sozlamalar: yo'q, o'zing eng yaxshisini tanla."}
+${Object.keys(b.set).length?"Muallif tanlagan sozlamalar (ularga qat'iy amal qil):\n"+Object.entries(b.set).map(([k,v])=>`- ${k}: ${v}`).join('\n'):"Qo'shimcha sozlamalar: yo'q, o'zing eng yaxshisini tanla."}
 Kitob tili: ${b.lang}. ${b.lang.includes('lotin')?"O'zbek lotin imlosiga qat'iy rioya qil (o', g', sh, ch, ʼ tutuq belgisi).":''}`};
-const planPrompt=b=>{const g=gOf(b.genre),unit=g.kind==='poetry'?"bo'lim (har birida she'rlar)":g.kind==='stories'?'hikoya':'bob';
+const planPrompt=b=>{const g=gOf(b.genre),unit=g.kind==='poetry'?"bo'lim (har birida she'rlar)":gUnit(g);
  return `Sen tajribali muharrir va yozuvchisan. Quyidagi ma'lumotlar asosida badiiy kitobning to'liq rejasini tuz.
 
 ${brief(b)}
@@ -1072,12 +1311,15 @@ ${b.meta.ded?'':"Bag'ishlov uchun qisqa (bir jumla) samimiy matn yoz."}
 
 Muqova uchun abstrakt yoki ramziy illyustratsiyani SVG qilib chiz: viewBox="0 0 600 900", faqat path, circle, ellipse, rect, polygon, polyline, line, g, defs, linearGradient, radialGradient, stop elementlari. Matn, rasm, script, style ishlatma. Ranglar kitob ruhiga mos, kontrastli bo'lsin. Yuqori 35% va pastki 15% sokinroq bo'lsin (u yerda sarlavha turadi). Hajmi 7000 belgidan oshmasin.
 
+Agar muallif "Kitob nomi"ni bergan bo'lsa, aynan shu nomni ishlat.
+
 Faqat bitta JSON qaytar, boshqa matn yozma:
 {"title":"kitob nomi","subtitle":"qisqa sarlavhaosti yoki bo'sh","tagline":"orqa muqova uchun bitta kuchli jumla","annotation":"90-130 so'zli annotatsiya","dedication":"","epigraph":{"text":"","source":""},"characters":[{"name":"","role":"","desc":"bir jumla"}],"world":"olam/makon haqida 2 jumla","chapters":[{"title":"","summary":"3-4 jumlali aniq mazmun"}],"cover":{"bg":"#RRGGBB","fg":"#RRGGBB","accent":"#RRGGBB","svg":"<svg ...>...</svg>"}}`};
-const chPrompt=(b,i,extra,j=0,k=1,sofar='')=>{const g=gOf(b.genre),p=b.plan[i],prev=i>0&&!j?(b.ch[i-1]||'').slice(-1400):'',per=Math.round(b.size/k),un=g.kind==='poetry'?"bo'lim":g.kind==='stories'?'hikoya':'bob';
- const fmt=g.kind==='poetry'?`Bu bo'limdagi she'rlarni yoz. Har bir she'r sarlavhasini "## " bilan boshla. Misralar alohida qatorda, bandlar orasida bitta bo'sh qator. Jami taxminan ${per} so'z.`
+const chPrompt=(b,i,extra,j=0,k=1,sofar='')=>{const g=gOf(b.genre),p=b.plan[i],prev=i>0&&!j?(b.ch[i-1]||'').slice(-1400):'',per=Math.round(b.size/k),un=gUnit(g);
+ const fmt=g.kind==='play'?`Pyesa formatida yoz. Har bir ko'rinish "## N-ko'rinish" sarlavhasi bilan boshlansin. Har bir replika alohida xatboshi: avval personaj ismi KATTA HARFLARDA va nuqta, keyin nutqi. Remarkalarni qavs ichida alohida xatboshida yoz. Jami taxminan ${per} so'z.`
+  :g.kind==='poetry'?`Bu bo'limdagi she'rlarni yoz. Har bir she'r sarlavhasini "## " bilan boshla. Misralar alohida qatorda, bandlar orasida bitta bo'sh qator. Jami taxminan ${per} so'z.`
   :`Taxminan ${per} so'z yoz. Xatboshilar orasida bitta bo'sh qator qoldir. Dialoglarni o'zbek an'anasiga ko'ra tire (—) bilan yoz. Sahna almashsa "***" alohida qatorda.`;
- return `Sen kuchli, o'ziga xos ovozga ega badiiy yozuvchisan. Kitobning ${i+1}-${g.kind==='poetry'?"bo'limini":g.kind==='stories'?'hikoyasini':'bobini'} yoz.
+ return `Sen kuchli, o'ziga xos ovozga ega badiiy yozuvchisan. Kitobning ${i+1}-${{poetry:"bo'limini",stories:'hikoyasini',play:'pardasini'}[g.kind]||'bobini'} yoz.
 
 ${brief(b)}
 
@@ -1095,16 +1337,75 @@ ${k>1?`Bu ${un} uzun va ${k} bo'lakda yoziladi. Hozir ${j+1}-bo'lakni yoz. ${j<k
 ${sofar?`Shu ${un}ning hozirgacha yozilgan qismi oxiri. Aynan shu joydan davom et, takrorlama:\n"""${sofar.slice(-1800)}"""`:''}
 ${extra?`Muallifning qo'shimcha ko'rsatmasi: ${extra}`:''}
 
-Talablar: ${fmt} Ko'rsat, aytma: his-tuyg'ularni harakat, detal va dialog orqali ber. Klishelardan qoch. Faqat matnning o'zini yoz: sarlavhasiz, izohsiz, markdown yulduzchalarisiz.`};
+Talablar: ${fmt}
+Professional yondash. Yozishdan oldin ichingda o'ylab ol: bu ${un}da nima sodir bo'ladi, qahramon nimani xohlaydi, nima to'sqinlik qiladi, sahna qanday tugaydi. Keyin yoz.
+- Mantiq: har bir voqea sababli bo'lsin. Reja, oldingi matn, qahramonlar ismi, yoshi, xarakteri, joy va vaqt bilan zid kelmasin.
+- Ko'rsat, aytma: his-tuyg'ularni harakat, detal va dialog orqali ber. Klishelar, bir xil jumla boshlanishlari va takrorlardan qoch.
+- Til: ${b.lang} adabiy tili me'yorlariga qat'iy amal qil. Imlo, grammatika va tinish belgilarida xato bo'lmasin. ${UZ(b)}
+Faqat matnning o'zini yoz: sarlavhasiz, izohsiz, markdown yulduzchalarisiz.`};
+const UZ=b=>b.lang.includes('lotin')?"O'zbek lotin alifbosi: o' va g' harflari, sh, ch, ng to'g'ri yozilsin; tutuq belgisi (ma'no, san'at, she'r) tushib qolmasin; qo'shimchalar to'g'ri qo'shilsin; ruscha va inglizcha so'zma-so'z tarjimalardan qoch.":b.lang.includes('kirill')?"O'zbek kirill alifbosi qoidalariga (ў, қ, ғ, ҳ, ъ) amal qil.":'';
+const editPrompt=(b,i,text,ctx)=>{const g=gOf(b.genre),p=b.plan[i]||{};
+ return `Sen tajribali adabiy muharrirsan. Quyidagi matn "${b.title}" kitobining ${i+1}-${gUnit(g)}idan ("${p.title||''}") olingan bo'lak. Uni professional muharrir sifatida diqqat bilan qayta ko'rib chiq va tuzat.
+
+Janr: ${g.n}
+${gUnit(g)} rejasi: ${p.summary||''}
+Qahramonlar: ${(b.chars||[]).map(c=>`${c.name} (${c.role})`).join(', ')||'—'}
+${ctx?`Bu bo'lakdan oldingi matnning oxiri (faqat davomiylikni tekshirish uchun, uni qaytarma):\n"""${ctx.slice(-1200)}"""\n`:''}
+Tekshir va tuzat:
+1. Mantiq va sabab-oqibat: uzilishlar, ziddiyatlar, asossiz harakatlar.
+2. Davomiylik: ismlar, yosh, joy, vaqt, oldingi voqealar bilan mosligi.
+3. Uslub: takrorlar, klishelar, g'aliz va uzun jumlalar, bir xil boshlanishlar.
+4. Imlo, grammatika va tinish belgilari (${b.lang}). ${UZ(b)}
+
+Qoidalar: syujetni, voqealarni va ma'noni o'zgartirma. Matnni qisqartirma: hajmi taxminan o'shancha qolsin. Xatboshi tuzilmasini, "## " sarlavhalari va "***" ajratgichlarini saqla. Faqat tuzatilgan to'liq matnni qaytar: izohsiz, ro'yxatsiz, kirish so'zlarisiz.
+
+MATN:
+"""${text}"""`};
+const proofPrompt=(b,text)=>`Sen ${b.lang} tilidagi badiiy matnlar bo'yicha tajribali korrektorsan. Quyidagi matnni so'zma-so'z sinchiklab o'qib chiq va faqat quyidagilarni tuzat:
+- imlo xatolari va harf tushib qolishi yoki almashishi;
+- grammatika: qo'shimchalar, kelishiklar, so'z mosligi;
+- tinish belgilari: vergul, nuqta, dialog tiresi (—), qo'shtirnoq;
+- qo'shib, ajratib yoki chiziqcha bilan yozilishi kerak bo'lgan so'zlar.
+${UZ(b)}
+Mazmunni, uslubni va so'z tanlovini o'zgartirma, hech narsani qisqartirma va qo'shma. Xatboshilarni, "## " va "***" belgilarini saqla. Faqat tuzatilgan to'liq matnni qaytar: izohsiz.
+
+MATN:
+"""${text}"""`;
+const planReviewPrompt=(b,r)=>`Sen tajribali muharrir va syujet bo'yicha maslahatchisan. Quyida badiiy kitob uchun tuzilgan reja bor. Uni tanqidiy ko'rib chiq va yaxshila.
+
+${brief(b)}
+
+REJA (JSON):
+${JSON.stringify({title:r.title,subtitle:r.subtitle,tagline:r.tagline,annotation:r.annotation,characters:r.characters,world:r.world,chapters:r.chapters})}
+
+Tekshir: sabab-oqibat zanjiri va mantiqiy uzilishlar; qahramonlar motivatsiyasi va rivoji; takrorlanuvchi yoki bo'sh boblar; avj nuqtasi va yakunning kuchi; janr talablari va muallif sozlamalariga muvofiqlik; nomlar va matnlarda imlo xatolari. Kamchiliklarni tuzat. ${r.chapters.length} ta ${gUnit(gOf(b.genre))} soni o'zgarmasin.
+Faqat bitta JSON qaytar: {"title":"","subtitle":"","tagline":"","annotation":"","characters":[{"name":"","role":"","desc":""}],"world":"","chapters":[{"title":"","summary":""}]}`;
+const okLen=(a,b)=>{const x=words(a),y=words(b);return y>=x*.85&&y<=x*1.35};
+const chunks=(t,max)=>{const out=[];let cur=[],n=0;String(t||'').split(/\n\s*\n/).forEach(pp=>{const w=words(pp);if(n+w>max&&cur.length){out.push(cur.join('\n\n'));cur=[];n=0}cur.push(pp);n+=w});if(cur.length)out.push(cur.join('\n\n'));return out};
+const polish=async(s,b,i,txt,pre,ctl,qa)=>{
+ const pass=async(phase,prompt)=>{RUN.phase=phase;renderTools();
+  try{const r=await s(prompt,{modelTier:b.tier,signal:ctl.signal,cache:false,onText:({text})=>{RUN.text=pre+text;streamPaint()}});
+   const t=String(r.text||'').replace(/^\s*"""|"""\s*$/g,'').trim();if(!r.truncated&&okLen(txt,t))txt=t}
+  catch(e){if(e&&e.code==='cancelled')throw{code:'cancelled',text:txt,whole:true};if(e&&(e.code==='rate_limited'||e.code==='not_granted'||e.code==='session_expired'))throw Object.assign({},e,{text:txt,whole:true})}
+  RUN.text=pre+txt;streamPaint()};
+ if(qa>=2)await pass('muharrir',editPrompt(b,i,txt,pre));
+ if(qa>=1)await pass('korrektor',proofPrompt(b,txt));
+ RUN.phase='yoz';return txt};
 
 /* ---------- generation ---------- */
 const setTools=()=>renderTools();
 const makePlan=async b=>{
- const s=await ai();if(!s){toast("AI faqat Claude ichida ochilganda ishlaydi.");b.err="AI mavjud emas: sahifani Claude ichida oching.";renderBook();return}
- const ctl=new AbortController();RUN={type:'plan',ctl};b.err='';renderBook();
+ if(RUN)return toast("Avval joriy ish tugashini kuting.");
+ const ctl=new AbortController();RUN={type:'plan',ctl,phase:'ulan'};b.err='';renderBook();
+ const s=await ai();if(!s){RUN=null;noAI();b.err='noai';renderBook();return}
+ RUN.phase='';renderBook();
  try{
   const r=await s.json(planPrompt(b),{modelTier:b.tier,signal:ctl.signal,cache:false});
   if(!r||!Array.isArray(r.chapters)||!r.chapters.length)throw{code:'invalid_json'};
+  if((b.qa??2)>0){RUN.phase='tekshir';renderBook();
+   try{const v=await s.json(planReviewPrompt(b,r),{modelTier:b.tier,signal:ctl.signal,cache:false});
+    if(v&&Array.isArray(v.chapters)&&v.chapters.length>=Math.max(3,r.chapters.length-1)&&v.chapters.every(c=>c&&c.title&&c.summary))['title','subtitle','tagline','annotation','characters','world','chapters'].forEach(k=>{if(v[k]&&(!Array.isArray(r[k])||Array.isArray(v[k])))r[k]=v[k]});
+   }catch(e){if(e&&e.code==='cancelled')throw e}}
   b.title=String(r.title||'Nomsiz kitob');b.subtitle=String(r.subtitle||'');b.tagline=String(r.tagline||'');b.annotation=String(r.annotation||'');
   b.world=String(r.world||'');b.chars=(r.characters||[]).slice(0,12).map(c=>({name:String(c.name||''),role:String(c.role||''),desc:String(c.desc||'')}));
   b.plan=r.chapters.slice(0,30).map(c=>({title:String(c.title||''),summary:String(c.summary||'')}));
@@ -1116,28 +1417,35 @@ const makePlan=async b=>{
  RUN=null;renderBook();
 };
 const writeCh=async(b,i,extra='',fresh=false)=>{
- const s=await ai();if(!s){toast("AI faqat Claude ichida ishlaydi.");return false}
+ const s=await ai();if(!s){noAI();return false}
  const k=Math.max(1,Math.ceil((b.size||1300)/PART_W));b.cp=b.cp||{};
  let j=0,base='';
  if(!fresh&&!extra&&!b.chDone[i]&&b.ch[i]&&b.cp[i]>0&&b.cp[i]<k){j=b.cp[i];base=b.ch[i]}
  const ctl=new AbortController();RUN={type:'ch',i,ctl,text:base,j,k};PART='c'+i;renderBook();
  try{
   for(;j<k;j++){RUN.j=j;renderTools();const pre=base?base+'\n\n':'';
-   const r=await s(chPrompt(b,i,extra,j,k,base),{modelTier:b.tier,signal:ctl.signal,cache:false,onText:({text})=>{RUN.text=pre+text;streamPaint()}});
-   base=tidy(pre+r.text);b.ch[i]=base;b.cp[i]=j+1;b.updated=Date.now();await Store.saveCh(b,i);await Store.saveBook(b);
+   RUN.phase='yoz';const r=await s(chPrompt(b,i,extra,j,k,base),{modelTier:b.tier,signal:ctl.signal,cache:false,onText:({text})=>{RUN.text=pre+text;streamPaint()}});
+   const txt=await polish(s,b,i,tidy(r.text),pre,ctl,b.qa??2);
+   base=tidy(pre+txt);b.ch[i]=base;b.cp[i]=j+1;b.updated=Date.now();await Store.saveCh(b,i);await Store.saveBook(b);
   }
   b.chDone[i]=true;b.updated=Date.now();await Store.saveBook(b);RUN=null;renderBook();return true;
  }catch(e){const part=e&&e.text;RUN=null;if(e&&e.code!=='cancelled')toast(errTxt(e));
-  if(part&&e.code!=='refused')b.ch[i]=tidy((base?base+'\n\n':'')+part);else if(base)b.ch[i]=base;
+  if(part&&e.code!=='refused'){b.ch[i]=tidy((base?base+'\n\n':'')+part);if(e.whole)b.cp[i]=j+1}else if(base)b.ch[i]=base;
   b.chDone[i]=false;await Store.saveCh(b,i);await Store.saveBook(b);renderBook();return false}
 };
+const reviewCh=async(b,i)=>{const s=await ai();if(!s)return noAI();
+ const ctl=new AbortController(),parts=chunks(b.ch[i],PART_W),out=[];RUN={type:'ch',i,ctl,text:b.ch[i],j:0,k:parts.length,review:true};PART='c'+i;renderBook();
+ try{for(let j=0;j<parts.length;j++){RUN.j=j;const pre=out.length?out.join('\n\n')+'\n\n':'';out.push(await polish(s,b,i,parts[j],pre,ctl,Math.max(1,b.qa??2)))}
+  b.ch[i]=tidy(out.join('\n\n'));b.updated=Date.now();await Store.saveCh(b,i);await Store.saveBook(b);toast("Tekshirildi: mantiq, uslub va imlo tuzatildi")}
+ catch(e){if(out.length){b.ch[i]=tidy([...out,...parts.slice(out.length)].join('\n\n'));await Store.saveCh(b,i)}if(e&&e.code!=='cancelled')toast(errTxt(e))}
+ RUN=null;renderBook()};
 const tidy=t=>String(t).replace(/\*\*(.+?)\*\*/g,'$1').replace(/^\s*#\s+/gm,'## ').replace(/\n{3,}/g,'\n\n').trim();
 const writeAll=async b=>{
  for(let i=0;i<b.plan.length;i++){if(b.chDone[i])continue;const ok=await writeCh(b,i);if(!ok)break}
  if(b.plan.every((_,i)=>b.chDone[i]))toast("Kitob to'liq yozildi!");
 };
 const redrawCover=async b=>{
- const s=await ai();if(!s)return toast("AI faqat Claude ichida ishlaydi.");
+ const s=await ai();if(!s)return noAI();
  RUN={type:'cover',ctl:new AbortController()};renderBook();
  try{const r=await s.json(`Badiiy kitob muqovasi uchun yangi illyustratsiya chiz.\nNomi: ${b.title}\nJanr: ${gOf(b.genre).n}\nAnnotatsiya: ${b.annotation}\nSVG: viewBox="0 0 600 900", faqat path, circle, ellipse, rect, polygon, polyline, line, g, defs, linearGradient, radialGradient, stop. Matn, rasm, style yo'q. Kontrastli, esda qoladigan, ramziy kompozitsiya. Yuqori 35% sokinroq. 7000 belgidan oshmasin.\nFaqat JSON: {"bg":"#RRGGBB","fg":"#RRGGBB","accent":"#RRGGBB","svg":"<svg ...>...</svg>"}`,{modelTier:b.tier,signal:RUN.ctl.signal,cache:false});
   b.cover={bg:hex(r.bg,''),fg:hex(r.fg,''),accent:hex(r.accent,''),svg:typeof r.svg==='string'?r.svg:'',v:Date.now()};await Store.saveBook(b);
@@ -1166,7 +1474,7 @@ const pageMap=b=>{const P=parts(b),f=P.findIndex(x=>x[2]==='ch');let p=P.slice(0
 const RKEY='kitob-ustaxona-read';let RP={th:'oq',fs:18,focus:false};
 try{Object.assign(RP,JSON.parse(localStorage.getItem(RKEY))||{})}catch(e){}
 const applyRP=()=>{$('rd').className='rd th-'+RP.th+(RP.focus?' focus':'');$('rd').style.setProperty('--fs',RP.fs+'px');try{localStorage.setItem(RKEY,JSON.stringify(RP))}catch(e){}};
-const unitName=b=>{const k=gOf(b.genre).kind;return k==='poetry'?"bo'lim":k==='stories'?'hikoya':'bob'};
+const unitName=b=>gUnit(gOf(b.genre));
 const renderBook=()=>{if(!CUR)return;applyRP();renderSide();renderTools();renderPage();renderNav();updateNav();rprog()};
 const navList=b=>parts(b).filter(p=>p[2]!=='x');
 const renderNav=()=>{const b=CUR,el=$('pnav');if(!b||!b.plan.length||(RUN&&RUN.type==='plan')){el.innerHTML='';return}
@@ -1181,7 +1489,7 @@ const renderSide=()=>{
  const sd=$('rside');sd.style.setProperty('--sb',bg);sd.style.setProperty('--sa',ac);
  let grp='';const G2=(k,t)=>t==='x'?'':t==='ch'?'Matn':['cover','titul','huquq','bagish','epigraf','mundarija'].includes(k)?'Kitob boshi':'Kitob oxiri';
  const IC={reja:'✎',nashr:'⚙',cover:'▣',titul:'T',huquq:'©',bagish:'♡',epigraf:'❝',mundarija:'≡',muallif:'✒',orqa:'▢'};
- sd.innerHTML=`<div class="rsh"><div class="mini">${coverHTML(b,{mini:1,busy:RUN&&RUN.type==='cover'})}</div><div><h4>${esc(b.title||'Reja tuzilmoqda…')}</h4>
+ sd.innerHTML=`<div class="rsh"><div class="mini">${coverHTML(b,{mini:1,busy:RUN&&RUN.type==='cover'})}</div><div><h4>${esc(b.title||(RUN&&RUN.type==='plan'?'Reja tuzilmoqda…':'Nomsiz kitob'))}</h4>
  <div class="m">${esc(gOf(b.genre).n)}${b.meta&&b.meta.author?' · '+esc(b.meta.author):''}<br>${b.plan.length?`${done}/${b.plan.length} ${unitName(b)} · ${fmt(totalW(b))} so'z`:'reja yo\'q'}</div>
  ${b.plan.length?`<div class="pring" style="--p:${Math.min(100,Math.round(wp/tp*100))}" title="Yozilgan betlar"><b>${wp}<small>/ ${tp} bet</small></b></div>`:''}</div></div>
  <ul class="parts">${P.map(([k,l,t,i])=>{const g2=G2(k,t),h=g2&&g2!==grp?`<li class="grp">${g2}</li>`:'';if(g2)grp=g2;
@@ -1190,7 +1498,7 @@ const renderSide=()=>{
 $('rside').onclick=e=>{const p=e.target.closest('[data-p]');if(p){PART=p.dataset.p;renderBook();$('page').scrollIntoView({block:'start'})}};
 const renderTools=()=>{const b=CUR;if(!b)return;const n=b.plan.length,d=b.plan.filter((_,i)=>b.chDone[i]).length,tp=tgtPages(b),wp=Math.round(totalW(b)/WPP);
  const rs=`<div class="rset" role="group" aria-label="O'qish sozlamalari">${[['oq','Oq'],['qogoz',"Qog'oz"],['tun','Tun']].map(([t,l])=>`<button class="sw sw-${t}${RP.th===t?' on':''}" data-th="${t}" title="${l}" aria-label="${l} fon"></button>`).join('')}<button data-fs="-1" aria-label="Harfni kichraytirish">A−</button><button data-fs="1" aria-label="Harfni kattalashtirish">A+</button><button data-focus class="${RP.focus?'on':''}" title="Yon panelni yashirish">Diqqat</button></div>`;
- $('tools').innerHTML=(RUN?`<div class="tst"><span class="pulse"></span><b>${RUN.type==='plan'?'Reja tuzilmoqda…':RUN.type==='cover'?'Muqova chizilmoqda…':`${RUN.i+1}-${unitName(b)} yozilmoqda`}</b>${RUN.type==='ch'?`<span id="rw">${fmt(words(RUN.text||''))} so'z</span>${RUN.k>1?`<span class="qp">${RUN.j+1}/${RUN.k} bo'lak</span>`:''}`:''}</div><div class="bar"><i style="width:${n?Math.min(100,wp/tp*100):5}%"></i></div><span class="sp"></span>${rs}<button class="hot" id="stop">To'xtatish</button>`
+ $('tools').innerHTML=(RUN?`<div class="tst"><span class="pulse"></span><b>${RUN.type==='plan'?(RUN.phase==='tekshir'?'Muharrir rejani tekshirmoqda…':'Reja tuzilmoqda…'):RUN.type==='cover'?'Muqova chizilmoqda…':`${RUN.i+1}-${unitName(b)}: ${RUN.phase==='muharrir'?'muharrir mantiq va uslubni tekshirmoqda':RUN.phase==='korrektor'?'korrektor imloni tekshirmoqda':RUN.review?'tekshirilmoqda':'yozilmoqda'}`}</b>${RUN.type==='ch'?`<span id="rw">${fmt(words(RUN.text||''))} so'z</span>${RUN.k>1?`<span class="qp">${RUN.j+1}/${RUN.k} bo'lak</span>`:''}`:''}</div><div class="bar"><i style="width:${n?Math.min(100,wp/tp*100):5}%"></i></div><span class="sp"></span>${rs}<button class="hot" id="stop">To'xtatish</button>`
  :`${n?`${d===n?'<span class="done">✓ Kitob tayyor</span>':`<button class="hot" id="all">${d||wp?`Davom ettirish (${n-d} ${unitName(b)})`:'Butun kitobni yozish'}</button>`}<div class="bpg"><span><b>${wp}</b> / ${tp} bet</span><div class="bar"><i style="width:${Math.min(100,wp/tp*100)}%"></i></div></div>`:''}<span class="sp"></span>${rs}
  ${n?`<div class="exp"><button id="dlH">HTML</button><button id="dlT">TXT</button><button id="cp">Nusxa</button></div>`:''}<button class="ghost" id="delB">O'chirish</button>`)+'<span class="rprog"><i id="rprog"></i></span>';
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
@@ -1212,9 +1520,10 @@ const m=()=>CUR.meta||{};
 const renderPage=()=>{
  const b=CUR,pg=$('page'),g=gOf(b.genre),M=m();pg.className='page';pg.style.cssText='--gc:'+g.c;
  if(['titul','bagish','epigraf','mundarija','muallif'].includes(PART)||/^c\d+$/.test(PART))pg.classList.add('rdp');
- if(b.err&&PART==='reja'){pg.innerHTML=`<div class="num">Xatolik</div><h2>Reja tuzilmadi</h2><p>${esc(b.err)}</p><div class="btns"><button class="hot" id="retry">Qayta urinish</button></div>`;$('retry').onclick=()=>makePlan(b);return}
- if(RUN&&RUN.type==='plan'){pg.innerHTML=`<div class="num">${esc(g.n)}</div><h2>Reja tuzilmoqda…</h2><div class="wait">AI g'oyangizni o'qib, nom, annotatsiya, qahramonlar, ${b.n} ta ${unitName(b)} rejasi va muqovani tayyorlayapti. Bu odatda 30–90 soniya oladi.<br><br><b>G'oya:</b> ${esc(b.idea)}</div>`;return}
+ if(b.err&&PART==='reja'){pg.innerHTML=`<div class="num">Xatolik</div><h2>Reja tuzilmadi</h2>${b.err==='noai'?`<p>${NOAI}</p><p style="font:15px/1.6 Manrope">Sahifani GitHub, kompyuterdagi fayl yoki boshqa saytdan ochgan bo'lsangiz, AI ishlamaydi. Uni Claude'da oching: <a href="${ART_URL}" target="_blank" rel="noopener">${ART_URL}</a></p><p style="font:15px/1.6 Manrope;color:#666">Claude ichida ochgan bo'lsangiz, sahifani yangilang (F5) va AI'dan foydalanishga ruxsat so'ralsa, ruxsat bering.</p>`:`<p>${esc(b.err)}</p>`}<div class="btns"><button class="hot" id="retry">Qayta urinish</button></div>`;$('retry').onclick=()=>makePlan(b);return}
+ if(RUN&&RUN.type==='plan'){pg.innerHTML=`<div class="num">${esc(g.n)}</div><h2>${RUN.phase==='tekshir'?'Reja tekshirilmoqda…':RUN.phase==='ulan'?"AI'ga ulanmoqda…":'Reja tuzilmoqda…'}</h2><div class="wait">${RUN.phase==='tekshir'?"Muharrir rejani qayta ko'rib chiqyapti: mantiqiy uzilishlar, qahramonlar motivatsiyasi, takrorlar va imlo. Kamchiliklar tuzatiladi.":`AI g'oyangizni o'qib, nom, annotatsiya, qahramonlar, ${b.n} ta ${unitName(b)} rejasi va muqovani tayyorlayapti.`} Bu odatda 30–90 soniya oladi.<br><br><b>G'oya:</b> ${esc(b.idea)}</div>`;return}
  if(!b.plan.length&&PART!=='reja')PART='reja';
+ if(PART==='reja'&&!b.plan.length){pg.innerHTML=`<div class="num">${esc(g.n)} · reja</div><h2>Reja hali tuzilmagan</h2><p>Bu kitobning g'oyasi saqlangan, lekin AI hali reja tuzmagan. Pastdagi tugmani bosing: AI nom, qahramonlar, ${b.n} ta ${unitName(b)} rejasi va muqovani tayyorlaydi.</p><p style="font:15px/1.6 Manrope;color:#666"><b>G'oya:</b> ${esc(b.idea)}</p><div class="btns"><button class="hot" id="mkPlan">Reja tuzish</button><button class="soft" id="delB2">Kitobni o'chirish</button></div><p style="font:14px/1.6 Manrope;color:#777;margin-top:18px">AI faqat Claude ichida ishlaydi. Kompyuterdagi fayl yoki GitHub'dan ochilgan sahifada reja tuzilmaydi: <a href="${ART_URL}" target="_blank" rel="noopener">${ART_URL}</a></p>`;$('mkPlan').onclick=()=>makePlan(b);$('delB2').onclick=()=>$('delB').click();return}
  const P=PART;
  if(P==='reja'){pg.classList.add('plan');
   pg.innerHTML=`<div class="num">${esc(g.n)} · reja</div><h2>${esc(b.title||'Reja')}</h2>
@@ -1269,8 +1578,9 @@ const renderPage=()=>{
   if(RUN&&RUN.type==='ch'&&RUN.i===i){pg.innerHTML=head+`<div class="txt" id="streamTxt">${RUN.text?prose(RUN.text):'<p style="color:#888;text-indent:0">AI o\'ylayapti… birinchi jumlalar tez orada chiqadi.</p>'}<span class="caret"></span></div>`;return}
   const t=b.ch[i];
   pg.innerHTML=head+(t?`<div class="txt" id="txt">${prose(t)}</div>${b.chDone[i]?'':'<div class="wait">Bu qism to\'liq yozilmagan (to\'xtatilgan yoki uzilgan). «Davom ettirish» tugmasi qolganini yozadi.</div>'}${foot}`:`<div class="wait"><b>Reja:</b> ${esc(c.summary)}</div>`)+
-  `<div class="btns" style="font-family:Manrope">${t&&!b.chDone[i]?`<button class="hot" id="cont" ${RUN?'disabled':''}>Davom ettirish</button>`:''}${t?`<button class="soft" id="edit">Tahrirlash</button>`:''}<button class="${t?'soft':'hot'}" id="wr" ${RUN?'disabled':''}>${t?'Qayta yozish':'Shu qismni yozish'}</button></div>`;
+  `<div class="btns" style="font-family:Manrope">${t&&!b.chDone[i]?`<button class="hot" id="cont" ${RUN?'disabled':''}>Davom ettirish</button>`:''}${t?`<button class="soft" id="edit">Tahrirlash</button><button class="soft" id="rv" ${RUN?'disabled':''}>Imlo va mantiqni tekshirish</button>`:''}<button class="${t?'soft':'hot'}" id="wr" ${RUN?'disabled':''}>${t?'Qayta yozish':'Shu qismni yozish'}</button></div>`;
   const ct=$('cont');if(ct)ct.onclick=()=>writeCh(b,i);
+  const rv=$('rv');if(rv)rv.onclick=()=>reviewCh(b,i);
   $('wr').onclick=()=>{if(!t)return writeCh(b,i);ask('Qayta yozish',"Ixtiyoriy: nimani o'zgartirish kerakligini yozing.",()=>writeCh(b,i,($('rwx')||{}).value||'',true),'Qayta yozish',`<textarea id="rwx" rows="3" placeholder="Masalan: dialoglar ko'proq, oxiri keskinroq bo'lsin"></textarea>`)};
   const ed=$('edit');if(ed)ed.onclick=()=>{const x=$('txt');const on=x.isContentEditable;
    if(on){x.contentEditable='false';b.ch[i]=serialize(x);b.chDone[i]=true;b.updated=Date.now();Store.saveCh(b,i);Store.saveBook(b);ed.textContent='Tahrirlash';renderSideOnly();toast('Saqlandi')}
@@ -1334,7 +1644,7 @@ $('contacts').addEventListener('click',async e=>{const b=e.target.closest('[data
 $('licList').innerHTML=LIC.map(l=>`<span>${esc(l.split(' — ')[0])}</span>`).join('');
 $('ltoc').onclick=e=>{const b=e.target.closest('[data-to]');if(b)$(b.dataset.to).scrollIntoView({behavior:'smooth',block:'start'})};
 const lgIO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)document.querySelectorAll('#ltoc button').forEach(b=>b.classList.toggle('on',b.dataset.to===x.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
-document.querySelectorAll('.art').forEach(a=>lgIO.observe(a));
+document.querySelectorAll('.lart').forEach(a=>lgIO.observe(a));
 $('fcontacts').innerHTML=CONTACT.map(c=>`<a href="${c.h}" target="_blank" rel="noopener" title="${c.l}">${esc(c.v)}</a>`).join('');
 
 /* ---------- menu ---------- */
@@ -1372,6 +1682,29 @@ document.addEventListener('keydown',e=>{
 });
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveInk);
 
+
+/* ---------- themes ---------- */
+const THEMES=[
+ {id:'asl',n:'Asl',d:"Qora fon, qizil urg'u, nafis serif",b:'#0b0b0c',i:'#f6f3ec',a:'#ff3d2e',f:'Fraunces,serif',w:900},
+ {id:'olov',n:'Olov',d:"To'q jigarrang va to'q sariq nur, ingichka harflar",b:'#1a0c05',i:'#f8efe5',a:'#ff6a1a',f:'"Inter Tight",sans-serif',w:300,font:'Inter+Tight:wght@300;400;600'},
+ {id:'qizil',n:'Qizil portfolio',d:"Qora va qizil, baland tor harflar",b:'#0a0a0a',i:'#f3f3f3',a:'#e3172b',f:'Oswald,sans-serif',w:700,font:'Oswald:wght@500;700&family=Inter:wght@400;600;700;800'},
+ {id:'bordo',n:'Bordo nafis',d:"Bordo va bej, nafis serif va qo'lyozma",b:'#1d0c10',i:'#efdcc8',a:'#c0485a',f:'"Playfair Display",serif',w:400,font:'Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Great+Vibes'},
+ {id:'noir',n:'Noir gazeta',d:"Oq-qora, og'ir gazeta harflari",b:'#ecebe7',i:'#111111',a:'#111111',f:'"Archivo Black",sans-serif',w:400,font:'Archivo+Black&family=Inter:wght@400;600;700;800'},
+ {id:'glitch',n:'Glitch',d:"Qora va neon yashil, terminal shrifti",b:'#030503',i:'#e8f6e8',a:'#39ff14',f:'"Space Mono",monospace',w:700,font:'Space+Mono:wght@400;700'}];
+const THKEY='kitob-ustaxona-th';
+const loadFont=t=>{if(!t||!t.font||document.getElementById('f-'+t.id))return;const l=document.createElement('link');l.id='f-'+t.id;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+t.font+'&display=swap';document.head.appendChild(l)};
+const curTh=()=>document.documentElement.dataset.th||'asl';
+const setTheme=id=>{const t=THEMES.find(x=>x.id===id)||THEMES[0];loadFont(t);
+ if(t.id==='asl')delete document.documentElement.dataset.th;else document.documentElement.dataset.th=t.id;
+ try{localStorage.setItem(THKEY,t.id)}catch(e){}renderThemes();requestAnimationFrame(moveInk)};
+const renderThemes=()=>{$('thg').innerHTML=THEMES.map(t=>`<button class="thc${curTh()===t.id?' on':''}" data-th="${t.id}" aria-pressed="${curTh()===t.id}"><span class="pv" style="--b:${t.b};--i:${t.i};--a:${t.a};--f:${t.f};--w:${t.w}"><u></u><u></u><i></i><b>Aa</b></span><strong>${esc(t.n)}</strong><small>${esc(t.d)}</small></button>`).join('')};
+const openTh=()=>{THEMES.forEach(loadFont);renderThemes();$('thpop').hidden=false;$('thb').setAttribute('aria-expanded','true')};
+const closeTh=()=>{$('thpop').hidden=true;$('thb').setAttribute('aria-expanded','false')};
+$('thb').onclick=e=>{e.stopPropagation();$('thpop').hidden?openTh():closeTh()};
+$('thg').onclick=e=>{const b=e.target.closest('[data-th]');if(b){setTheme(b.dataset.th);toast('Mavzu: '+THEMES.find(x=>x.id===b.dataset.th).n)}};
+document.addEventListener('click',e=>{if(!$('thpop').hidden&&!e.target.closest('#thpop,#thb'))closeTh()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTh();const t=e.target;if(e.key.toLowerCase()==='t'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(t.tagName)&&!t.isContentEditable){e.preventDefault();$('thpop').hidden?openTh():closeTh()}});
+loadFont(THEMES.find(x=>x.id===curTh()));
 /* ---------- start ---------- */
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('ov').classList.remove('show')});
 (async()=>{

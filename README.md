@@ -4,8 +4,10 @@ Kitob ustaxonasi badiiy kitob yaratish uchun bir sahifali veb-ilova. Siz janrni 
 
 ## Imkoniyatlar
 
-- **15 ta badiiy janr:** drama, detektiv, ilmiy fantastika, fentezi, tarixiy roman, sarguzasht, sevgi romani, dahshat, triller, bolalar ertagi, hikoyalar to'plami, she'riy to'plam, satira, memuar, masal va rivoyatlar.
-- **Batafsil sozlamalar:** har bir janrning o'z sozlamalari bor. Bundan tashqari hikoyachi, ohang, sur'at, uslub, yakun, hajm, til va AI sifatini tanlash mumkin.
+- **30 ta badiiy janr:** roman, to'plam, she'riyat va pyesa turlari. Ular orasida detektiv, fentezi, tarixiy roman, distopiya, urush romani, doston va boshqalar bor.
+- **Batafsil sozlamalar:** har bir janrning 6–8 ta o'z sozlamasi bor. Qo'shimcha 14 ta kengaytirilgan sozlama ham bor: syujet, qahramonlar, antagonist, final va boshqalar. Bundan tashqari hikoyachi, ohang, sur'at, uslub, hajm, til va AI sifatini tanlash mumkin.
+- **Professional sifat nazorati:** AI avval rejani yozadi, so'ng muharrir uni mantiq va izchillik bo'yicha tekshiradi. Har bir bo'lak yozilgach, muharrir mantiq va uslubni tuzatadi, korrektor esa imlo, grammatika va tinish belgilarini tekshiradi. Yozilgan boblarni "Imlo va mantiqni tekshirish" tugmasi bilan qayta tekshirtirish mumkin.
+- **6 ta sayt mavzusi:** Asl, Olov, Qizil portfolio, Bordo nafis, Noir gazeta va Glitch. Mavzu palitra tugmasi yoki T tugmasi bilan almashtiriladi.
 - **Kitob hajmi:** 60, 120, 200 yoki 300 bet. Odatiy hajm taxminan 200 bet (~50 000 so'z). Uzun boblar bir necha bo'lakda yoziladi, to'xtab qolsa davom ettirish mumkin.
 - **O'qish sahifasi:** rim raqamli bob boshlanishi, bet raqamlari, Oq, Qog'oz va Tun fonlari, harf o'lchami, "Diqqat" rejimi va ← → bilan sahifa almashtirish.
 - **Jonli ko'rinish:** g'oya va sozlamalarni kiritayotganingizda muqova, kitob hajmi va bet soni shu zahoti ko'rinib turadi.
@@ -26,6 +28,8 @@ Kitob ustaxonasi badiiy kitob yaratish uchun bir sahifali veb-ilova. Siz janrni 
 `index.html` faylini brauzerda oching.
 
 AI yozish va kitoblarni saqlash faqat Claude artefakti sifatida ochilganda ishlaydi, chunki ular `window.claude` imkoniyatlaridan foydalanadi. Oddiy brauzerda interfeys ochiladi, lekin AI ishlamaydi.
+
+Kitob yozish uchun ilovani Claude ichida oching: https://claude.ai/artifact/DpSUYYYRnVoeSycuVqg681
 
 ## Mualliflik huquqi
 
