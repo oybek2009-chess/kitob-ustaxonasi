@@ -1422,7 +1422,7 @@ const mkAI=c=>{const call=async(prompt,o={})=>{let text='';
   for(let k=0;;k++){try{return await(c.prov==='claude'?callClaude:callGemini)(c,prompt,{...o,onText:x=>{text=x.text;o.onText&&o.onText(x)}})}
    catch(e){if(e&&e.name==='AbortError')throw{code:'cancelled',text};
     if(e instanceof TypeError)e={code:'network',message:e.message};
-    if(e&&(e.code==='rate_limited'||e.code==='overloaded')&&k<2&&!text){await sleep((e.retry||(k?25:10))*1000);continue}
+    if(e&&(e.code==='rate_limited'||e.code==='overloaded'||e.code==='free_down')&&k<2&&!text){await sleep((e.retry||(k?25:10))*1000);continue}
     throw Object.assign({},e,{text:e.text||text})}}};
  const f=(p,o)=>call(p,o);
  f.json=async(p,o={})=>parseJSON((await call(p+"\n\nJavob sifatida faqat bitta to'g'ri JSON obyektini qaytar: izohsiz, markdown belgilarisiz.",{...o,json:true})).text);

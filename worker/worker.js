@@ -1,12 +1,56 @@
 // Kitob ustaxonasi: bepul umumiy AI uchun Cloudflare Worker.
 // Gemini kaliti Cloudflare'da yashirin saqlanadi (GEMINI_KEY) va brauzerga hech qachon chiqmaydi.
+// Zaxira tartibi: so'ralgan Gemini modeli -> boshqa Gemini modellari -> Cloudflare Workers AI.
 
 const ALLOWED_ORIGINS = ['https://oybek2009-chess.github.io'];
 const MODELS = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
-const MAX_BODY = 600000; // ~600 KB so'rov
+// Gemini zaxiralari: band, topilmadi yoki javob bermasa, keyingisi sinaladi
+const GEMINI_CHAIN = {
+  'gemini-flash-latest': ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-flash-lite-latest', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'],
+  'gemini-flash-lite-latest': ['gemini-flash-lite-latest', 'gemini-2.5-flash-lite', 'gemini-2.0-flash-lite', 'gemini-flash-latest', 'gemini-2.0-flash'],
+};
+// Oxirgi zaxira: Cloudflare'ning o'z AI modellari (kalit kerak emas, kunlik bepul limit bor)
+const CF_MODELS = ['@cf/google/gemma-3-12b-it', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct'];
+const MAX_BODY = 600000;
+const HEAD_TIMEOUT = 15000; // javob boshlanishini kutish (ms)
+// Yaqinda ishlamagan modellar bir necha daqiqa chetlab o'tiladi (har so'rovda kutmaslik uchun)
+const DOWN = new Map();
+const SKIP_MS = 5 * 60 * 1000;
+const isDown = m => (DOWN.get(m) || 0) > Date.now();
 
 const json = (obj, status, headers) =>
   new Response(JSON.stringify(obj), { status, headers: { ...headers, 'content-type': 'application/json' } });
+
+const withTimeout = async (url, init, ms) => {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms);
+  try { return await fetch(url, { ...init, signal: ctl.signal }); }
+  catch { return null; }
+  finally { clearTimeout(t); }
+};
+
+// Workers AI oqimini Gemini SSE ko'rinishiga o'giradi (sayt bir xil formatni o'qiydi)
+const cfToGemini = stream => {
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  let buf = '';
+  const out = text => enc.encode('data: ' + JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text }] } }] }) + '\n\n');
+  return stream.pipeThrough(new TransformStream({
+    transform(chunk, ctl) {
+      buf += dec.decode(chunk, { stream: true });
+      let k;
+      while ((k = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, k).trim(); buf = buf.slice(k + 1);
+        if (!line.startsWith('data:')) continue;
+        const d = line.slice(5).trim();
+        if (!d || d === '[DONE]') continue;
+        try { const j = JSON.parse(d); const t = j.response ?? j.choices?.[0]?.delta?.content; if (t) ctl.enqueue(out(t)); } catch {}
+      }
+    },
+    flush(ctl) {
+      ctl.enqueue(enc.encode('data: ' + JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text: '' }] }, finishReason: 'STOP' }] }) + '\n\n'));
+    },
+  }));
+};
 
 export default {
   async fetch(req, env) {
@@ -16,7 +60,7 @@ export default {
       'access-control-allow-origin': allowed ? origin : ALLOWED_ORIGINS[0],
       'access-control-allow-methods': 'POST, OPTIONS',
       'access-control-allow-headers': 'content-type',
-      'access-control-expose-headers': 'retry-after, x-free-limit',
+      'access-control-expose-headers': 'retry-after, x-free-limit, x-model',
       'access-control-max-age': '86400',
       vary: 'origin',
     };
@@ -24,15 +68,13 @@ export default {
 
     const url = new URL(req.url);
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/health'))
-      return json({ ok: true, service: 'kitob-ai', key: !!env.GEMINI_KEY }, 200, cors);
+      return json({ ok: true, service: 'kitob-ai', key: !!env.GEMINI_KEY, backup: !!env.AI }, 200, cors);
 
     const m = url.pathname.match(/^\/gemini\/([\w.-]+)$/);
     if (req.method !== 'POST' || !m) return json({ error: 'not_found' }, 404, cors);
     if (!allowed) return json({ error: 'origin' }, 403, cors);
     if (!MODELS.includes(m[1])) return json({ error: 'model' }, 400, cors);
-    if (!env.GEMINI_KEY) return json({ error: 'no_key' }, 503, cors);
 
-    // Bir kishi daqiqasiga juda ko'p so'rov yubormasin (LIMITER bog'lamasi ixtiyoriy)
     if (env.LIMITER) {
       const ip = req.headers.get('cf-connecting-ip') || 'anon';
       const { success } = await env.LIMITER.limit({ key: ip });
@@ -43,34 +85,63 @@ export default {
     if (raw.length > MAX_BODY) return json({ error: 'too_large' }, 413, cors);
     let inBody;
     try { inBody = JSON.parse(raw); } catch { return json({ error: 'bad_json' }, 400, cors); }
-    // Faqat matn so'rovi o'tadi: boshqa maydonlar (tools va h.k.) olib tashlanadi
     const contents = (Array.isArray(inBody.contents) ? inBody.contents : []).slice(0, 4).map(c => ({
       role: c && c.role === 'model' ? 'model' : 'user',
       parts: (Array.isArray(c && c.parts) ? c.parts : []).filter(p => p && typeof p.text === 'string').map(p => ({ text: p.text })),
     }));
     if (!contents.length || !contents[0].parts.length) return json({ error: 'empty' }, 400, cors);
     const gc = inBody.generationConfig || {};
+    const wantJson = gc.responseMimeType === 'application/json';
     const generationConfig = { maxOutputTokens: Math.min(+gc.maxOutputTokens || 8192, 32768) };
-    if (gc.responseMimeType === 'application/json') generationConfig.responseMimeType = 'application/json';
-
-    const g = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m[1]}:streamGenerateContent?alt=sse`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_KEY },
-      body: JSON.stringify({ contents, generationConfig }),
-    });
+    if (wantJson) generationConfig.responseMimeType = 'application/json';
 
     const h = new Headers(cors);
     h.set('cache-control', 'no-store');
-    if (g.status === 429) { // Google'ning bepul kunlik limiti tugadi
-      h.set('x-free-limit', '1');
-      return json({ error: 'free_limit' }, 429, Object.fromEntries(h));
+    h.set('content-type', 'text/event-stream; charset=utf-8');
+    let quota = false;
+
+    // 1) Gemini modellari navbat bilan
+    if (env.GEMINI_KEY) {
+      const chain = GEMINI_CHAIN[m[1]];
+      const live = chain.filter(x => !isDown(x));
+      for (const model of live.length ? live : chain) {
+        const g = await withTimeout(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_KEY },
+          body: JSON.stringify({ contents, generationConfig }),
+        }, HEAD_TIMEOUT);
+        if (g && g.ok) { DOWN.delete(model); h.set('x-model', model); return new Response(g.body, { status: 200, headers: h }); }
+        if (!g || g.status >= 500 || g.status === 404) DOWN.set(model, Date.now() + SKIP_MS);
+        if (g && g.status === 429) quota = true;
+        if (g && g.status === 400) {
+          const t = await g.text();
+          // Model topilmasa yoki qo'llamasa keyingisiga o'tamiz, boshqa 400 xatolar qaytariladi
+          if (/not found|not supported|unsupported|model/i.test(t)) DOWN.set(model, Date.now() + 60 * 60 * 1000);
+          else return json({ error: 'upstream', status: 400, detail: t.slice(0, 400) }, 400, cors);
+        } else if (g) { try { await g.body?.cancel(); } catch {} }
+      }
     }
-    if (!g.ok) {
-      const t = (await g.text()).slice(0, 400);
-      // Kalit bilan bog'liq xatolar foydalanuvchiga "kalitingiz noto'g'ri" bo'lib ko'rinmasin
-      return json({ error: 'upstream', status: g.status, detail: g.status === 400 ? t : '' }, g.status === 400 ? 400 : 502, Object.fromEntries(h));
+
+    // 2) Cloudflare Workers AI (oxirgi zaxira)
+    if (env.AI) {
+      const prompt = contents.map(c => c.parts.map(p => p.text).join('\n')).join('\n\n');
+      for (const model of CF_MODELS) {
+        try {
+          const stream = await env.AI.run(model, {
+            messages: [
+              { role: 'system', content: "Sen o'zbek tilida yaxshi yozadigan yordamchisan. Foydalanuvchi qaysi tilni so'rasa, shu tilda yoz." + (wantJson ? ' Javob faqat bitta to\'g\'ri JSON obyekt bo\'lsin, boshqa matnsiz.' : '') },
+              { role: 'user', content: prompt },
+            ],
+            stream: true,
+            max_tokens: Math.min(generationConfig.maxOutputTokens, 8192),
+          });
+          h.set('x-model', model);
+          return new Response(cfToGemini(stream), { status: 200, headers: h });
+        } catch {}
+      }
     }
-    h.set('content-type', g.headers.get('content-type') || 'text/event-stream');
-    return new Response(g.body, { status: 200, headers: h });
+
+    if (quota) { h.set('x-free-limit', '1'); return json({ error: 'free_limit' }, 429, Object.fromEntries(h)); }
+    return json({ error: 'all_busy' }, 503, cors);
   },
 };
