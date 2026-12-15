@@ -1,0 +1,11 @@
+name = "kitob-ai"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Bir IP manzildan daqiqasiga ko'pi bilan 10 ta so'rov
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 10
+  period = 60

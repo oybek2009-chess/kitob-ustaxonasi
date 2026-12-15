@@ -897,7 +897,7 @@ html[data-th=glitch] .hot:not(.cta)::before{content:"> "}
 <div class="aimod" id="aimod" hidden><div class="aibox" role="dialog" aria-modal="true" aria-labelledby="aiT">
  <button class="aix" id="aix" aria-label="Yopish">✕</button>
  <span class="hkick">AI ulanishi</span><h3 id="aiT">Kitobni qaysi AI yozadi?</h3>
- <p class="aip">Sayt Claude ichida ochilsa, Claude AI'si o'zi ulanadi. Boshqa joyda (GitHub, kompyuter, telefon) ochilganda o'zingizning API kalitingiz kerak. Kalit faqat shu brauzerda saqlanadi va faqat tanlangan AI xizmatiga yuboriladi.</p>
+ <p class="aip" id="aip">Kitob yozish uchun Claude yoki Gemini API kalitingizni kiriting. Kalit faqat shu brauzerda saqlanadi va faqat tanlangan AI xizmatiga yuboriladi.</p>
  <div class="aiprov" id="aiprov">
   <button data-p="claude"><b>Claude</b><span>Eng sifatli matn va imlo. Pullik: Anthropic hisobidagi mablag'dan yechiladi.</span><a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Kalit olish ↗</a></button>
   <button data-p="gemini"><b>Gemini</b><span>Google AI. Kaliti bepul, sifat va imlo biroz pastroq, kunlik limit bor.</span><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Bepul kalit olish ↗</a></button>
@@ -1369,6 +1369,8 @@ const Store={mode:'local',db:null,uid:null,q:{},cache:null,idb:false,
 /* ---------- AI ---------- */
 let AIs=null;
 /* ---------- AI: Claude ichida sample, tashqarida o'z API kaliti ---------- */
+// Bepul umumiy AI: Cloudflare Worker manzili (worker/ papkasiga qarang). Bo'sh bo'lsa, bepul AI o'chiq.
+const FREE_AI='';
 const AIKEY='kitob-ustaxona-ai';
 let AIMEM=null;
 const aiSet=c=>{AIMEM=c;try{c?localStorage.setItem(AIKEY,JSON.stringify(c)):localStorage.removeItem(AIKEY)}catch(e){}};
@@ -1381,6 +1383,8 @@ const sse=async(res,onEvent,signal)=>{const rd=res.body.getReader(),dec=new Text
    const data=blk.split(/\r?\n/).filter(l=>l.startsWith('data:')).map(l=>l.slice(5).trim()).join('\n');
    if(data&&data!=='[DONE]'){let j;try{j=JSON.parse(data)}catch(e){continue}onEvent(j)}}}};
 const httpErr=async(res,prov)=>{let m='';try{m=await res.text()}catch(e){}const t=m.toLowerCase(),st=res.status;
+ if(res.headers.get('x-free-limit')||t.includes('"free_limit"'))return{code:'free_limit',message:m};
+ if(prov==='free'&&(st===502||st===503||st===403))return{code:'free_down',message:m};
  if(st===401||st===403||t.includes('api_key_invalid')||t.includes('invalid x-api-key')||t.includes('api key not valid'))return{code:'bad_key',message:m};
  if(t.includes('credit balance')||t.includes('billing'))return{code:'no_credit',message:m};
  if(st===429||t.includes('resource_exhausted'))return{code:'rate_limited',message:m,retry:+res.headers.get('retry-after')||0};
@@ -1402,10 +1406,10 @@ const callClaude=async(c,prompt,{onText,signal,modelTier},fb=true)=>{
  if(stop==='refusal')throw{code:'refused',text};
  return{text,truncated:stop==='max_tokens'}};
 const callGemini=async(c,prompt,{onText,signal,modelTier,json})=>{
- const model=PROV.gemini.m[modelTier]||PROV.gemini.m.default;
+ const model=PROV.gemini.m[modelTier]||PROV.gemini.m.default,free=c.prov==='free';
  const gc={maxOutputTokens:32768};if(json)gc.responseMimeType='application/json';
- const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`,{method:'POST',signal,headers:{'content-type':'application/json','x-goog-api-key':c.key},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:gc})});
- if(!res.ok)throw await httpErr(res,'gemini');
+ const res=await fetch(free?`${FREE_AI.replace(/\/$/,'')}/gemini/${model}`:`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`,{method:'POST',signal,headers:free?{'content-type':'application/json'}:{'content-type':'application/json','x-goog-api-key':c.key},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:gc})});
+ if(!res.ok)throw await httpErr(res,free?'free':'gemini');
  let text='',fin='',blocked=false;
  await sse(res,j=>{if(j.promptFeedback&&j.promptFeedback.blockReason)blocked=true;const cd=(j.candidates||[])[0];if(!cd)return;
   const t=((cd.content&&cd.content.parts)||[]).filter(x=>x.text&&!x.thought).map(x=>x.text).join('');
@@ -1428,11 +1432,12 @@ const ai=async()=>{
  const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
  for(let t=0;inFrame&&t<40&&!(window.claude&&claude.use);t++)await sleep(250);
  if(window.claude&&claude.use){try{AIs=await claude.use('sample')}catch(e){AIs=null}if(AIs)return AIs}
- const c=aiCfg();if(c)AIs=mkAI(c);
+ const c=aiCfg();if(c)AIs=mkAI(c);else if(FREE_AI)AIs=mkAI({prov:'free'});
  return AIs};
 const NOAI="AI hali ulanmagan. AI sozlamalarida Claude yoki Gemini API kalitini kiriting.";
+const FREEMSG="Bepul AI'ning bugungi umumiy limiti tugadi. Ertaga urinib ko'ring yoki AI sozlamalaridan o'z kalitingizni ulang: o'z kalitingiz bilan limit faqat sizniki bo'ladi.";
 const noAI=()=>{toast(NOAI);openAI()};
-const errTxt=e=>({bad_key:"API kalit noto'g'ri yoki faol emas. AI sozlamalarini tekshiring.",no_credit:"API hisobingizda mablag' yetarli emas. Hisobni to'ldiring yoki Gemini'ga o'ting.",overloaded:"AI serveri hozir band. Birozdan so'ng qayta urinib ko'ring.",network:"Internet aloqasi uzildi. Qayta urinib ko'ring.",api_error:"AI so'rovni qabul qilmadi. Kalit va modelni tekshiring.",not_granted:"AI'dan foydalanishga ruxsat berilmadi.",sampling_disabled:"Bu hisobda AI mavjud emas.",rate_limited:"Limitga yetdingiz. Birozdan so'ng qayta urinib ko'ring.",refused:"AI bu so'rovni bajarmadi. G'oyani o'zgartirib ko'ring.",invalid_json:"AI javobini o'qib bo'lmadi. Qayta urinib ko'ring.",session_expired:"Qayta tizimga kiring.",prompt_too_large:"So'rov juda katta.",cancelled:"To'xtatildi."}[e&&e.code]||"Xatolik yuz berdi. Qayta urinib ko'ring.");
+const errTxt=e=>({free_limit:FREEMSG,free_down:"Bepul AI hozir ishlamayapti. Birozdan keyin urinib ko'ring yoki AI sozlamalaridan o'z kalitingizni ulang.",bad_key:"API kalit noto'g'ri yoki faol emas. AI sozlamalarini tekshiring.",no_credit:"API hisobingizda mablag' yetarli emas. Hisobni to'ldiring yoki Gemini'ga o'ting.",overloaded:"AI serveri hozir band. Birozdan so'ng qayta urinib ko'ring.",network:"Internet aloqasi uzildi. Qayta urinib ko'ring.",api_error:"AI so'rovni qabul qilmadi. Kalit va modelni tekshiring.",not_granted:"AI'dan foydalanishga ruxsat berilmadi.",sampling_disabled:"Bu hisobda AI mavjud emas.",rate_limited:"Limitga yetdingiz. Birozdan so'ng qayta urinib ko'ring.",refused:"AI bu so'rovni bajarmadi. G'oyani o'zgartirib ko'ring.",invalid_json:"AI javobini o'qib bo'lmadi. Qayta urinib ko'ring.",session_expired:"Qayta tizimga kiring.",prompt_too_large:"So'rov juda katta.",cancelled:"To'xtatildi."}[e&&e.code]||"Xatolik yuz berdi. Qayta urinib ko'ring.");
 
 /* ---------- state ---------- */
 let BOOKS=[],CUR=null,PART='cover',RUN=null,SEL=null;
@@ -1755,7 +1760,7 @@ const polish=async(s,b,i,txt,pre,ctl,qa)=>{
  const pass=async(phase,prompt)=>{RUN.phase=phase;renderTools();
   try{const r=await s(prompt,{modelTier:b.tier,signal:ctl.signal,cache:false,onText:({text})=>{RUN.text=pre+text;streamPaint()}});
    const t=String(r.text||'').replace(/^\s*"""|"""\s*$/g,'').trim();if(!r.truncated&&okLen(txt,t))txt=t}
-  catch(e){if(e&&e.code==='cancelled')throw{code:'cancelled',text:txt,whole:true};if(e&&(e.code==='rate_limited'||e.code==='not_granted'||e.code==='session_expired'||e.code==='bad_key'||e.code==='no_credit'||e.code==='network'))throw Object.assign({},e,{text:txt,whole:true})}
+  catch(e){if(e&&e.code==='cancelled')throw{code:'cancelled',text:txt,whole:true};if(e&&(e.code==='rate_limited'||e.code==='not_granted'||e.code==='session_expired'||e.code==='bad_key'||e.code==='no_credit'||e.code==='network'||e.code==='free_limit'||e.code==='free_down'))throw Object.assign({},e,{text:txt,whole:true})}
   RUN.text=pre+txt;streamPaint()};
  if(qa>=2)await pass('muharrir',editPrompt(b,i,txt,pre));
  if(qa>=1)await pass('korrektor',proofPrompt(b,txt));
@@ -2268,10 +2273,11 @@ $('bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
  renderShelf();updateNav&&updateNav();toast(`Tiklandi: ${add} ta yangi, ${upd} ta yangilangan${skip?`, ${skip} tasi o'tkazib yuborildi`:''}`)};
 /* ---------- AI settings UI ---------- */
 let aiPick='claude';
-const aiDot=()=>{const c=aiCfg();$('aidot').className=c||(window.claude&&claude.use)?'on':'';$('aib').title=c?'AI: '+PROV[c.prov].n+' ulangan':'AI sozlamalari'};
+const aiDot=()=>{const c=aiCfg();$('aidot').className=c||FREE_AI||(window.claude&&claude.use)?'on':'';$('aib').title=c?'AI: '+PROV[c.prov].n+' ulangan':FREE_AI?'AI: bepul umumiy AI ulangan':'AI sozlamalari'};
 const aiProvUI=()=>document.querySelectorAll('#aiprov button').forEach(b=>b.classList.toggle('on',b.dataset.p===aiPick));
-const openAI=()=>{const c=aiCfg();aiPick=c?c.prov:'claude';$('aikey').value=c?c.key:'';$('aimsg').textContent=c?PROV[c.prov].n+' kaliti saqlangan.':'';$('aimsg').className='aimsg'+(c?' ok':'');aiProvUI();$('aimod').hidden=false;setTimeout(()=>$('aikey').focus(),50)};
+const openAI=()=>{const c=aiCfg();aiPick=c?c.prov:'claude';$('aikey').value=c?c.key:'';$('aimsg').textContent=c?PROV[c.prov].n+' kaliti saqlangan.':FREE_AI?"Hozir bepul umumiy AI ishlayapti, hech narsa sozlash shart emas.":'';$('aimsg').className='aimsg'+(c||FREE_AI?' ok':'');aiProvUI();$('aimod').hidden=false;setTimeout(()=>$('aikey').focus(),50)};
 const closeAI=()=>{$('aimod').hidden=true};
+if(FREE_AI)$('aip').textContent="Sayt bepul umumiy AI (Gemini) bilan avtomatik ishlaydi, uning kunlik limiti barcha foydalanuvchilar uchun umumiy. Xohlasangiz, o'z kalitingizni ulang: Claude sifatliroq yozadi, o'z Gemini kalitingiz esa limitni faqat sizga beradi. Kalit faqat shu brauzerda saqlanadi.";
 $('aib').onclick=openAI;$('aix').onclick=closeAI;
 $('aimod').onclick=e=>{if(e.target.id==='aimod')closeAI()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('aimod').hidden)closeAI()});
